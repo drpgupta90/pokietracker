@@ -205,7 +205,7 @@ body, .top, .card, .quick, .sheet, .panel, .panel-top, .seg, .chip, .step, .tl-i
 .empty svg{ width:200px; height:auto; display:block; margin:0 auto var(--s2); }
 
 /* quick-log bar — always in thumb reach */
-.quick{ display:grid; grid-template-columns:repeat(4,1fr); gap:var(--s1); padding:var(--s1) var(--s2) calc(var(--s2) + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
+.quick{ display:grid; grid-template-columns:repeat(5,1fr); gap:var(--s1); padding:var(--s1) var(--s2) calc(var(--s2) + env(safe-area-inset-bottom)); background:var(--bg); border-top:1px solid var(--line); }
 .qbtn{ min-height:62px; border-radius:var(--r-lg); font-weight:700; font-size:12px; letter-spacing:.01em; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; }
 .qbtn svg{ width:28px; height:28px; }
 
@@ -508,6 +508,52 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .g-change b{ color:var(--text); }
 .g-change:empty{ display:none; }
 .tg-k:empty{ visibility:hidden; }
+/* reminder card + vaccine appointment */
+.dcard{ position:relative; display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-bottom:var(--s2);
+  background:color-mix(in srgb, var(--accent) 16%, var(--surface)); border-radius:var(--r-lg, 18px); padding:14px 48px 14px 14px; cursor:pointer; }
+.dcard .ic{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--surface); color:var(--hl); flex:none; }
+.dcard .ic svg{ width:22px; height:22px; }
+.dcard b{ display:block; font-size:16px; } .dcard small{ display:block; color:var(--text-2); font-size:13px; margin-top:2px; }
+.dcard .x{ position:absolute; top:6px; right:6px; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; border:0; background:none; color:var(--text-2); font-size:20px; line-height:1; }
+.appt{ display:flex; align-items:center; gap:10px; margin-top:var(--s2); padding:12px 14px; border-radius:14px; background:var(--bg); }
+.appt .t{ flex:1; min-width:0; } .appt small{ display:block; color:var(--text-2); font-size:13px; } .appt b{ font-size:16px; }
+.appt button{ font:inherit; font-weight:700; font-size:14px; border:0; border-radius:var(--r-pill); padding:8px 14px; background:color-mix(in srgb, var(--accent) 18%, var(--surface)); color:var(--text); flex:none; }
+.vx-appt{ display:inline-block; margin-top:4px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:var(--r-pill); background:color-mix(in srgb, var(--accent) 22%, var(--surface)); color:var(--text); }
+/* Health tabs + menu */
+.htabs{ display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:3px; background:var(--surface); padding:4px; border-radius:var(--r-pill); margin:0 var(--s2) var(--s1); }
+.htabs button{ font:inherit; font-weight:600; font-size:14px; padding:9px 2px; border-radius:var(--r-pill); border:0; background:none; color:var(--text-2); white-space:nowrap; }
+.htabs button[aria-selected="true"]{ background:color-mix(in srgb, var(--accent) 22%, var(--surface)); color:var(--text); }
+.menu-pop{ position:fixed; top:calc(env(safe-area-inset-top) + 58px); right:max(12px, calc(50% - var(--col)/2 + 12px)); z-index:60; width:250px; background:var(--surface); border-radius:16px; padding:6px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--line); }
+.menu-pop button, .menu-pop a{ display:flex; align-items:center; gap:12px; width:100%; padding:13px 12px; border:0; background:none; font:inherit; color:var(--text); text-align:left; border-radius:10px; font-size:16px; text-decoration:none; }
+.menu-pop button:active, .menu-pop a:active{ background:var(--bg); }
+.menu-pop svg{ width:20px; height:20px; color:var(--text-2); flex:none; }
+.menu-pop hr{ border:0; border-top:1px solid var(--line); margin:4px 8px; }
+.sbars .st{ display:flex; flex-direction:column; width:100%; max-width:30px; border-radius:6px 6px 2px 2px; overflow:hidden; }
+.sbars .st i{ display:block; width:100%; } .sbars .st .n{ background:var(--accent); } .sbars .st .d{ background:color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.pw-leg i.s1{ background:var(--accent); } .pw-leg i.s2{ background:color-mix(in srgb, var(--accent) 45%, var(--surface)); }
+.sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+#trHead{ justify-content:flex-end; margin-top:0; }
+/* sleep */
+.wake{ font:inherit; font-weight:700; font-size:14px; padding:9px 14px; border-radius:var(--r-pill); border:0; background:var(--accent); color:var(--on-accent,#fff); white-space:nowrap; }
+.wake.soft{ background:color-mix(in srgb, var(--accent) 18%, var(--surface)); color:var(--text); }
+.live{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--accent); margin-right:6px; vertical-align:1px; animation:livep 1.6s ease-in-out infinite; }
+@keyframes livep{ 50%{ opacity:.25; } }
+@media (prefers-reduced-motion: reduce){ .live{ animation:none; } }
+.sl-tabs{ display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--bg); padding:4px; border-radius:var(--r-pill); margin:var(--s2) 0; }
+.sl-tabs button{ font:inherit; font-weight:600; padding:10px; border-radius:var(--r-pill); border:0; background:none; color:var(--text-2); }
+.sl-tabs button[aria-pressed="true"]{ background:var(--surface); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.sl-times{ display:grid; grid-template-columns:1fr 1fr; gap:var(--s1); }
+.sl-t{ display:block; background:var(--bg); border-radius:var(--r-md); padding:10px 12px; }
+.sl-t small{ display:block; color:var(--text-2); font-size:13px; }
+.sl-t input{ width:100%; border:0; background:none; color:var(--text); font:inherit; font-weight:600; font-size:15px; padding:4px 0 0; color-scheme:light dark; }
+.sl-dur{ text-align:center; margin:var(--s2) 0 0; color:var(--text-2); }
+.sl-dur b{ color:var(--text); font-size:20px; }
+.sides.two-up{ grid-template-columns:1fr 1fr; }
+.rbar{ position:relative; height:8px; border-radius:var(--r-pill); background:var(--bg); margin:8px 0 4px; }
+.rbar .rz{ position:absolute; top:-3px; bottom:-3px; border-radius:4px; border:1.5px dashed color-mix(in srgb, var(--text-2) 70%, transparent); }
+.rbar i{ position:absolute; left:0; top:0; bottom:0; border-radius:var(--r-pill); background:var(--accent); }
+.rbar-l{ display:flex; justify-content:space-between; gap:8px; font-size:12px; color:var(--text-2); }
+.sleep-line{ cursor:pointer; }
 #weightInput::placeholder, #editKg::placeholder, #sheet-weight .mini input::placeholder, #editWeight .mini input::placeholder{ color:var(--text-2); opacity:.35; }
 #sheet-weight .mini input, #editWeight .mini input{ width:4.2ch; font-size:20px; }
 .rng{ display:flex; gap:2px; background:var(--surface); padding:3px; border-radius:var(--r-pill); }
@@ -647,11 +693,19 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <input id="babyName" class="name" aria-label="Baby's name (tap to edit)" placeholder="Baby" spellcheck="false" />
     <button class="icon-btn sw-btn" id="babySwitch" aria-label="Switch baby or add a baby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <button class="icon-btn" id="nightBtn" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
-    <button class="icon-btn" id="growthBtn" aria-label="Growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/></svg></button>
-    <button class="icon-btn" id="milestoneBtn" aria-label="Milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></button>
-    <button class="icon-btn" id="vaxBtn" aria-label="Vaccinations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9l-9.5 9.5a2.1 2.1 0 0 1-3 0l-1-1a2.1 2.1 0 0 1 0-3L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/><path d="M14 4l6 6"/></svg></button>
-    <button class="icon-btn" id="settingsBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+    <button class="icon-btn" id="healthBtn" aria-label="Health: growth, trends, milestones, vaccines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1.2-2.2 1.8 4 1.2-1.8H16"/></svg></button>
+    
+    
+    <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
+  <div hidden><button class="icon-btn" style="display:none" id="growthBtn" aria-label="Growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/></svg></button><button class="icon-btn" style="display:none" id="milestoneBtn" aria-label="Milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></button><button class="icon-btn" style="display:none" id="vaxBtn" aria-label="Vaccinations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9l-9.5 9.5a2.1 2.1 0 0 1-3 0l-1-1a2.1 2.1 0 0 1 0-3L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/><path d="M14 4l6 6"/></svg></button><button class="icon-btn" style="display:none" id="settingsBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <div class="menu-pop" id="menuPop" role="menu" hidden>
+    <button role="menuitem" data-menu="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    <button role="menuitem" data-menu="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Babies &amp; families</button>
+    <button role="menuitem" data-menu="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CSV</button>
+    <hr />
+    <a role="menuitem" href="/privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Privacy policy</a>
+  </div>
   <button class="famchip hidden" id="famChip" type="button" aria-label="Switch family"><span id="famChipName"></span><span class="dot">·</span><b id="famChipRole"></b><span class="sw">Switch ▾</span></button>
 
   <main class="scroll" id="scroll">
@@ -673,6 +727,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="sk-tl"><i class="sk sk-t"></i><i class="sk sk-dot"></i><i class="sk" style="flex:1;max-width:46%"></i><i class="sk sk-pill"></i></div>
       <div class="sk-tl"><i class="sk sk-t"></i><i class="sk sk-dot"></i><i class="sk" style="flex:1;max-width:58%"></i><i class="sk sk-pill"></i></div>
     </div>
+    <div id="dueCard" class="hidden"></div>
     <section class="card hero reveal" id="heroCard" aria-label="Last feed and diaper">
       <div class="lrow" id="heroFeed">
         <span class="hnode big" id="heroFeedIcon" aria-hidden="true"></span>
@@ -685,6 +740,14 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
           <span class="hnode" id="heroDiaperIcon" aria-hidden="true"></span>
           <div><div class="since-l">Last diaper</div><div class="dtx" id="lastDiaperLine"></div></div>
           <div class="hend"><span class="ago soft" id="diaperAgo"></span><span class="hmeta" id="heroDiaperTime"></span></div>
+        </div>
+      </div>
+      <div id="heroSleep" class="hidden">
+        <div class="hr" id="heroSleepHr"></div>
+        <div class="lrow">
+          <span class="hnode" aria-hidden="true"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 15.6A7.4 7.4 0 0 1 8.4 5.8a7.4 7.4 0 1 0 9.8 9.8z" fill="currentColor" fill-opacity=".18"/><path d="M14.2 3.6h4l-4 4h4"/></svg></span>
+          <div><div class="since-l" id="slL"></div><div class="dtx num" id="slV"></div><div class="since-sub" id="slS"></div></div>
+          <div class="hend"><button class="wake" id="slBtn" type="button"></button></div>
         </div>
       </div>
     </section>
@@ -708,6 +771,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <button class="qbtn q-secondary" data-open="diaper" aria-label="Log a diaper"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 6h18.4v3.2c-2.4.4-3.6 2.2-4.2 4.4-.8 3-2.4 5-5 5s-4.2-2-5-5C6.4 11.4 5.2 9.6 2.8 9.2z" fill="currentColor" fill-opacity=".18"/><path d="M2.8 8.6h18.4"/><path d="M5.4 6v2.6M18.6 6v2.6"/></svg><span>Diaper</span></button>
     <button class="qbtn q-pump" data-open="pump" aria-label="Log pumping"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 6.4 10 9.6v4.2l-7.2 3.2z" fill="currentColor" fill-opacity=".18"/><path d="M10 10.4h2.6v2.6H10"/><rect x="12.6" y="7.8" width="7.4" height="13" rx="2.4" fill="currentColor" fill-opacity=".18"/><path d="M13.6 5.4h5.4l-.6 2.4h-4.2z"/><path d="M12.6 15.6h2.6M12.6 18.2h2.6"/></svg><span>Pump</span></button>
     <button class="qbtn q-secondary" data-open="weight" aria-label="Log a measurement"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M8.2 9.2a5.2 5.2 0 0 1 7.6 0"/><path d="M12 10.8l1.4-2"/><text x="12" y="17.4" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">kg</text></svg><span>Measure</span></button>
+    <button class="qbtn q-secondary" data-open="sleep" aria-label="Sleep"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 15.6A7.4 7.4 0 0 1 8.4 5.8a7.4 7.4 0 1 0 9.8 9.8z" fill="currentColor" fill-opacity=".18"/><path d="M14.2 3.6h4l-4 4h4"/></svg><span>Sleep</span></button>
   </nav>
  </div>
 </div>
@@ -756,6 +820,30 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <div class="big3"><button data-kind="wet">Wet<small>urine</small></button><button data-kind="dirty">Dirty<small>stool</small></button><button data-kind="both">Both<small>wet + dirty</small></button></div>
   <div class="lbl when-h">Time<button class="when-reset hidden" type="button">Use now</button></div>
   <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="diaperTime" class="when-in" type="datetime-local" aria-label="Diaper time" /></label>
+</section>
+
+<!-- SLEEP SHEET: start now / log a past sleep / wake up -->
+<section class="sheet" id="sheet-sleep" role="dialog" aria-modal="true" aria-labelledby="sleepTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="sleepTitle">Sleep</h3>
+  <div class="hint" id="sleepHint"></div>
+  <div class="sl-tabs" id="slTabs" role="group" aria-label="Sleep"><button data-sl="now" type="button">Start now</button><button data-sl="past" type="button">Past sleep</button></div>
+  <div id="slPast" class="hidden">
+    <div class="sl-times">
+      <label class="sl-t"><small>Fell asleep</small><input id="slStart" type="datetime-local" aria-label="Fell asleep" /></label>
+      <label class="sl-t"><small>Woke up</small><input id="slEnd" type="datetime-local" aria-label="Woke up" /></label>
+    </div>
+    <div class="sl-dur" id="slDur"></div>
+  </div>
+  <div id="slKindWrap">
+    <div class="lbl">Kind</div>
+    <div class="sides two-up" id="slKind" role="group" aria-label="Nap or night"><button data-slk="nap" type="button" aria-pressed="false"><b>☀︎</b>Nap</button><button data-slk="night" type="button" aria-pressed="false"><b>☾</b>Night</button></div>
+  </div>
+  <div id="slWhen">
+    <div class="lbl when-h"><span id="slWhenLbl">Fell asleep</span><button class="when-reset hidden" type="button">Use now</button></div>
+    <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="sleepTime" class="when-in" type="datetime-local" aria-label="Time" /></label>
+  </div>
+  <button class="cta" id="sleepBtn">Start sleep</button>
 </section>
 
 <!-- PUMP SHEET: the mother's pumping log -->
@@ -846,6 +934,18 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <button class="btn btn-secondary btn-block hidden" id="vaxRemove" style="margin-top:var(--s1)">Mark as not given</button>
 </section>
 
+<!-- APPOINTMENT SHEET: a custom date for the next vaccines -->
+<section class="sheet" id="sheet-appt" role="dialog" aria-modal="true" aria-labelledby="apptTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="apptTitle">Appointment</h3>
+  <div class="hint" id="apptHint"></div>
+  <div class="lbl">Date</div>
+  <input id="apptDate" class="field" type="date" aria-label="Appointment date" />
+  <div class="hint" style="margin-top:var(--s1)">Everyone in the family sees this date, and the reminder follows it.</div>
+  <button class="cta" id="apptSave">Save appointment</button>
+  <button class="btn btn-secondary btn-block hidden" id="apptClear" style="margin-top:var(--s1)">Clear and use the schedule date</button>
+</section>
+
 <!-- EDIT SHEET: tap an entry to change it or remove it -->
 <section class="sheet" id="sheet-edit" role="dialog" aria-modal="true" aria-labelledby="editTitle" hidden>
   <div class="grab"></div>
@@ -877,6 +977,15 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <button data-ekind="wet" aria-pressed="false">Wet</button><button data-ekind="dirty" aria-pressed="false">Dirty</button><button data-ekind="both" aria-pressed="false">Both</button>
     </div>
   </div>
+  <div id="editSleep" class="hidden">
+    <div class="sl-times">
+      <label class="sl-t"><small>Fell asleep</small><input id="editSlStart" type="datetime-local" aria-label="Fell asleep" /></label>
+      <label class="sl-t"><small>Woke up</small><input id="editSlEnd" type="datetime-local" aria-label="Woke up" /></label>
+    </div>
+    <div class="sl-dur" id="editSlDur"></div>
+    <div class="lbl">Kind</div>
+    <div class="sides two-up" id="editSlKind" role="group" aria-label="Nap or night"><button data-eslk="nap" type="button" aria-pressed="false"><b>☀︎</b>Nap</button><button data-eslk="night" type="button" aria-pressed="false"><b>☾</b>Night</button></div>
+  </div>
   <div id="editWeight">
     <div class="stepper">
       <button class="step" data-ewstep="-0.01" aria-label="10 g less">−</button>
@@ -889,8 +998,8 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="mini"><button class="step xs" data-mstep="editHc" data-d="-0.1" aria-label="Head 1 mm less">−</button><input id="editHc" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Head circumference in cm" /><small>cm</small><button class="step xs" data-mstep="editHc" data-d="0.1" aria-label="Head 1 mm more">+</button></div>
     </div>
   </div>
-  <div class="lbl">Time</div>
-  <input id="editTime" class="field" type="datetime-local" aria-label="Time" />
+  <div id="editTimeRow"><div class="lbl">Time</div>
+  <input id="editTime" class="field" type="datetime-local" aria-label="Time" /></div>
   <button class="cta" id="editSave">Save changes</button>
   <button class="btn btn-danger btn-block" id="editDelete" style="margin-top:var(--s1)">Delete this entry</button>
 </section>
@@ -904,7 +1013,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <!-- GROWTH PANEL -->
 <!-- VACCINATION PANEL -->
 <div class="panel" id="vaxPanel" role="dialog" aria-modal="true" aria-labelledby="vxTitle" hidden>
-  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="vxTitle">Vaccinations</h2></div>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="vxTitle">Health</h2></div>
   <div class="panel-in" id="vxScroll">
     <section class="sec card hidden" id="vxPrompt">
       <p class="ms-hs" style="margin:0">Add the birth date in Settings to see when each vaccine is due.</p>
@@ -924,7 +1033,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
 <!-- MILESTONES PANEL -->
 <div class="panel" id="milestonePanel" role="dialog" aria-modal="true" aria-labelledby="msTitle" hidden>
-  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="msTitle">Milestones</h2></div>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="msTitle">Health</h2></div>
   <div class="panel-in">
     <section class="sec card hidden" id="msPrompt">
       <p class="ms-hs" style="margin:0">Add the birth date in Settings to see milestones for her age.</p>
@@ -953,7 +1062,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 </div>
 
 <div class="panel" id="growthPanel" role="dialog" aria-modal="true" aria-labelledby="growthTitle" hidden>
-  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="growthTitle">Growth</h2></div>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="growthTitle">Health</h2></div>
   <div class="panel-in">
     <section class="sec card" id="weightCard">
       <h3>Weight</h3>
@@ -978,7 +1087,16 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
         <div class="note" id="growthNote"></div>
       </div>
     </section>
-    <div class="tr-head hidden" id="trHead"><h3>Trends</h3><div class="rng" id="rangeSeg" role="group" aria-label="Trend range"><button data-r="7">7D</button><button data-r="15">15D</button><button data-r="30">30D</button><button data-r="all">All</button></div></div>
+  </div>
+</div>
+
+<!-- TRENDS (Health tab): feed volume, pumping, sleep -->
+<div class="panel" id="trendsPanel" role="dialog" aria-modal="true" aria-labelledby="trendsTitle" hidden>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="trendsTitle">Health</h2></div>
+  <div class="panel-in">
+    <div class="tr-head" id="trHead"><h3 class="sr-only">Range</h3><div class="rng" id="rangeSeg" role="group" aria-label="Trend range"><button data-r="7">7D</button><button data-r="15">15D</button><button data-r="30">30D</button><button data-r="all">All</button></div></div>
+    <section class="sec card hidden" id="sleepWrap"><h3>Sleep per day</h3><div class="tr-sub" id="sleepSum"></div><div class="bars sbars" id="sleepChart"></div>
+      <div class="pw-leg"><span><i class="s1"></i>Night</span><span><i class="s2"></i>Naps</span></div></section>
     <section class="sec card hidden" id="pumpWrap"><h3>Pumping</h3><div class="tr-sub" id="pumpSum"></div><div class="bars pbars" id="pumpChart"></div>
       <div class="pw-leg"><span><i class="l1"></i>Left</span><span><i class="l2"></i>Right</span><span><i class="l3"></i>Side not split</span></div></section>
     <section class="sec card hidden" id="trendWrap">
@@ -986,6 +1104,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="tr-sub" id="feedSum"></div>
       <div class="bars" id="chart"></div>
     </section>
+    <section class="sec card hidden" id="trendsEmpty"><p class="ms-hs" style="margin:0">Nothing to chart yet. Feeds, pumping and sleep you log appear here.</p></section>
   </div>
 </div>
 
@@ -1195,11 +1314,13 @@ const ICON = {
   weight: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M8.2 9.2a5.2 5.2 0 0 1 7.6 0"/><path d="M12 10.8l1.4-2"/><text x="12" y="17.4" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">kg</text></svg>`
 };
 function iconFor(e){
+  if(e.type==="sleep") return ICON.sleep;
   if(e.type==="pump") return ICON.pump;
   if(e.type==="feed") return ICON[e.feedType] || ICON.breast;
   if(e.type==="diaper") return ICON[e.kind] || ICON.wet;
   return e.kg>0 ? ICON.weight : ICON.tape;
 }
+ICON.sleep=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 15.6A7.4 7.4 0 0 1 8.4 5.8a7.4 7.4 0 1 0 9.8 9.8z" fill="currentColor" fill-opacity=".18"/><path d="M14.2 3.6h4l-4 4h4"/></svg>`;
 ICON.tape=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8" width="18.4" height="8" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M6.5 8v3M10 8v2M13.5 8v3M17 8v2"/></svg>`;
 const FEED_LABEL = { breast:"Breast", ebm:"EBM", top:"Top" };
 const SIDE_LABEL={ L:"Left", R:"Right", B:"Both" };
@@ -1217,6 +1338,11 @@ function sideText(e, unit){
   return parts.filter(Boolean).join(" · ");
 }
 function eventText(e){
+  if(e.type==="sleep"){
+    const st=toDate(e.t), en=e.end?toDate(e.end):null, k=e.kind==="night"?"night":"nap";
+    if(!en) return { what:`Asleep ${dur(Date.now()-st)}`, sub:`${k} · since ${fmtTime(st)}`, live:true };
+    return { what:`Slept ${dur(en-st)}`, sub:`${k} · from ${fmtTime(st)}` };
+  }
   if(e.type==="pump") return { what:`${e.ml||0} ml pumped`, sub: sideText(e,"ml") };
   if(e.type==="feed"){
     const t=FEED_LABEL[e.feedType]||"";
@@ -1247,7 +1373,7 @@ let currentUser=null, householdId=null, unsubHousehold=null, unsubEvents=null;
    More babies live in household.babies.<id> with the same fields. Events carry babyId (none = the first baby);
    pumping belongs to the mother and shows for every baby. Which baby is open is remembered per phone. */
 let householdRaw=null, eventsAll=[], activeBaby="main";
-const BABY_FIELDS=["babyName","babyDob","babySex","gaWeeks","gaDays","milestones","vaccines"];
+const BABY_FIELDS=["babyName","babyDob","babySex","gaWeeks","gaDays","milestones","vaccines","vaxAppt"];
 function babyList(){
   const r=householdRaw||{}, out=[{ id:"main", name:(r.babyName||"Baby").trim(), dob:r.babyDob, at:0 }];
   Object.entries(r.babies||{}).forEach(([id,b])=>{ if(b && !b.removed) out.push({ id, name:(b.babyName||"Baby").trim(), dob:b.babyDob, at:(b.createdAt && b.createdAt.seconds)||1 }); });
@@ -1277,6 +1403,7 @@ const TRACK=[
   { k:"diaper", name:"Diapers",         on:"Diaper button, last diaper, counts" },
   { k:"pump",   name:"Pumping",         on:"Pump button, pumping trend" },
   { k:"weight", name:"Weight & growth", on:"Measure button, growth charts" },
+  { k:"sleep",  name:"Sleep",           on:"Sleep button, sleep timer, sleep trend" },
   { k:"ms",     name:"Milestones",      on:"Star in the top bar" },
   { k:"vax",    name:"Vaccinations",    on:"Syringe in the top bar" },
 ];
@@ -1286,10 +1413,11 @@ function trackIcons(){
   TRACK_ICON.feed=svg(document.querySelector('.quick [data-open="feed"]'));
   TRACK_ICON.diaper=svg(document.querySelector('.quick [data-open="diaper"]'));
   TRACK_ICON.pump=svg(document.querySelector('.quick [data-open="pump"]'));
-  TRACK_ICON.weight=svg($("growthBtn")); TRACK_ICON.ms=svg($("milestoneBtn")); TRACK_ICON.vax=svg($("vaxBtn"));
+  TRACK_ICON.sleep=svg(document.querySelector('.quick [data-open="sleep"]'));
+  TRACK_ICON.weight=svg(document.querySelector('.quick [data-open="weight"]')); TRACK_ICON.ms=svg($("milestoneBtn")); TRACK_ICON.vax=svg($("vaxBtn"));
 }
 function trk(k){ const t=householdRaw && householdRaw.track; return !t || t[k]!==false; }
-const EV_TRACK={ feed:"feed", diaper:"diaper", pump:"pump", weight:"weight" };
+const EV_TRACK={ feed:"feed", diaper:"diaper", pump:"pump", weight:"weight", sleep:"sleep" };
 function evShown(e){ const k=EV_TRACK[e.type]; return !k || trk(k); }
 function filterEvents(){ events = eventsAll.filter(e => (e.type==="pump" || evBaby(e)===activeBaby) && evShown(e)); }
 function babyStoreKey(){ return "pokie.baby."+(householdId||""); }
@@ -1621,7 +1749,7 @@ function buildCsv(){
   const r=householdRaw||{}, names=r.names||{};
   const babies=babyList();
   const bname=id=>(babies.find(b=>b.id===id)||{}).name || (id==="main" ? (r.babyName||"Baby") : "Removed baby");
-  const rows=[["baby","date","time","type","detail","ml","side","minutes","left","right","kg","length_cm","head_cm","logged_by"]];
+  const rows=[["baby","date","time","type","detail","ml","side","minutes","left","right","kg","length_cm","head_cm","sleep_end","logged_by"]];
   const fmtD=d=>ymd(d), fmtT=d=>`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
   [...eventsAll].sort((a,b)=>toDate(a.t)-toDate(b.t)).forEach(e=>{
     const d=toDate(e.t), who=(names[e.createdBy]||"").split(" ")[0];
@@ -1630,7 +1758,9 @@ function buildCsv(){
     if(e.type==="feed"){ detail=FEED_LABEL[e.feedType]||"Breast"; left=e.minsL??""; right=e.minsR??""; }
     if(e.type==="diaper") detail = e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty";
     if(e.type==="pump"){ left=e.mlL??""; right=e.mlR??""; }
-    rows.push([baby, fmtD(d), fmtT(d), e.type, detail, e.ml??"", e.side?SIDE_LABEL[e.side]:"", e.mins??"", left, right, e.kg??"", e.lengthCm??"", e.hcCm??"", who]);
+    let mins=e.mins??"", send="";
+    if(e.type==="sleep"){ detail=e.kind==="night"?"Night":"Nap"; if(e.end){ const en=toDate(e.end); send=`${fmtD(en)} ${fmtT(en)}`; mins=Math.round((en-d)/60000); } else send="(still asleep)"; }
+    rows.push([baby, fmtD(d), fmtT(d), e.type, detail, e.ml??"", e.side?SIDE_LABEL[e.side]:"", mins, left, right, e.kg??"", e.lengthCm??"", e.hcCm??"", send, who]);
   });
   // milestones and vaccines, per baby
   const per=[{ id:"main", ...r }].concat(Object.entries(r.babies||{}).filter(([,b])=>b).map(([id,b])=>({ id, ...b })));
@@ -2142,6 +2272,13 @@ $("weightBtn").onclick = () => {
 // smart defaults each time a sheet opens
 function prepSheet(name){
   const sh=$("sheet-"+name); resetWhen(sh);
+  if(name==="sleep"){
+    slKindTouched=false; slMode = runningSleep() ? "run" : "now";
+    const last=events.filter(e=>e.type==="sleep" && e.end).sort((a,b)=>toDate(b.end)-toDate(a.end))[0];
+    $("sleepHint").textContent = last ? `Last sleep: ${last.kind==="night"?"night":"nap"}, ${dur(toDate(last.end)-toDate(last.t))}, woke at ${fmtTime(toDate(last.end))}.` : "Start the timer when she falls asleep, or log one that already happened.".replace("she", household&&household.babySex==="boys"?"he":"she");
+    const z=new Date(); z.setSeconds(0,0); $("slEnd").value=toInput(z); $("slStart").value=toInput(new Date(z-3600000)); $("slStart").max=$("slEnd").max=nowInput();
+    paintSleepSheet();
+  }
   if(name==="feed"){
     const last=events.find(e=>e.type==="feed");
     const t=(last && last.feedType) || "breast", v=(last && last.ml) || 0;
@@ -2200,13 +2337,16 @@ function openEdit(id){
   }
   editing=ev;
   const who=whoName(ev.createdBy);
-  $("editTitle").textContent = ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : "Edit measurement";
+  $("editTitle").textContent = ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : ev.type==="sleep" ? "Edit sleep" : "Edit measurement";
   $("editHint").textContent = `${eventText(ev).what} · ${fmtTime(toDate(ev.t))}${who?` · logged by ${who==="You"?"you":who}`:""}`;
   $("editIcon").innerHTML = iconFor(ev);
   $("editFeed").classList.toggle("hidden", ev.type!=="feed");
   $("editDiaper").classList.toggle("hidden", ev.type!=="diaper");
   $("editWeight").classList.toggle("hidden", ev.type!=="weight");
   $("editPump").classList.toggle("hidden", ev.type!=="pump");
+  $("editSleep").classList.toggle("hidden", ev.type!=="sleep");
+  $("editTimeRow").classList.toggle("hidden", ev.type==="sleep");   // a sleep has its own start and end
+  if(ev.type==="sleep"){ editSlKind=ev.kind==="night"?"night":"nap"; $("editSlStart").value=toInput(toDate(ev.t)); $("editSlEnd").value=ev.end?toInput(toDate(ev.end)):""; paintEditSleep(); }
   if(ev.type==="feed"){ editType=ev.feedType||"breast"; $("editMl").value = ev.ml || ""; editSide=ev.side||null; $("editMins").value=ev.mins||""; paintEditSides(); }
   if(ev.type==="pump"){ editPSide=ev.side||"B"; $("editPMl").value=ev.ml||""; qsa("#editPSides button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.epside===editPSide)); }
   if(ev.type==="diaper"){ editKind=ev.kind||"wet"; }
@@ -2256,6 +2396,13 @@ $("editSave").onclick = async () => {
     if(ml!==prev.ml || editPSide!=="B"){ delete data.mlL; delete data.mlR; }
   }
   if(ev.type==="diaper") data.kind=editKind;
+  if(ev.type==="sleep"){
+    const a=$("editSlStart").value, b=$("editSlEnd").value;
+    if(!a) return shakeField($("editSlStart"));
+    const st=new Date(a), en=b?new Date(b):null;
+    if(en && en<=st){ showToast("Woke up must be after fell asleep"); return shakeField($("editSlEnd")); }
+    data.t=Timestamp.fromDate(st); data.end=en?Timestamp.fromDate(en):null; data.kind=editSlKind;
+  }
   if(ev.type==="weight"){
     const ids=["editKg","editLen","editHc"], m=readMeas(...ids);
     if(!m.kg && !m.len && !m.hc) return shakeField($("editKg"));
@@ -2275,12 +2422,13 @@ $("editDelete").onclick = () => { const ev=editing; if(!ev || !canEdit(ev)) retu
    Panels: Growth, Settings
    ============================================================ */
 let openPanelEl=null;
-function openPanel(id){
+function openPanel(id, quiet){
   closeSheet(true);
   if(openPanelEl && openPanelEl.id===id) return;
   closePanel(true);
-  const p=$(id); openPanelEl=p; p.hidden=false; haptic("open");
-  A(p, { opacity:[0,1], x:[24,0] }, { duration:.28, ease:EASE });
+  const p=$(id); openPanelEl=p; p.hidden=false;
+  if(!quiet){ haptic("open"); A(p, { opacity:[0,1], x:[24,0] }, { duration:.28, ease:EASE }); }
+  if(id==="trendsPanel"){ requestAnimationFrame(()=>{ if(!still()) qsa("#trendsPanel .bars .b i, #trendsPanel .bars .b .st").forEach((el,i)=>A(el,{ scaleY:[0,1] },{ duration:.5, delay:Math.min(i,40)*.012, ease:EASE })); }); }
   if(id==="growthPanel"){ setFlip(false); paintCharts(); drawCharts(); requestAnimationFrame(fitFlip); }
   if(id==="settingsPanel"){ if(!TRACK_ICON.feed) trackIcons(); paintTrack(); }
   if(id==="settingsPanel") requestAnimationFrame(()=>{ placeThumb($("sexSeg"), false); placeThumb($("themeSeg"), false); });
@@ -2291,9 +2439,47 @@ function closePanel(instant){
   if(instant || still()){ p.hidden=true; return; }
   A(p, { opacity:0, x:24 }, { duration:.2 }).then(()=>{ p.hidden=true; p.style.transform=""; p.style.opacity=""; });
 }
-$("growthBtn").onclick = () => openPanel("growthPanel");
-$("vaxBtn").onclick = () => { renderVax(); openPanel("vaxPanel"); requestAnimationFrame(()=>{ const c=$("vxList").querySelector(".vx-visit.cur"); if(c) c.scrollIntoView({block:"start"}); $("vxScroll").scrollTop=0; }); };
-$("milestoneBtn").onclick = () => { msTab=null; renderMilestones(); openPanel("milestonePanel"); };
+/* Health: one page with four tabs, each an existing panel */
+const HTABS=[["growth","Growth","growthPanel"],["trends","Trends","trendsPanel"],["ms","Milestones","milestonePanel"],["vax","Vaccines","vaxPanel"]];
+let hTab="growth";
+try{ const v=localStorage.getItem("pokie.htab"); if(HTABS.some(t=>t[0]===v)) hTab=v; }catch(e){}
+function htabOn(k){ return k==="growth" ? trk("weight") : k==="trends" ? (trk("feed")||trk("pump")||trk("sleep")) : k==="ms" ? trk("ms") : trk("vax"); }
+HTABS.forEach(([,,pid])=>{ $(pid).querySelector(".panel-top").insertAdjacentHTML("afterend", `<div class="htabs" role="tablist" aria-label="Health"></div>`); });
+function paintHTabs(){
+  const vis=HTABS.filter(t=>htabOn(t[0]));
+  qsa(".htabs").forEach(box=>{ box.style.setProperty("--n", vis.length); box.classList.toggle("hidden", vis.length<2);
+    box.innerHTML=vis.map(([k,l])=>`<button role="tab" data-htab="${k}" aria-selected="${k===hTab}">${l}</button>`).join(""); });
+}
+function openHealth(tab, quiet){
+  if(tab && htabOn(tab)) hTab=tab;
+  if(!htabOn(hTab)){ const f=HTABS.find(t=>htabOn(t[0])); if(!f) return; hTab=f[0]; }
+  try{ localStorage.setItem("pokie.htab", hTab); }catch(e){}
+  paintHTabs();
+  const pid=HTABS.find(t=>t[0]===hTab)[2];
+  if(hTab==="vax"){ renderVax(); }
+  if(hTab==="ms"){ msTab=null; renderMilestones(); }
+  if(hTab==="trends") renderTrends();
+  openPanel(pid, quiet);
+  if(hTab==="vax") requestAnimationFrame(()=>{ const c=$("vxList").querySelector(".vx-visit.cur"); if(c) c.scrollIntoView({block:"start"}); $("vxScroll").scrollTop=0; });
+}
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-htab]"); if(!b || b.getAttribute("aria-selected")==="true") return; haptic("select"); openHealth(b.dataset.htab, true); });
+$("healthBtn").onclick = () => openHealth();
+$("growthBtn").onclick = () => openHealth("growth");
+// day-card lines open their trend
+$("days").addEventListener("click", e=>{ const l=e.target.closest("[data-trend]"); if(l){ openHealth("trends"); requestAnimationFrame(()=>{ const w=$(l.dataset.trend==="pump"?"pumpWrap":"sleepWrap"); if(w) w.scrollIntoView({block:"start"}); }); } });
+// menu
+function menuOpen(on){ $("menuPop").hidden=!on; $("menuBtn").setAttribute("aria-expanded", on); if(on){ haptic("open"); A($("menuPop"), { opacity:[0,1], y:[-6,0] }, { duration:.18 }); } }
+$("menuBtn").onclick = e => { e.stopPropagation(); menuOpen($("menuPop").hidden); };
+document.addEventListener("click", e=>{ if(!$("menuPop").hidden && !e.target.closest("#menuPop")) menuOpen(false); });
+$("menuPop").addEventListener("click", e=>{
+  const b=e.target.closest("[data-menu]"); if(!b) return; menuOpen(false);
+  if(b.dataset.menu==="settings") openPanel("settingsPanel");
+  if(b.dataset.menu==="family") $("babySwitch").click();
+  if(b.dataset.menu==="csv") $("csvBtn").click();
+});
+$("vaxBtn").onclick = () => openHealth("vax");
+const _oldVax = () => { renderVax(); openPanel("vaxPanel"); requestAnimationFrame(()=>{ const c=$("vxList").querySelector(".vx-visit.cur"); if(c) c.scrollIntoView({block:"start"}); $("vxScroll").scrollTop=0; }); };
+$("milestoneBtn").onclick = () => openHealth("ms");
 $("settingsBtn").onclick = () => openPanel("settingsPanel");
 qsa("[data-close-panel]").forEach(b => b.onclick = () => closePanel());
 qsa("[data-goto-settings]").forEach(b => b.onclick = () => openPanel("settingsPanel"));
@@ -2401,7 +2587,7 @@ function fmtDay(d){ return toDate(d).toLocaleDateString([], { month:"short", day
 function renderSince(feeds, diapers){
   const short=d=>{ const a=ago(d); return a.replace(/ ago$/,""); };
   $("heroFeed").classList.toggle("hidden", !trk("feed"));
-  $("heroCard").classList.toggle("hidden", !trk("feed") && !(trk("diaper") && diapers.length));
+  $("heroCard").classList.toggle("hidden", !trk("feed") && !(trk("diaper") && diapers.length) && !trk("sleep"));
   if(feeds.length){
     const f=feeds[0], d=toDate(f.t), who=whoName(f.createdBy), lbl=FEED_LABEL[f.feedType]||"";
     $("heroFeedIcon").innerHTML=iconFor(f);
@@ -2423,6 +2609,126 @@ function renderSince(feeds, diapers){
   } else hide("heroDiaper");
 }
 
+/* ---------- sleep ----------
+   A sleep is one event: t = fell asleep, end = woke up (null while asleep), kind = "nap" | "night".
+   Any family member can end a running sleep (the rules allow setting end/endBy on an open sleep). */
+function slKindFor(d){ const h=d.getHours(); return (h>=19 || h<6) ? "night" : "nap"; }
+function runningSleep(){ return events.filter(e=>e.type==="sleep" && !e.end).sort((a,b)=>toDate(b.t)-toDate(a.t))[0] || null; }
+// AASM 2016 recommended sleep per 24 h (naps included); none under 4 months
+function sleepBand(){
+  const dob=babyDob(); if(!dob) return null;
+  const mo=(Date.now()-dob)/86400000/30.4375;
+  if(mo<4) return null; if(mo<12) return [12,16,"4–12 months"]; if(mo<24) return [11,14,"1–2 years"]; if(mo<=60) return [10,13,"3–5 years"]; return null;
+}
+// minutes asleep inside one calendar day, split into night and naps; sleeps crossing midnight count on both days
+function sleepDay(sleeps, k){
+  const d0=new Date(k), d1=addDays(d0,1), now=new Date();
+  let night=0, nap=0, naps=0, longest=0;
+  sleeps.forEach(e=>{
+    const st=toDate(e.t), en=e.end?toDate(e.end):now;
+    const a=Math.max(st,d0), b=Math.min(en,d1); if(b<=a) return;
+    const m=(b-a)/60000;
+    if(e.kind==="night") night+=m; else { nap+=m; naps++; }
+    if(en>=d0 && en<d1 || (!e.end && k===now.toDateString())) longest=Math.max(longest, en-st);
+  });
+  return { night, nap, naps, total:night+nap, longest };
+}
+const hm=m=>dur(m*60000);
+function sleepLineHTML(sleeps, k, isToday){
+  const sd=sleepDay(sleeps, k);
+  if(!sd.total) return isToday ? `<div class="pump-line sleep-line" data-trend="sleep"><span class="pi" aria-hidden="true">${ICON.sleep}</span><span>No sleep logged${isToday?" today":""}</span></div>` : "";
+  const parts=[]; if(sd.night) parts.push(`night ${hm(sd.night)}`); if(sd.naps) parts.push(`${sd.naps} nap${sd.naps>1?"s":""} ${hm(sd.nap)}`);
+  const band=sleepBand(), max=band?band[1]+2:18, pct=v=>Math.min(100, v/60/max*100);
+  const bar = band ? `<div class="rbar" aria-hidden="true"><span class="rz" style="left:${pct(band[0]*60)}%;right:${100-pct(band[1]*60)}%"></span><i style="width:${pct(sd.total)}%"></i></div>
+    <div class="rbar-l"><span>${sd.longest?`Longest stretch ${dur(sd.longest)}`:""}</span><span>AASM ${band[0]}–${band[1]} h${isToday?" (whole day)":""}</span></div>`
+    : (sd.longest ? `<div class="rbar-l"><span>Longest stretch ${dur(sd.longest)}</span></div>` : "");
+  return `<div class="pump-line sleep-line" data-trend="sleep" role="button" tabindex="0" aria-label="Sleep ${hm(sd.total)}. Open sleep trends"><span class="pi" aria-hidden="true">${ICON.sleep}</span><span>Sleep <b>${hm(sd.total)}</b>${isToday?" so far":""}${parts.length?" · "+parts.join(" · "):""}</span></div>${bar}`;
+}
+// top card: asleep (counting up) with Woke up, or awake for … with Start sleep
+function renderSleepHero(){
+  const on=trk("sleep"); $("heroSleep").classList.toggle("hidden", !on); if(!on) return;
+  $("heroSleepHr").classList.toggle("hidden", $("heroFeed").classList.contains("hidden") && $("heroDiaper").classList.contains("hidden"));
+  const run=runningSleep(), btn=$("slBtn");
+  if(run){
+    const st=toDate(run.t), ms=Date.now()-st, stale=ms>14*3600000;
+    $("slL").innerHTML=`<span class="live"></span>Asleep · ${run.kind==="night"?"night":"nap"}`;
+    $("slV").textContent=dur(ms);
+    $("slS").textContent= stale ? "Still asleep? Set when she woke".replace("she", household&&household.babySex==="boys"?"he":"she") : `since ${fmtTime(st)}`;
+    btn.textContent= stale ? "Set wake time" : "Woke up"; btn.className="wake"; btn.dataset.act= stale ? "edit" : "wake"; btn.dataset.id=run.id;
+  } else {
+    const last=events.filter(e=>e.type==="sleep" && e.end).sort((a,b)=>toDate(b.end)-toDate(a.end))[0];
+    if(last){
+      const en=toDate(last.end);
+      $("slL").textContent="Awake for"; $("slV").textContent=dur(Date.now()-en);
+      $("slS").textContent=`after a ${dur(en-toDate(last.t))} ${last.kind==="night"?"night sleep":"nap"}`;
+    } else { $("slL").textContent="Sleep"; $("slV").textContent="—"; $("slS").textContent="Tap Start sleep when she falls asleep".replace("she", household&&household.babySex==="boys"?"he":"she"); }
+    btn.textContent="Start sleep"; btn.className="wake soft"; btn.dataset.act="start";
+  }
+}
+async function wakeNow(ev, when){
+  const en=when||new Date();
+  if(en<=toDate(ev.t)){ showToast("Woke up must be after fell asleep"); haptic("warn"); return false; }
+  ev.end=Timestamp.fromDate(en); localChangeAt=Date.now(); justLogged={ id:ev.id, at:Date.now() };
+  haptic("success"); render();
+  showToast(`Woke up · slept ${dur(en-toDate(ev.t))}`);
+  try{ await updateDoc(doc(db,"households",householdId,"events",ev.id), { end:Timestamp.fromDate(en), endBy:currentUser.uid }); }catch(e){}
+  return true;
+}
+$("slBtn").onclick = () => {
+  const b=$("slBtn"), act=b.dataset.act;
+  if(act==="wake"){ const ev=events.find(e=>e.id===b.dataset.id); if(ev) wakeNow(ev); }
+  else if(act==="edit") openEdit(b.dataset.id);
+  else openSheet("sleep");
+};
+// sleep sheet
+let slMode="now", slKind=null, slKindTouched=false;
+function paintSleepSheet(){
+  const run=runningSleep();
+  qsa("#slTabs button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.sl===slMode));
+  $("slTabs").classList.toggle("hidden", slMode==="run");
+  $("slPast").classList.toggle("hidden", slMode!=="past");
+  $("slWhen").classList.toggle("hidden", slMode==="past");
+  $("slKindWrap").classList.toggle("hidden", slMode==="run");
+  $("slWhenLbl").textContent = slMode==="run" ? "Woke up" : "Fell asleep";
+  if(!slKindTouched){ const ref = slMode==="past" ? ($("slStart").value?new Date($("slStart").value):new Date()) : whenOf($("sheet-sleep")); slKind=slKindFor(ref); }
+  qsa("#slKind button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.slk===slKind));
+  if(slMode==="past"){
+    const a=new Date($("slStart").value), z=new Date($("slEnd").value), ok=!isNaN(a)&&!isNaN(z)&&z>a;
+    $("slDur").innerHTML = ok ? `Slept <b>${dur(z-a)}</b>` : "Woke up must be after fell asleep";
+    $("sleepBtn").textContent = ok ? `Save ${dur(z-a)} ${slKind}` : "Save";
+  } else if(slMode==="run"){
+    $("sleepBtn").textContent="Woke up";
+    $("sleepHint").textContent = run ? `Asleep since ${fmtTime(toDate(run.t))} (${run.kind==="night"?"night":"nap"}) · ${dur(Date.now()-toDate(run.t))} so far.` : "";
+  } else $("sleepBtn").textContent = `Start ${slKind==="night"?"night sleep":"nap"}`;
+}
+qsa("#slTabs button").forEach(b=>b.onclick=()=>{ slMode=b.dataset.sl; haptic("select"); paintSleepSheet(); });
+qsa("#slKind button").forEach(b=>b.onclick=()=>{ slKind=b.dataset.slk; slKindTouched=true; haptic("select"); paintSleepSheet(); });
+["slStart","slEnd"].forEach(id=>$(id).addEventListener("input", paintSleepSheet));
+$("sleepTime").addEventListener("change", ()=>setTimeout(paintSleepSheet,0));
+$("sleepBtn").onclick = async () => {
+  const sh=$("sheet-sleep");
+  if(slMode==="run"){ const run=runningSleep(); if(!run) return closeSheet(); if(await wakeNow(run, whenOf(sh))) closeSheet(); return; }
+  if(slMode==="past"){
+    const a=new Date($("slStart").value), z=new Date($("slEnd").value);
+    if(isNaN(a)) return shakeField($("slStart"));
+    if(isNaN(z) || z<=a){ showToast("Woke up must be after fell asleep"); return shakeField($("slEnd")); }
+    if(z>new Date()){ showToast("Woke up can't be in the future"); return shakeField($("slEnd")); }
+    closeSheet(); addEvent({ type:"sleep", t:Timestamp.fromDate(a), end:Timestamp.fromDate(z), kind:slKind }, `${dur(z-a)} ${slKind==="night"?"night sleep":"nap"}`);
+    return;
+  }
+  const when=whenOf(sh); closeSheet();
+  addEvent({ type:"sleep", t:Timestamp.fromDate(when), end:null, kind:slKind }, `${slKind==="night"?"night sleep":"nap"} started`);
+};
+// edit sheet: sleep
+let editSlKind="nap";
+function paintEditSleep(){
+  qsa("#editSlKind button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.eslk===editSlKind));
+  const a=new Date($("editSlStart").value), z=new Date($("editSlEnd").value);
+  $("editSlDur").innerHTML = isNaN(z) ? "Still asleep · leave Woke up empty" : (z>a ? `Slept <b>${dur(z-a)}</b>` : "Woke up must be after fell asleep");
+}
+qsa("#editSlKind button").forEach(b=>b.onclick=()=>{ editSlKind=b.dataset.eslk; haptic("select"); paintEditSleep(); });
+["editSlStart","editSlEnd"].forEach(id=>$(id).addEventListener("input", paintEditSleep));
+
 /* day cards: total, recommended feed, type split, diaper counts — swipe for earlier days */
 function buildDayCards(feeds, diapers, weights){
   const FT = window.FEED_TARGET || null;
@@ -2432,8 +2738,10 @@ function buildDayCards(feeds, diapers, weights){
   feeds.forEach(e=>{ const k=dayKey(toDate(e.t)); (days[k]=days[k]||{f:[],d:[]}).f.push(e); });
   diapers.forEach(e=>{ const k=dayKey(toDate(e.t)); (days[k]=days[k]||{f:[],d:[]}).d.push(e); });
   events.filter(e=>e.type==="pump").forEach(e=>{ const k=dayKey(toDate(e.t)); days[k]=days[k]||{f:[],d:[]}; });
-  const tF=trk("feed"), tD=trk("diaper"), tP=trk("pump");
-  $("days").classList.toggle("hidden", !tF && !tD && !tP);
+  const sleeps=events.filter(e=>e.type==="sleep");
+  sleeps.forEach(e=>{ const st=toDate(e.t), en=e.end?toDate(e.end):new Date(); for(let d=day0(st); d<=en; d=addDays(d,1)){ const k=d.toDateString(); days[k]=days[k]||{f:[],d:[]}; } });
+  const tF=trk("feed"), tD=trk("diaper"), tP=trk("pump"), tS=trk("sleep");
+  $("days").classList.toggle("hidden", !tF && !tD && !tP && !tS);
   let keys=Object.keys(days).filter(k=>k!==todayKey).sort((a,b)=>new Date(b)-new Date(a));
   keys=[todayKey, ...keys].slice(0,21);
   const box=$("days"), keepScroll=box.scrollLeft;
@@ -2500,6 +2808,7 @@ function buildDayCards(feeds, diapers, weights){
       ${bfLine}
       ${meta}` : ""}
       ${pumpLine || (!tF && !tD && tP ? `<div class="meta">No pumping logged.</div>` : "")}
+      ${tS ? sleepLineHTML(sleeps, k, k===todayKey) : ""}
       ${(tF||tD) ? `<div class="counts">${tD?`<span><b${k===todayKey?' id="todayWet"':""}>${wet}</b> wet</span><span><b${k===todayKey?' id="todayDirty"':""}>${dirty}</b> dirty</span>`:""}${tF?`<span><b${k===todayKey?' id="todayFeeds"':""}>${day.f.length}</b> feeds</span>`:""}</div>` : ""}
     </article>`;
   }).join("");
@@ -2535,34 +2844,35 @@ $("days").addEventListener("scroll", () => {
 
 /* timeline: a connected line through each day — icon per entry, who logged it, long gaps between feeds.
    Home shows today and yesterday; the full history opens on its own page. Tap an entry to edit it. */
+function tlT(e){ return e.type==="sleep" ? (e.end ? toDate(e.end) : new Date()) : toDate(e.t); }
 function timelineHTML(items, gapOf){
   const groups={};
-  items.forEach(it=>{ const k=dayKey(toDate(it.t)); (groups[k]=groups[k]||[]).push(it); });
+  items.forEach(it=>{ const k=dayKey(tlT(it)); (groups[k]=groups[k]||[]).push(it); });
   const now=Date.now();
   return Object.keys(groups).sort((a,b)=>new Date(b)-new Date(a)).map((k,gi)=>`
     <div class="tl-day"><h2>${esc(dayLabel(k))}</h2></div>
     <div class="tl-list" role="list">${groups[k].map(it=>{
-      const { what, sub } = eventText(it), who=whoName(it.createdBy), time=fmtTime(toDate(it.t));
+      const { what, sub, live } = eventText(it), who=whoName(it.createdBy), time = live ? "now" : fmtTime(tlT(it));
       const jl = justLogged && justLogged.id===it.id && (now-justLogged.at)<2600;
       const g = gapOf.get(it.id);
       const gap = g>=3*3600000 ? `<div class="tl-gap" aria-hidden="true"><span>${dur(g)} since the feed before</span></div>` : "";
       return `<button class="tl-item${jl?" just":""}${it.type==="pump"?" pump":""}" role="listitem" data-edit="${it.id}" aria-label="${esc(what)} at ${time}${who?`, by ${esc(who)}`:""}. Tap to edit"${jl?` style="animation-delay:-${now-justLogged.at}ms"`:""}>
         <span class="time num">${time}</span>
         <span class="node" aria-hidden="true">${iconFor(it)}</span>
-        <span class="what">${esc(what)}${sub?`<small>${esc(sub)}</small>`:""}</span>
+        <span class="what">${live?'<span class="live"></span>':""}${esc(what)}${sub?`<small>${esc(sub)}</small>`:""}</span>
         ${who?`<span class="who">${esc(who)}</span>`:"<span></span>"}
       </button>${gap}`;
     }).join("")}</div>`).join("");
 }
 function renderTimeline(){
-  const items=[...events].sort((a,b)=>toDate(b.t)-toDate(a.t));
+  const items=[...events].sort((a,b)=>tlT(b)-tlT(a));
   const feedsDesc=items.filter(e=>e.type==="feed"), gapOf=new Map();
   for(let i=0;i<feedsDesc.length-1;i++) gapOf.set(feedsDesc[i].id, toDate(feedsDesc[i].t)-toDate(feedsDesc[i+1].t));
   const tl=$("timeline");
   if(!items.length){ tl.innerHTML=""; $("historyList").innerHTML=""; hide("historyBtn"); show("emptyState"); return; }
   hide("emptyState");
   const recentKeys=new Set([new Date().toDateString(), new Date(Date.now()-864e5).toDateString()]);
-  const recent=items.filter(it=>recentKeys.has(dayKey(toDate(it.t))));
+  const recent=items.filter(it=>recentKeys.has(dayKey(tlT(it))));
   tl.innerHTML = recent.length ? timelineHTML(recent, gapOf) : `<div class="tl-day"><h2>Today</h2></div><div class="tl-none">Nothing logged today or yesterday.</div>`;
   $("historyBtn").classList.toggle("hidden", recent.length===items.length);
   $("historyList").innerHTML = timelineHTML(items, gapOf);
@@ -3094,19 +3404,44 @@ function renderFeedChart(feeds){
   $("chart").innerHTML = bars.map(d=>`<div class="b${d.isToday?" today":""}"><span class="v num">${d.total||""}</span><i style="height:${(d.total/maxV)*100}%"></i><span class="l${d.show?" show":""}">${esc(d.label)}</span></div>`).join("");
 }
 
+/* Trends tab: feed volume, pumping, sleep — one range for all three */
+function renderTrends(){
+  if(!household) return;
+  const feeds=events.filter(e=>e.type==="feed"), pumps=events.filter(e=>e.type==="pump"), sleeps=events.filter(e=>e.type==="sleep");
+  renderSleepChart(sleeps); renderPumpChart(pumps, feeds); renderFeedChart(feeds);
+  const none=["sleepWrap","pumpWrap","trendWrap"].every(id=>$(id).classList.contains("hidden"));
+  $("trHead").classList.toggle("hidden", none); $("trendsEmpty").classList.toggle("hidden", !none);
+}
+function renderSleepChart(sleeps){
+  if(!sleeps.length || !trk("sleep")){ hide("sleepWrap"); return; }
+  show("sleepWrap");
+  const B=trendBuckets(trendFirst(sleeps)), weekly=B.some(b=>b.keys.length>1), dense=B.length>7;
+  let sumN=0, sumD=0, n=0, maxV=60*14;
+  const bars=B.map(b=>{
+    let nn=0, dd=0, had=0;
+    b.keys.forEach(k=>{ const sd=sleepDay(sleeps,k); if(sd.total){ nn+=sd.night; dd+=sd.nap; had++; sumN+=sd.night; sumD+=sd.nap; n++; } });
+    if(weekly && had){ nn/=had; dd/=had; }
+    const tot=nn+dd; maxV=Math.max(maxV,tot); return { ...b, nn, dd, tot };
+  });
+  const tail = weekly ? `${rangeText()} · weekly average` : rangeText();
+  $("sleepSum").innerHTML = n ? `Average <b>${hm(Math.round((sumN+sumD)/n))}</b> · night ${hm(Math.round(sumN/n))} + naps ${hm(Math.round(sumD/n))} · ${tail}` : `No sleep in the ${rangeText()}.`;
+  $("sleepChart").classList.toggle("dense", dense);
+  $("sleepChart").innerHTML = bars.map(d=>`<div class="b${d.isToday?" today":""}"><span class="v num">${d.tot?Math.floor(d.tot/60)+"h":""}</span><div class="st" style="height:${d.tot/maxV*100}%">${d.dd?`<i class="d" style="height:${d.dd/d.tot*100}%"></i>`:""}${d.nn?`<i class="n" style="height:${d.nn/d.tot*100}%"></i>`:""}</div><span class="l${d.show?" show":""}">${esc(d.label)}</span></div>`).join("");
+}
+
 /* show or hide each section across the app */
 function applyTrack(){
   const btns=qsa(".quick .qbtn"); let n=0;
   btns.forEach(b=>{ const on=trk(b.dataset.open); b.classList.toggle("hidden", !on); if(on) n++; });
   const q=document.querySelector(".quick"); q.style.gridTemplateColumns=`repeat(${Math.max(1,n)},1fr)`; q.classList.toggle("hidden", !n);
-  $("milestoneBtn").classList.toggle("hidden", !trk("ms"));
-  $("vaxBtn").classList.toggle("hidden", !trk("vax"));
+  $("healthBtn").classList.toggle("hidden", !HTABS.some(t=>htabOn(t[0])));
+  if(openPanelEl && HTABS.some(t=>t[2]===openPanelEl.id)){ paintHTabs(); if(!htabOn(hTab)) openHealth(null, true); }
   const gw=trk("weight");
   $("growthBtn").classList.toggle("hidden", !gw && !trk("feed") && !trk("pump"));
   $("growthBtn").setAttribute("aria-label", gw?"Growth":"Trends");
-  $("growthTitle").textContent = gw ? "Growth" : "Trends";
+
   $("weightCard").classList.toggle("hidden", !gw); $("growthCard").classList.toggle("hidden", !gw);
-  const names=[["feed","Feed"],["diaper","Diaper"],["pump","Pump"],["weight","Measure"]].filter(([k])=>trk(k)).map(x=>x[1]);
+  const names=[["feed","Feed"],["diaper","Diaper"],["pump","Pump"],["weight","Measure"],["sleep","Sleep"]].filter(([k])=>trk(k)).map(x=>x[1]);
   $("emptyMsg").textContent = names.length ? `Nothing logged yet. Tap ${names.length>1?names.slice(0,-1).join(", ")+" or "+names.at(-1):names[0]} below to start.` : "Nothing to log: every section is switched off in Settings.";
   if(!$("settingsPanel").hidden) paintTrack();
 }
@@ -3168,6 +3503,70 @@ function vxPlan(){
   return { visits, today };
 }
 const VX_ST={ done:"Done", due:"Due now", over:"Overdue", up:"Upcoming" };
+/* appointment: a date the doctor gave for a visit's vaccines (per baby, shared with the family) */
+function vxAppt(visitId){ const a=household && household.vaxAppt && household.vaxAppt[visitId]; return a && a.on ? { date:parseYmd(a.on), by:a.by } : null; }
+let apptFor=null;
+function openApptSheet(visitId){
+  const plan=vxPlan(); if(!plan) return;
+  const v=plan.visits.find(x=>x.id===visitId); if(!v) return;
+  const pend=v.doses.filter(d=>!d.given), sched=(pend.length?pend:v.doses).reduce((m,d)=>d.due<m?d.due:m, (pend[0]||v.doses[0]).due), ap=vxAppt(visitId);
+  apptFor=visitId;
+  $("apptTitle").textContent=`Appointment for ${v.label} vaccines`;
+  $("apptHint").textContent=`The schedule date is ${vxFmt(sched, true)}. Set the date your doctor gave you.`;
+  $("apptDate").value=ymd(ap ? ap.date : sched); $("apptDate").min=ymd(addDays(new Date(),-60));
+  $("apptClear").classList.toggle("hidden", !ap);
+  openSheet("appt");
+}
+function apptWrite(val){
+  const k=apptFor; if(!k) return; apptFor=null;
+  household.vaxAppt=Object.assign({}, household.vaxAppt); if(val) household.vaxAppt[k]=val; else delete household.vaxAppt[k];
+  updateDoc(doc(db,"households",householdId), { [bkey("vaxAppt")+"."+k]: val || null }).catch(()=>{});
+  closeSheet(); haptic(val?"success":"undo"); renderVax(); render();
+}
+$("apptSave").onclick=()=>{ const v=$("apptDate").value; if(!v) return shakeField($("apptDate")); apptWrite({ on:v, by:currentUser.uid }); showToast(`Appointment set · ${vxFmt(parseYmd(v))}`); };
+$("apptClear").onclick=()=>{ apptWrite(null); showToast("Back to the schedule date"); };
+
+/* dashboard reminder: vaccines due within 2 weeks (or recently missed), else a new milestone checkpoint.
+   × hides that one reminder on this phone; a new date or the next checkpoint brings a new card. */
+function dismissed(){ try{ return JSON.parse(localStorage.getItem("pokie.dismiss")||"[]"); }catch(e){ return []; } }
+function dueReminder(){
+  if(!household) return null;
+  const dob=babyDob(); if(!dob) return null;
+  const today=day0(new Date()), pre=`${householdId}:${activeBaby}:`;
+  if(trk("vax")){
+    const plan=vxPlan(), next=plan && plan.visits.find(v=>v.st!=="done");
+    if(next){
+      const pend=next.doses.filter(d=>!d.given), sched=pend.reduce((m,d)=>d.due<m?d.due:m, pend[0].due), ap=vxAppt(next.id), when=ap?ap.date:sched;
+      const n=Math.round((when-today)/86400000), key=pre+`vax:${next.id}:${ymd(when)}`;
+      if(n<=14 && n>=-30 && !dismissed().includes(key)){
+        const title = n>0 ? `${next.label} vaccines on ${vxFmt(when)}` : n===0 ? `${next.label} vaccines today` : `${next.label} vaccines were due ${vxFmt(when)}`;
+        const sub = n>0 ? `In ${vxDaysTxt(n)} · ${ap?"your appointment":"by the schedule"} · tap to see which` : n===0 ? "Tap to see which, and tick them when given" : `${vxDaysTxt(-n)} ago · tick them when given`;
+        return { key, tab:"vax", icon:TRACK_ICON.vax || "", title, sub };
+      }
+    }
+  }
+  if(trk("ms") && window.MILESTONES){
+    for(const e of window.MILESTONES){
+      const at=day0(addMonths(dob,e.age)), n=Math.round((at-today)/86400000), key=pre+`ms:${e.age}`;
+      if(n<=7 && n>=-21 && !msItems(e).every(msSeen) && !dismissed().includes(key))
+        return { key, tab:"ms", icon:TRACK_ICON.ms || "", title:`New milestones to look for at ${msLong(e.age)}`, sub: n>0 ? `Checkpoint in ${vxDaysTxt(n)} · tap to see what's typical` : "Tap to see what's typical by now" };
+    }
+  }
+  return null;
+}
+function renderDueCard(){
+  if(!TRACK_ICON.feed) trackIcons();
+  const r=dueReminder(), box=$("dueCard");
+  if(!r){ box.classList.add("hidden"); box.innerHTML=""; return; }
+  box.classList.remove("hidden");
+  box.innerHTML=`<div class="dcard" role="button" tabindex="0" data-due="${r.tab}"><span class="ic" aria-hidden="true">${r.icon}</span><span><b>${esc(r.title)}</b><small>${esc(r.sub)}</small></span><button class="x" type="button" data-dismiss="${esc(r.key)}" aria-label="Dismiss this reminder">×</button></div>`;
+}
+$("dueCard").addEventListener("click", e=>{
+  const x=e.target.closest("[data-dismiss]");
+  if(x){ const d=dismissed(); d.push(x.dataset.dismiss); try{ localStorage.setItem("pokie.dismiss", JSON.stringify(d.slice(-50))); }catch(err){}
+    haptic("tick"); const c=$("dueCard").firstElementChild; A(c,{ opacity:[1,0], height:[c.offsetHeight+"px","0px"], marginBottom:["16px","0px"] },{ duration:.22 }).then(renderDueCard); return; }
+  const c=e.target.closest("[data-due]"); if(c) openHealth(c.dataset.due);
+});
 function renderVax(){
   if(!household) return;
   const plan=vxPlan();
@@ -3177,10 +3576,13 @@ function renderVax(){
   const next=visits.find(v=>v.st!=="done");
   const all=visits.flatMap(v=>v.doses), dueSoFar=all.filter(d=>d.due<=today), givenSoFar=dueSoFar.filter(d=>d.given);
   if(next){
-    const pend=next.doses.filter(d=>!d.given), when=pend.reduce((m,d)=>d.due<m?d.due:m, pend[0].due), n=Math.round((when-today)/86400000);
+    const pend=next.doses.filter(d=>!d.given), sched=pend.reduce((m,d)=>d.due<m?d.due:m, pend[0].due), ap=vxAppt(next.id);
+    const when=ap ? ap.date : sched, n=Math.round((when-today)/86400000);
+    const apBy = ap && ap.by ? whoName(ap.by) : "";
     $("vxNext").innerHTML = `<div class="vx-next-l">Next vaccines</div><div class="vx-next-v">${esc(next.label)}</div>
-      <div class="vx-next-d">${n>0 ? `Due <b>${vxFmt(when)}</b> · in ${vxDaysTxt(n)}` : n===0 ? `Due <b>today</b>` : `Due since <b>${vxFmt(when)}</b> · ${vxDaysTxt(-n)} ago`}</div>
+      <div class="vx-next-d">${n>0 ? `${ap?"Appointment":"Due"} <b>${vxFmt(when)}</b> · in ${vxDaysTxt(n)}` : n===0 ? `${ap?"Appointment":"Due"} <b>today</b>` : `${ap?"Appointment was":"Due since"} <b>${vxFmt(when)}</b> · ${vxDaysTxt(-n)} ago`}</div>
       <div class="vx-chips">${pend.map(d=>`<span class="vx-chip${d.extra?" x":""}">${esc(d.name)}</span>`).join("")}</div>
+      <div class="appt"><div class="t">${ap ? `<small>Appointment${apBy?` · set by ${esc(apBy==="You"?"you":apBy)}`:""}</small><b>${vxFmt(ap.date)}</b> <small style="display:inline">· schedule says ${vxFmt(sched)}</small>` : `<small>Got a date from your doctor?</small><b>Schedule: ${vxFmt(sched)}</b>`}</div><button type="button" data-vappt="${next.id}">${ap?"Change":"Set date"}</button></div>
       <button class="cta" data-vgive="${next.id}" style="margin-top:var(--s2)">Mark as given</button>
       <div class="vx-prog">${givenSoFar.length} of ${dueSoFar.length} doses due so far are ticked</div>`;
   } else $("vxNext").innerHTML = `<div class="vx-next-l">All done</div><div class="vx-next-v">Every dose ticked</div>`;
@@ -3189,7 +3591,7 @@ function renderVax(){
     const dates=[...new Set(v.doses.filter(d=>d.given).map(d=>d.given.on))];
     const sub = v.st==="done" ? `Given ${dates.map(x=>vxFmt(parseYmd(x),true)).join(", ")}` : `${v.at.d===0?"":"Due "}${vxFmt(v.base, true)}`;
     return `<section class="sec card vx-visit${next && v.id===next.id?" cur":""}" data-visit="${v.id}">
-      <div class="vx-vh"><div class="vx-vt"><b>${esc(v.label)}</b><div class="vx-vd">${sub}</div></div><span class="vx-st ${v.st}">${VX_ST[v.st]}</span></div>
+      <div class="vx-vh"><div class="vx-vt"><b>${esc(v.label)}</b><div class="vx-vd">${sub}</div>${v.st!=="done" && vxAppt(v.id) ? `<span class="vx-appt">Appointment ${vxFmt(vxAppt(v.id).date)}</span>`:""}</div><span class="vx-st ${v.st}">${VX_ST[v.st]}</span></div>
       ${v.doses.map(d=>{
         const later = !d.given && Math.abs(d.due-v.base)>2*86400000 ? `<small>Due ${vxFmt(d.due,true)} (after the earlier dose)</small>` : "";
         return `<button class="vx-d${d.extra?" x":""}" data-vdose="${d.id}" data-vvisit="${v.id}" aria-pressed="${!!d.given}">
@@ -3244,6 +3646,7 @@ $("vaxSave").onclick=()=>{
 };
 $("vaxRemove").onclick=()=>{ if(!vxSheet) return; const ch={}; vxSheet.ids.forEach(id=>ch[id]=null); vxSheet=null; closeSheet(); haptic("undo"); vxWrite(ch); };
 $("vaxPanel").addEventListener("click", e=>{
+  const a=e.target.closest("[data-vappt]"); if(a){ openApptSheet(a.dataset.vappt); return; }
   const g=e.target.closest("[data-vgive]"); if(g){ openVaxSheet(g.dataset.vgive); return; }
   const d=e.target.closest("[data-vdose]"); if(d) openVaxSheet(d.dataset.vvisit, d.dataset.vdose);
 });
@@ -3321,12 +3724,13 @@ $("msList").addEventListener("click", ev => {
 function render(){
   if(!household || loadState) return;
   filterEvents(); applyTrack();
+  if(!$("sheet-sleep").hidden && slMode==="run") paintSleepSheet();
   const feeds = events.filter(e=>e.type==="feed");
   const diapers = events.filter(e=>e.type==="diaper");
   const measures = events.filter(e=>e.type==="weight").sort((a,b)=>toDate(a.t)-toDate(b.t));
   const weights = measures.filter(e=>e.kg>0);
 
-  renderSince(feeds, diapers);
+  renderSince(feeds, diapers); renderSleepHero(); renderDueCard();
   renderBabyStrip();
   if(!$("milestonePanel").hidden) renderMilestones();
   if(!$("vaxPanel").hidden) renderVax();
@@ -3337,9 +3741,7 @@ function render(){
   renderWeight(weights);
   renderWeightChart(weights);
   renderGrowth(measures);
-  renderFeedChart(feeds);
-  renderPumpChart(events.filter(e=>e.type==="pump"), feeds);
-  $("trHead").classList.toggle("hidden", $("pumpWrap").classList.contains("hidden") && $("trendWrap").classList.contains("hidden"));
+  renderTrends();
   syncBabyDetails();
 
   // first paint: sections fade up in order, once per open

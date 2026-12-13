@@ -142,9 +142,12 @@ service cloud.firestore {
         // new entries are yours; an admin may also restore someone else's entry (Undo after delete)
         allow create: if isMemberOf(hh(hid)) && !pendingOf(hh(hid))
           && (request.resource.data.createdBy == me() || isAdminOf(hh(hid)));
+        // anyone in the family may end a running sleep (set end/endBy on an open sleep only)
         allow update: if isMemberOf(hh(hid)) && !pendingOf(hh(hid))
           && request.resource.data.createdBy == resource.data.createdBy
-          && (resource.data.createdBy == me() || isAdminOf(hh(hid)));
+          && ((resource.data.createdBy == me() || isAdminOf(hh(hid)))
+              || (resource.data.get('type', '') == 'sleep' && resource.data.get('end', null) == null
+                  && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['end', 'endBy'])));
         allow delete: if isMemberOf(hh(hid)) && !pendingOf(hh(hid))
           && (resource.data.createdBy == me() || isAdminOf(hh(hid)));
       }

@@ -1,5 +1,8 @@
 # Every push to main puts the app live: website + Firestore security rules.
-# The server function (nightly household purge) deploys only when functions/ changes.
+# No stored key: GitHub signs in to Google Cloud directly (Workload Identity Federation),
+# and Google only accepts it from the drpgupta90/pokie-tracker repo.
+# The server function (nightly purge) changes rarely; deploy it from a computer with
+# `firebase deploy --only functions`.
 name: Deploy to Firebase
 
 on:
@@ -11,23 +14,11 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
-jobs:
-  changes:
-    runs-on: ubuntu-latest
-    outputs:
-      functions: ${{ steps.f.outputs.functions }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 2
-      - id: f
-        run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -q '^functions/'; then
-            echo "functions=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "functions=false" >> "$GITHUB_OUTPUT"
-          fi
+permissions:
+  contents: read
+  id-token: write
 
+jobs:
   site:
     runs-on: ubuntu-latest
     steps:
@@ -35,31 +26,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Write service-account key
-        env:
-          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
-      - name: Deploy website and rules
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
-        run: npx --yes firebase-tools@14 deploy --only hosting,firestore:rules --project pokie-tracker --non-interactive
-
-  functions:
-    needs: changes
-    if: needs.changes.outputs.functions == 'true'
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: google-github-actions/auth@v2
         with:
-          node-version: 22
-      - run: npm install --omit=dev
-        working-directory: functions
-      - name: Write service-account key
-        env:
-          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
-        run: printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
-      - name: Deploy server function
-        env:
-          GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/sa.json
-        run: npx --yes firebase-tools@14 deploy --only functions --project pokie-tracker --non-interactive --force
+          workload_identity_provider: projects/249301475608/locations/global/workloadIdentityPools/github/providers/github-provider
+          service_account: github-deploy@pokie-tracker.iam.gserviceaccount.com
+      - name: Deploy website and rules
+        run: npx --yes firebase-tools@14 deploy --only hosting,firestore:rules --project pokie-tracker --non-interactive

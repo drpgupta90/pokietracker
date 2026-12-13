@@ -502,6 +502,14 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 /* trend range: 7D / 15D / 30D / All */
 .tr-head{ display:flex; align-items:center; justify-content:space-between; gap:var(--s1); margin:var(--s3) 2px var(--s1); }
 .tr-head h3{ margin:0; }
+.g-head{ display:flex; align-items:center; justify-content:space-between; gap:var(--s1); flex-wrap:wrap; margin-bottom:var(--s2); }
+.g-head h3{ margin:0; }
+.g-change{ color:var(--text-2); font-size:var(--t-14); margin:-4px 0 var(--s1); }
+.g-change b{ color:var(--text); }
+.g-change:empty{ display:none; }
+.tg-k:empty{ visibility:hidden; }
+#weightInput::placeholder, #editKg::placeholder, #sheet-weight .mini input::placeholder, #editWeight .mini input::placeholder{ color:var(--text-2); opacity:.35; }
+#sheet-weight .mini input, #editWeight .mini input{ width:4.2ch; font-size:20px; }
 .rng{ display:flex; gap:2px; background:var(--surface); padding:3px; border-radius:var(--r-pill); }
 .rng button{ font:inherit; font-weight:600; font-size:13px; line-height:1; padding:8px 11px; border-radius:var(--r-pill); color:var(--text-2); background:none; border:0; min-height:32px; }
 .rng button[aria-pressed="true"]{ background:color-mix(in srgb, var(--accent) 22%, var(--surface)); color:var(--text); }
@@ -552,6 +560,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .row2{ display:flex; gap:var(--s1); align-items:center; }
 .row2 .field{ flex:1; }
 .mini{ width:72px; flex:0 0 auto; text-align:center; padding:0 var(--s1); }
+#sheet-weight .two .mini, #editWeight .two .mini{ width:auto; padding:6px; text-align:left; }
 
 /* ---------- toast ---------- */
 .toast{ position:fixed; left:var(--s2); right:var(--s2); bottom:calc(100px + env(safe-area-inset-bottom)); z-index:50; max-width:calc(var(--col) - 32px); margin:0 auto;
@@ -698,7 +707,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <button class="qbtn q-primary" data-open="feed" aria-label="Log a feed"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.2 5.6c0-1.6.8-2.8 1.8-2.8s1.8 1.2 1.8 2.8"/><rect x="8.6" y="5.6" width="6.8" height="2.4" rx=".8"/><path d="M9.2 8c-.9 1-1.4 2.2-1.4 3.6V19a2.2 2.2 0 0 0 2.2 2.2h4a2.2 2.2 0 0 0 2.2-2.2v-7.4c0-1.4-.5-2.6-1.4-3.6"/><path d="M7.8 14.4h8.4V19a2.2 2.2 0 0 1-2.2 2.2h-4A2.2 2.2 0 0 1 7.8 19z" fill="currentColor" fill-opacity=".18" stroke="none"/><path d="M13.6 11.2h2.6M14.4 13.6h1.8M13.6 16h2.6" stroke-opacity=".7"/></svg><span>Feed</span></button>
     <button class="qbtn q-secondary" data-open="diaper" aria-label="Log a diaper"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 6h18.4v3.2c-2.4.4-3.6 2.2-4.2 4.4-.8 3-2.4 5-5 5s-4.2-2-5-5C6.4 11.4 5.2 9.6 2.8 9.2z" fill="currentColor" fill-opacity=".18"/><path d="M2.8 8.6h18.4"/><path d="M5.4 6v2.6M18.6 6v2.6"/></svg><span>Diaper</span></button>
     <button class="qbtn q-pump" data-open="pump" aria-label="Log pumping"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 6.4 10 9.6v4.2l-7.2 3.2z" fill="currentColor" fill-opacity=".18"/><path d="M10 10.4h2.6v2.6H10"/><rect x="12.6" y="7.8" width="7.4" height="13" rx="2.4" fill="currentColor" fill-opacity=".18"/><path d="M13.6 5.4h5.4l-.6 2.4h-4.2z"/><path d="M12.6 15.6h2.6M12.6 18.2h2.6"/></svg><span>Pump</span></button>
-    <button class="qbtn q-secondary" data-open="weight" aria-label="Log a weight"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M8.2 9.2a5.2 5.2 0 0 1 7.6 0"/><path d="M12 10.8l1.4-2"/><text x="12" y="17.4" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">kg</text></svg><span>Weight</span></button>
+    <button class="qbtn q-secondary" data-open="weight" aria-label="Log a measurement"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M8.2 9.2a5.2 5.2 0 0 1 7.6 0"/><path d="M12 10.8l1.4-2"/><text x="12" y="17.4" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">kg</text></svg><span>Measure</span></button>
   </nav>
  </div>
 </div>
@@ -807,16 +816,22 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <!-- WEIGHT SHEET -->
 <section class="sheet" id="sheet-weight" role="dialog" aria-modal="true" aria-labelledby="weightTitle" hidden>
   <div class="grab"></div>
-  <h3 id="weightTitle">Log a weight</h3>
-  <div class="hint" id="weightHint">No weight logged yet.</div>
-  <div class="stepper">
+  <h3 id="weightTitle">Measure</h3>
+  <div class="hint" id="weightHint">Fill in any of the three.</div>
+  <div class="lbl">Weight</div>
+  <div class="stepper" style="margin-top:var(--s1)">
     <button class="step" data-wstep="-0.01" aria-label="10 g less">−</button>
     <label class="vol"><input id="weightInput" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Weight in kg" /><div class="u">kg</div></label>
     <button class="step" data-wstep="0.01" aria-label="10 g more">+</button>
   </div>
+  <div class="two"><div class="lbl" style="margin:0">Length</div><div class="lbl" style="margin:0">Head</div></div>
+  <div class="two">
+    <div class="mini"><button class="step xs" data-mstep="lenInput" data-d="-0.1" aria-label="Length 1 mm less">−</button><input id="lenInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Length in cm" /><small>cm</small><button class="step xs" data-mstep="lenInput" data-d="0.1" aria-label="Length 1 mm more">+</button></div>
+    <div class="mini"><button class="step xs" data-mstep="hcInput" data-d="-0.1" aria-label="Head 1 mm less">−</button><input id="hcInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Head circumference in cm" /><small>cm</small><button class="step xs" data-mstep="hcInput" data-d="0.1" aria-label="Head 1 mm more">+</button></div>
+  </div>
   <div class="lbl when-h">Time<button class="when-reset hidden" type="button">Use now</button></div>
   <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="weightTime" class="when-in" type="datetime-local" aria-label="Weight time" /></label>
-  <button class="cta" id="weightBtn">Log weight</button>
+  <button class="cta" id="weightBtn">Save</button>
 </section>
 
 <!-- VACCINE SHEET: mark doses as given -->
@@ -865,8 +880,13 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <div id="editWeight">
     <div class="stepper">
       <button class="step" data-ewstep="-0.01" aria-label="10 g less">−</button>
-      <label class="vol"><input id="editKg" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Weight in kg" /><div class="u">kg</div></label>
+      <label class="vol"><input id="editKg" type="number" inputmode="decimal" step="0.01" min="0" placeholder="—" aria-label="Weight in kg" /><div class="u">kg</div></label>
       <button class="step" data-ewstep="0.01" aria-label="10 g more">+</button>
+    </div>
+    <div class="two" style="margin-top:var(--s2)"><div class="lbl" style="margin:0">Length</div><div class="lbl" style="margin:0">Head</div></div>
+    <div class="two">
+      <div class="mini"><button class="step xs" data-mstep="editLen" data-d="-0.1" aria-label="Length 1 mm less">−</button><input id="editLen" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Length in cm" /><small>cm</small><button class="step xs" data-mstep="editLen" data-d="0.1" aria-label="Length 1 mm more">+</button></div>
+      <div class="mini"><button class="step xs" data-mstep="editHc" data-d="-0.1" aria-label="Head 1 mm less">−</button><input id="editHc" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Head circumference in cm" /><small>cm</small><button class="step xs" data-mstep="editHc" data-d="0.1" aria-label="Head 1 mm more">+</button></div>
     </div>
   </div>
   <div class="lbl">Time</div>
@@ -943,15 +963,16 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
         <div class="chart" id="weightChart" style="margin-top:var(--s2)"></div>
         <div class="tiles" id="weightRates"></div>
       </div>
-      <button class="btn btn-secondary btn-block" data-open="weight" style="margin-top:var(--s2)">Log a weight</button>
+      <button class="btn btn-secondary btn-block" data-open="weight" style="margin-top:var(--s2)">Add a measurement</button>
     </section>
     <section class="sec card" id="growthCard">
-      <h3>Growth chart</h3>
+      <div class="g-head"><h3>Growth chart</h3><div class="rng" id="gMetricSeg" role="group" aria-label="Growth measure"><button data-g="kg">Weight</button><button data-g="len">Length</button><button data-g="hc">Head</button></div></div>
       <div id="growthPrompt" class="empty" style="padding-top:0">
         <p>Add birth date &amp; sex in Settings to see growth percentiles.</p>
         <button class="btn btn-secondary" data-goto-settings style="margin-top:var(--s2)">Open settings</button>
       </div>
       <div id="growthBody" class="hidden">
+        <div class="g-change" id="growthChange"></div>
         <div class="chart" id="growthChart"></div>
         <div class="flipbox" id="growthFlip"><div class="flipper"><div class="face front"><div class="tiles" id="growthMeta"></div></div><button class="face back" id="growthTargets" type="button" aria-label="Flip back to the growth summary" tabindex="-1"></button></div></div>
         <div class="note" id="growthNote"></div>
@@ -1177,8 +1198,9 @@ function iconFor(e){
   if(e.type==="pump") return ICON.pump;
   if(e.type==="feed") return ICON[e.feedType] || ICON.breast;
   if(e.type==="diaper") return ICON[e.kind] || ICON.wet;
-  return ICON.weight;
+  return e.kg>0 ? ICON.weight : ICON.tape;
 }
+ICON.tape=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8" width="18.4" height="8" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M6.5 8v3M10 8v2M13.5 8v3M17 8v2"/></svg>`;
 const FEED_LABEL = { breast:"Breast", ebm:"EBM", top:"Top" };
 const SIDE_LABEL={ L:"Left", R:"Right", B:"Both" };
 // "Left · 12 min" · "Both · L 8 + R 10 min" · "Both · L 60 + R 45 ml"
@@ -1203,7 +1225,11 @@ function eventText(e){
     return e.feedType==="breast" || !e.feedType ? { what:"Breastfeed", sub: bf || "not measured" } : { what:`${t} feed`, sub:"" };
   }
   if(e.type==="diaper") return { what:(e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty")+" diaper", sub:"" };
-  if(e.type==="weight") return { what:`${(+e.kg).toFixed(2)} kg`, sub:"weight" };
+  if(e.type==="weight"){
+    const parts=[]; if(e.kg>0) parts.push(`${(+e.kg).toFixed(2)} kg`); if(e.lengthCm>0) parts.push(`length ${(+e.lengthCm).toFixed(1)} cm`); if(e.hcCm>0) parts.push(`head ${(+e.hcCm).toFixed(1)} cm`);
+    const what=parts.join(" · ")||"Measurement";
+    return { what: what.charAt(0).toUpperCase()+what.slice(1), sub: e.kg>0 && parts.length===1 ? "weight" : "measurement" };
+  }
   return { what:e.type||"Entry", sub:"" };
 }
 function lc1(s){ return s ? s.charAt(0).toLowerCase()+s.slice(1) : s; }   // "Wet diaper" → "wet diaper", "110 ml Top" unchanged
@@ -1250,7 +1276,7 @@ const TRACK=[
   { k:"feed",   name:"Feeds",           on:"Feed button, last feed, daily ml" },
   { k:"diaper", name:"Diapers",         on:"Diaper button, last diaper, counts" },
   { k:"pump",   name:"Pumping",         on:"Pump button, pumping trend" },
-  { k:"weight", name:"Weight & growth", on:"Weight button, growth chart" },
+  { k:"weight", name:"Weight & growth", on:"Measure button, growth charts" },
   { k:"ms",     name:"Milestones",      on:"Star in the top bar" },
   { k:"vax",    name:"Vaccinations",    on:"Syringe in the top bar" },
 ];
@@ -1595,7 +1621,7 @@ function buildCsv(){
   const r=householdRaw||{}, names=r.names||{};
   const babies=babyList();
   const bname=id=>(babies.find(b=>b.id===id)||{}).name || (id==="main" ? (r.babyName||"Baby") : "Removed baby");
-  const rows=[["baby","date","time","type","detail","ml","side","minutes","left","right","kg","logged_by"]];
+  const rows=[["baby","date","time","type","detail","ml","side","minutes","left","right","kg","length_cm","head_cm","logged_by"]];
   const fmtD=d=>ymd(d), fmtT=d=>`${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`;
   [...eventsAll].sort((a,b)=>toDate(a.t)-toDate(b.t)).forEach(e=>{
     const d=toDate(e.t), who=(names[e.createdBy]||"").split(" ")[0];
@@ -1604,7 +1630,7 @@ function buildCsv(){
     if(e.type==="feed"){ detail=FEED_LABEL[e.feedType]||"Breast"; left=e.minsL??""; right=e.minsR??""; }
     if(e.type==="diaper") detail = e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty";
     if(e.type==="pump"){ left=e.mlL??""; right=e.mlR??""; }
-    rows.push([baby, fmtD(d), fmtT(d), e.type, detail, e.ml??"", e.side?SIDE_LABEL[e.side]:"", e.mins??"", left, right, e.kg??"", who]);
+    rows.push([baby, fmtD(d), fmtT(d), e.type, detail, e.ml??"", e.side?SIDE_LABEL[e.side]:"", e.mins??"", left, right, e.kg??"", e.lengthCm??"", e.hcCm??"", who]);
   });
   // milestones and vaccines, per baby
   const per=[{ id:"main", ...r }].concat(Object.entries(r.babies||{}).filter(([,b])=>b).map(([id,b])=>({ id, ...b })));
@@ -2079,20 +2105,38 @@ function nextSideHint(last, word){
   return nx || "";
 }
 
-/* ---------- weight ---------- */
+/* ---------- measure: weight (kg), length (cm), head circumference (cm), any of the three ---------- */
+const MEAS_LIM={ kg:[0.3,40], len:[20,130], hc:[15,60] };
+function stepFrom(input){ const v=parseFloat(input.value); return isNaN(v) ? (parseFloat(input.placeholder)||0) : v; }   // start from last time's value
 qsa("[data-wstep]").forEach(b => holdRepeat(b, first => {
-  const cur=parseFloat($("weightInput").value)||0, nv=Math.max(0,Math.round((cur + +b.dataset.wstep)*100)/100);
+  const nv=Math.max(0,Math.round((stepFrom($("weightInput")) + +b.dataset.wstep)*100)/100);
   $("weightInput").value=nv.toFixed(2); updateWeightCta();
   if(first){ A($("weightInput"), { scale:[1.08,1] }, SPRING); haptic("tick"); }
 }));
-$("weightInput").addEventListener("input", updateWeightCta);
-function updateWeightCta(){ const kg=parseFloat($("weightInput").value); $("weightBtn").textContent = kg>0 ? `Log ${kg.toFixed(2)} kg` : "Log weight"; }
+qsa("[data-mstep]").forEach(b => holdRepeat(b, first => {
+  const inp=$(b.dataset.mstep), nv=Math.max(0,Math.round((stepFrom(inp) + +b.dataset.d)*10)/10);
+  inp.value=nv.toFixed(1); updateWeightCta(); if(first) haptic("tick");
+}));
+["weightInput","lenInput","hcInput"].forEach(id=>$(id).addEventListener("input", updateWeightCta));
+function readMeas(kgId, lenId, hcId){
+  const v=id=>{ const x=parseFloat($(id).value); return x>0 ? x : null; };
+  return { kg:v(kgId), len:v(lenId), hc:v(hcId) };
+}
+function badMeas(m, ids){   // returns the input that is out of range, if any
+  for(const [k,id] of [["kg",ids[0]],["len",ids[1]],["hc",ids[2]]]){ const x=m[k]; if(x!=null && (x<MEAS_LIM[k][0] || x>MEAS_LIM[k][1])) return $(id); }
+  return null;
+}
+function measParts(m){ const p=[]; if(m.kg) p.push(`${m.kg.toFixed(2)} kg`); if(m.len) p.push(`${m.len.toFixed(1)} cm`); if(m.hc) p.push(`head ${m.hc.toFixed(1)}`); return p; }
+function updateWeightCta(){ const p=measParts(readMeas("weightInput","lenInput","hcInput")); $("weightBtn").textContent = p.length ? `Save ${p.join(" · ")}` : "Save"; }
 $("weightBtn").onclick = () => {
-  const kg = parseFloat($("weightInput").value);
-  if(!kg || kg<=0){ const w=$("weightInput").parentElement; w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); haptic("warn"); $("weightInput").focus(); return; }
+  const ids=["weightInput","lenInput","hcInput"], m=readMeas(...ids);
+  if(!m.kg && !m.len && !m.hc){ return shakeField($("weightInput")); }
+  const bad=badMeas(m, ids); if(bad){ showToast("That number looks off. Check it and try again"); return shakeField(bad); }
   const when=whenOf($("sheet-weight"));
   closeSheet();
-  addEvent({ type:"weight", kg: Math.round(kg*1000)/1000, t: Timestamp.fromDate(when) }, `weight ${kg.toFixed(2)} kg`);
+  const ev={ type:"weight", t: Timestamp.fromDate(when) };
+  if(m.kg) ev.kg=Math.round(m.kg*1000)/1000; if(m.len) ev.lengthCm=Math.round(m.len*10)/10; if(m.hc) ev.hcCm=Math.round(m.hc*10)/10;
+  addEvent(ev, lc1(eventText(ev).what));
 };
 
 // smart defaults each time a sheet opens
@@ -2126,9 +2170,16 @@ function prepSheet(name){
     updatePumpCta();
   }
   if(name==="weight"){
-    const ws=events.filter(e=>e.type==="weight").sort((a,b)=>toDate(b.t)-toDate(a.t));
-    $("weightInput").value = ws.length ? (+ws[0].kg).toFixed(2) : "";
-    $("weightHint").textContent = ws.length ? `Last time: ${(+ws[0].kg).toFixed(2)} kg` : "No weight logged yet.";
+    // fields start empty (nothing is saved twice); last values show as grey hints and are where the steppers start
+    const ms=events.filter(e=>e.type==="weight").sort((a,b)=>toDate(b.t)-toDate(a.t));
+    const lastOf=k=>ms.find(e=>e[k]>0);
+    const lk=lastOf("kg"), ll=lastOf("lengthCm"), lh=lastOf("hcCm");
+    $("weightInput").value=""; $("lenInput").value=""; $("hcInput").value="";
+    $("weightInput").placeholder = lk ? (+lk.kg).toFixed(2) : "0.00";
+    $("lenInput").placeholder = ll ? (+ll.lengthCm).toFixed(1) : "—";
+    $("hcInput").placeholder = lh ? (+lh.hcCm).toFixed(1) : "—";
+    const last=[lk&&`${(+lk.kg).toFixed(2)} kg`, ll&&`${(+ll.lengthCm).toFixed(1)} cm long`, lh&&`head ${(+lh.hcCm).toFixed(1)} cm`].filter(Boolean);
+    $("weightHint").textContent = last.length ? `Last time: ${last.join(" · ")}. Fill in any of the three.` : "Fill in any of the three: weight, length or head.";
     updateWeightCta();
   }
 }
@@ -2149,7 +2200,7 @@ function openEdit(id){
   }
   editing=ev;
   const who=whoName(ev.createdBy);
-  $("editTitle").textContent = ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : "Edit weight";
+  $("editTitle").textContent = ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : "Edit measurement";
   $("editHint").textContent = `${eventText(ev).what} · ${fmtTime(toDate(ev.t))}${who?` · logged by ${who==="You"?"you":who}`:""}`;
   $("editIcon").innerHTML = iconFor(ev);
   $("editFeed").classList.toggle("hidden", ev.type!=="feed");
@@ -2159,7 +2210,7 @@ function openEdit(id){
   if(ev.type==="feed"){ editType=ev.feedType||"breast"; $("editMl").value = ev.ml || ""; editSide=ev.side||null; $("editMins").value=ev.mins||""; paintEditSides(); }
   if(ev.type==="pump"){ editPSide=ev.side||"B"; $("editPMl").value=ev.ml||""; qsa("#editPSides button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.epside===editPSide)); }
   if(ev.type==="diaper"){ editKind=ev.kind||"wet"; }
-  if(ev.type==="weight"){ $("editKg").value=(+ev.kg).toFixed(2); }
+  if(ev.type==="weight"){ $("editKg").value=ev.kg>0?(+ev.kg).toFixed(2):""; $("editLen").value=ev.lengthCm>0?(+ev.lengthCm).toFixed(1):""; $("editHc").value=ev.hcCm>0?(+ev.hcCm).toFixed(1):""; }
   $("editTime").value = toInput(toDate(ev.t));
   openSheet("edit");
   requestAnimationFrame(()=>{ setSeg($("editTypeSeg"),"data-etype",editType,false); setSeg($("editKindSeg"),"data-ekind",editKind,false); });
@@ -2178,7 +2229,7 @@ qsa("[data-estep]").forEach(b => holdRepeat(b, first => {
   if(first){ A($("editMl"), { scale:[1.08,1] }, SPRING); haptic("tick"); }
 }));
 qsa("[data-ewstep]").forEach(b => holdRepeat(b, first => {
-  const nv=Math.max(0,Math.round(((parseFloat($("editKg").value)||0) + +b.dataset.ewstep)*100)/100);
+  const nv=Math.max(0,Math.round((stepFrom($("editKg")) + +b.dataset.ewstep)*100)/100);
   $("editKg").value=nv.toFixed(2);
   if(first){ A($("editKg"), { scale:[1.08,1] }, SPRING); haptic("tick"); }
 }));
@@ -2206,9 +2257,11 @@ $("editSave").onclick = async () => {
   }
   if(ev.type==="diaper") data.kind=editKind;
   if(ev.type==="weight"){
-    const kg=parseFloat($("editKg").value);
-    if(!kg || kg<=0) return shakeField($("editKg"));
-    data.kg=Math.round(kg*1000)/1000;
+    const ids=["editKg","editLen","editHc"], m=readMeas(...ids);
+    if(!m.kg && !m.len && !m.hc) return shakeField($("editKg"));
+    const bad=badMeas(m, ids); if(bad){ showToast("That number looks off. Check it and try again"); return shakeField(bad); }
+    delete data.kg; delete data.lengthCm; delete data.hcCm;
+    if(m.kg) data.kg=Math.round(m.kg*1000)/1000; if(m.len) data.lengthCm=Math.round(m.len*10)/10; if(m.hc) data.hcCm=Math.round(m.hc*10)/10;
   }
   editing=null; closeSheet();
   justLogged={ id, at:Date.now() }; localChangeAt=Date.now();
@@ -2598,7 +2651,7 @@ function paintChart(id){
     g+=`<line x1="0" x2="${W}" y1="${f(Y(v))}" y2="${f(Y(v))}" stroke="var(--line)" stroke-width="1"/>`;
     ax+=`<text x="${AX-6}" y="${f(Y(v)+3.5)}" text-anchor="end" font-size="10" fill="var(--text-2)">${v.toFixed(dec)}</text>`;
   }
-  ax+=`<text x="${AX-6}" y="${H-padB+16}" text-anchor="end" font-size="10" fill="var(--text-2)">kg</text></svg>`;
+  ax+=`<text x="${AX-6}" y="${H-padB+16}" text-anchor="end" font-size="10" fill="var(--text-2)">${cfg.unit||"kg"}</text></svg>`;
   // minor (weekly) verticals
   (cfg.minor||[]).forEach(x=>{ if(x<cfg.x0||x>cfg.x1) return;
     g+=`<line x1="${f(X(x))}" x2="${f(X(x))}" y1="${padT}" y2="${padT+ch}" stroke="var(--line)" stroke-width="1" opacity=".6"/>`; });
@@ -2625,7 +2678,7 @@ function paintChart(id){
   g+=pts.map(p=>`<circle cx="${f(X(p.x))}" cy="${f(Y(p.y))}" r="3.2" fill="var(--accent)"/>`).join("");
   // weight at each month milestone
   months.forEach(m=>{ const y=interpY(pts,m.x); if(y==null) return;
-    const x=X(m.x), cy=Y(y), txt=y.toFixed(2)+" kg", tw=txt.length*5.9+12;
+    const x=X(m.x), cy=Y(y), txt=y.toFixed(cfg.dec!=null?cfg.dec:2)+" "+(cfg.unit||"kg"), tw=txt.length*5.9+12;
     const above=cy-padT>30, ty=above?cy-26:cy+10;
     g+=`<circle cx="${f(x)}" cy="${f(cy)}" r="5" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/>`;
     g+=`<rect x="${f(Math.max(2,Math.min(W-tw-2,x-tw/2)))}" y="${f(ty)}" width="${f(tw)}" height="17" rx="8.5" fill="var(--bg)" stroke="var(--accent)" stroke-width="1"/>`;
@@ -2635,7 +2688,7 @@ function paintChart(id){
   g+=`<g class="gc-hair" visibility="hidden"><line y1="${padT}" y2="${padT+ch}" stroke="var(--text)" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/><circle r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2.5"/></g></svg>`;
   const scrollable=W>vw+1;
   host.innerHTML=`<div class="gc">${ax}<div class="gc-scroll" tabindex="0" aria-label="${cfg.label}. Use arrow keys to step through measurements.">${g}</div><div class="gc-tip" hidden></div></div>`+
-    (pts.length? `<div class="gc-hint">Tap a point for its date &amp; weight${scrollable?" · swipe for earlier months":""}</div>`:"");
+    (pts.length? `<div class="gc-hint">Tap a point for its date &amp; ${cfg.unit==="cm"?"measurement":"weight"}${scrollable?" · swipe for earlier months":""}</div>`:"");
   const sc=host.querySelector(".gc-scroll"), tip=host.querySelector(".gc-tip"), hair=host.querySelector(".gc-hair");
   sc.scrollLeft=sc.scrollWidth;  // open on the latest 3 months
   let sel=-1;
@@ -2669,8 +2722,8 @@ function paintChart(id){
 let chartResizeT=0;
 addEventListener("resize",()=>{ clearTimeout(chartResizeT); chartResizeT=setTimeout(paintCharts,150); });
 
-function tipHTML(p, rows){
-  return `<div class="d">${fmtStamp(p.t)}</div><div class="v">${p.y.toFixed(2)}<small>kg</small></div>${rows.filter(Boolean).map(r=>`<div class="s">${r}</div>`).join("")}`;
+function tipHTML(p, rows, unit, dec){
+  return `<div class="d">${fmtStamp(p.t)}</div><div class="v">${p.y.toFixed(dec!=null?dec:2)}<small>${unit||"kg"}</small></div>${rows.filter(Boolean).map(r=>`<div class="s">${r}</div>`).join("")}`;
 }
 function renderWeightChart(weights){
   const w=[...weights].sort((a,b)=>toDate(a.t)-toDate(b.t));
@@ -2745,8 +2798,11 @@ function wFromAnchors(row, zc, z){
   for(let i=1;i<zc.length;i++){ if(z<=zc[i]) return row[i-1]+(row[i]-row[i-1])*(z-zc[i-1])/(zc[i]-zc[i-1]); }
 }
 const FLIP_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l3 3-3 3"/><path d="M4 11V9a4 4 0 0 1 4-4h12"/><path d="M7 22l-3-3 3-3"/><path d="M20 13v2a4 4 0 0 1-4 4H4"/></svg>';
-function metaRow(pc,z,ageStr,ageLbl,pcLbl){
-  return `<button class="tile tile-btn" id="pcTile" type="button" aria-expanded="false" aria-controls="growthTargets" aria-label="${pctText(pc)} centile ${pcLbl}. Tap to see the weight for higher centiles"><span class="fi">${FLIP_SVG}</span><div class="tile-v">${pctText(pc)}</div><div class="tile-l">${pcLbl}</div></button>
+function emptyTile(G, msg){
+  return `<div class="tile" style="grid-column:1/-1"><div class="tile-l">${msg || `No ${G.noun} logged yet. Tap <b>Measure</b> to add one.`}</div></div>`;
+}
+function metaRow(pc,z,ageStr,ageLbl,pcLbl,G){
+  return `<button class="tile tile-btn" id="pcTile" type="button" aria-expanded="false" aria-controls="growthTargets" aria-label="${pctText(pc)} centile ${pcLbl}. Tap to see ${G.unit==="kg"?"the weight for higher centiles":"the centile lines for this age"}"><span class="fi">${FLIP_SVG}</span><div class="tile-v">${pctText(pc)}</div><div class="tile-l">${pcLbl}</div></button>
     <div class="tile"><div class="tile-v">${(z>=0?'+':'')+z.toFixed(2)}<span>z</span></div><div class="tile-l">z-score</div></div>
     <div class="tile"><div class="tile-v">${ageStr}</div><div class="tile-l">${ageLbl}</div></div>`;
 }
@@ -2761,15 +2817,29 @@ function zFromPct(p){
   const q=p-0.5, r=q*q; return (((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1);
 }
 // back of the flip card: weight needed for +1 / +5 / +10 centiles at the age of the last weigh-in
-function renderTargets(last, wAt, ageStr){
-  const base=Math.round(last.pc), cur=last.y;
+function renderTargets(last, wAt, ageStr, G){
+  G=G||GM.kg;
+  if(G.unit!=="kg") return renderLadder(last, wAt, ageStr, G);
+  const base=Math.round(last.pc), cur=last.y, kg=G.unit==="kg";
+  const diff=w=> kg ? `+${Math.max(0,Math.round((w-cur)*1000/5)*5)} g` : `+${Math.max(0,w-cur).toFixed(1)} cm`;
   const rows=[1,5,10].map(k=>({k, p:base+k})).filter(r=>r.p<=99).map(r=>{
-    const w=wAt(zFromPct(r.p/100)), g=Math.max(0,Math.round((w-cur)*1000/5)*5);
-    return `<div class="tg-r"><span class="tg-k">+${r.k}</span><span class="tg-p">${pctText(r.p)} centile</span><span class="tg-w">${w.toFixed(2)}<small>kg</small></span><span class="tg-d">+${g} g</span></div>`; }).join("");
+    const w=wAt(zFromPct(r.p/100));
+    return `<div class="tg-r"><span class="tg-k">+${r.k}</span><span class="tg-p">${pctText(r.p)} centile</span><span class="tg-w">${w.toFixed(G.dec)}<small>${G.unit}</small></span><span class="tg-d">${diff(w)}</span></div>`; }).join("");
+  const Noun=G.noun.charAt(0).toUpperCase()+G.noun.slice(1);
   $("growthTargets").innerHTML = `<div class="tg-h"><div><div class="tg-t">To move up from the <b>${pctText(last.pc)}</b></div>
-    <div class="tg-s">Weight needed at ${ageStr} (last weigh-in, ${fmtDay(last.t)}) · ${household.babySex==="boys"?"he":"she"} was <b>${cur.toFixed(2)} kg</b></div></div><span class="fi">${FLIP_SVG}</span></div>
+    <div class="tg-s">${Noun} needed at ${ageStr} (last ${kg?"weigh-in":"measurement"}, ${fmtDay(last.t)}) · ${household.babySex==="boys"?"he":"she"} was <b>${cur.toFixed(G.dec)} ${G.unit}</b></div></div><span class="fi">${FLIP_SVG}</span></div>
     ${rows || `<div class="tg-r" style="grid-template-columns:1fr"><span class="tg-p">Already at the 99th centile or above.</span></div>`}
-    <div class="tg-m">50th centile (median) for that age: <b>${wAt(0).toFixed(2)} kg</b></div>`;
+    <div class="tg-m">50th centile (median) for that age: <b>${wAt(0).toFixed(G.dec)} ${G.unit}</b></div>`;
+}
+// length / head: a centile changes only by fractions of a mm, so show the standard ladder for that age instead
+function renderLadder(last, wAt, ageStr, G){
+  const cur=last.y, Noun=G.noun.charAt(0).toUpperCase()+G.noun.slice(1);
+  const rows=[97,90,50,10,3].map(pc=>{ const v=wAt(zFromPct(pc/100)), d=cur-v;
+    return `<div class="tg-r"><span class="tg-k">${pc===50?"mid":""}</span><span class="tg-p">${pctText(pc)} centile</span><span class="tg-w">${v.toFixed(G.dec)}<small>${G.unit}</small></span><span class="tg-d">${Math.abs(d)<0.05?"she's here":(d>0?"+":"−")+Math.abs(d).toFixed(1)+" cm"}</span></div>`; }).join("")
+    .replace("she's here", household.babySex==="boys"?"he's here":"she's here");
+  $("growthTargets").innerHTML = `<div class="tg-h"><div><div class="tg-t">${Noun} centiles at ${ageStr}</div>
+    <div class="tg-s">Last measured ${fmtDay(last.t)}: <b>${cur.toFixed(G.dec)} ${G.unit}</b>, the <b>${pctText(last.pc)}</b> centile. Right column: ${household.babySex==="boys"?"his":"her"} difference from each line.</div></div><span class="fi">${FLIP_SVG}</span></div>
+    ${rows}`;
 }
 let growthFlipped=false;
 // the card is as tall as the side that is showing (both sides share one grid cell)
@@ -2795,27 +2865,60 @@ $("growthFlip").addEventListener("click", e => {
 function percentileCfg(elId, o){
   // o: {label, x0, x1, win, bands:[{name,median,pts}], pts:[{x,y,t,pc}], minor, months, ticks, ageOf}
   setChart(elId, Object.assign({ H:230,
-    tip:(p)=>tipHTML(p,[ p.pc!=null?`<b>${pctText(p.pc)}</b> centile · z ${(p.z>=0?"+":"")+p.z.toFixed(2)}`:"", o.ageOf?o.ageOf(p):"" ]) }, o));
+    tip:(p)=>tipHTML(p,[ p.pc!=null?`<b>${pctText(p.pc)}</b> centile · z ${(p.z>=0?"+":"")+p.z.toFixed(2)}`:"", o.ageOf?o.ageOf(p):"" ], o.unit, o.dec) }, o));
 }
-function renderGrowth(weights){
+/* which measure the growth chart shows: weight, length or head (remembered per phone) */
+const GM={
+  kg:  { key:"kg",       name:"Weight", unit:"kg", dec:2, who:"who",    ig:"igPostnatal", ind:"weight-for-age", igInd:"weight-for-PMA", step:1000, stepU:"g", noun:"weight" },
+  len: { key:"lengthCm", name:"Length", unit:"cm", dec:1, who:"whoLen", ig:"igLen",       ind:"length-for-age", igInd:"length-for-PMA", step:1, stepU:"cm", noun:"length" },
+  hc:  { key:"hcCm",     name:"Head",   unit:"cm", dec:1, who:"whoHc",  ig:"igHc",        ind:"head circumference-for-age", igInd:"head circumference-for-PMA", step:1, stepU:"cm", noun:"head circumference" },
+};
+let gMetric="kg";
+try{ const v=localStorage.getItem("pokie.gmetric"); if(GM[v]) gMetric=v; }catch(e){}
+function paintGMetric(){ qsa("#gMetricSeg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.g===gMetric)); }
+qsa("#gMetricSeg button").forEach(b => b.onclick = () => {
+  if(gMetric===b.dataset.g) return;
+  gMetric=b.dataset.g; try{ localStorage.setItem("pokie.gmetric", gMetric); }catch(e){}
+  haptic("select"); paintGMetric(); setFlip(false); render();
+});
+paintGMetric();
+// "+1.8 cm in 4 weeks" between the last two readings of this measure
+function changeLine(list, G){
+  if(!list.length) return "";
+  const last=list[list.length-1], lt=toDate(last.t), v=+last[G.key];
+  let s=`Last: <b>${v.toFixed(G.dec)} ${G.unit}</b> on ${fmtDay(lt)}`;
+  if(list.length>1){
+    const prev=list[list.length-2], d=v-(+prev[G.key]), days=Math.max(1,Math.round((lt-toDate(prev.t))/86400000));
+    const span = days<14 ? `${days} day${days===1?"":"s"}` : days<70 ? `${Math.round(days/7)} weeks` : `${Math.round(days/MO)} months`;
+    const dv = G.unit==="kg" ? `${d>=0?"+":"−"}${Math.abs(Math.round(d*1000))} g` : `${d>=0?"+":"−"}${Math.abs(d).toFixed(1)} cm`;
+    s+=` · <b>${dv}</b> in ${span}`;
+  } else s+=" · first one";
+  return s;
+}
+function renderGrowth(all){
   const who=(window.GROWTH&&window.GROWTH.who)||null;
   const igp=(window.GROWTH&&window.GROWTH.igPostnatal)||null;
   const dob=household.babyDob ? new Date(household.babyDob) : null;
   const sex=household.babySex;
   if(!dob || isNaN(dob) || !(sex==="boys"||sex==="girls")){ show("growthPrompt"); hide("growthBody"); delete CHARTS.growthChart; return; }
   hide("growthPrompt"); show("growthBody");
+  const G=GM[gMetric], weights=all.filter(e=>e[G.key]>0);
+  const whoT=(window.GROWTH&&window.GROWTH[G.who])||null, igT=(window.GROWTH&&window.GROWTH[G.ig])||null;
+  $("growthChange").innerHTML = G.key==="kg" ? "" : changeLine(weights, G);
   const gaW=(household.gaWeeks!=null?household.gaWeeks:40), gaD=(household.gaDays!=null?household.gaDays:0);
   const preterm=gaW<37, gaBirthWk=gaW+gaD/7, corrDays=280-(gaW*7+gaD);
   const meas=weights.map(w=>{
     const actDays=(toDate(w.t)-dob)/86400000;
-    return { kg:w.kg, t:toDate(w.t), actDays, pma:gaBirthWk+actDays/7, corr:(actDays-corrDays)/30.4375, act:actDays/30.4375 };
+    return { kg:+w[G.key], t:toDate(w.t), actDays, pma:gaBirthWk+actDays/7, corr:(actDays-corrDays)/30.4375, act:actDays/30.4375 };
   }).filter(m=>m.act>=0).sort((a,b)=>a.pma-b.pma);
   const latest=meas[meas.length-1];
-  const useIG = preterm && igp && latest && latest.pma>=igp.wkMin && latest.pma<=igp.wkMax;
-  if(useIG) renderIGPostnatal(igp, sex, meas, gaW, gaD, dob);
-  else renderWHO(who, sex, meas, preterm, gaW, gaD, corrDays, dob);
+  // which standard: INTERGROWTH while a preterm baby is 27–64 wk PMA (by the latest reading, or today if none yet)
+  const nowPma=gaBirthWk+(Date.now()-dob)/86400000/7, refPma=latest?latest.pma:nowPma;
+  const useIG = preterm && igT && refPma>=igT.wkMin && refPma<=igT.wkMax;
+  if(useIG) renderIGPostnatal(igT, sex, meas, gaW, gaD, dob, G);
+  else renderWHO(whoT, sex, meas, preterm, gaW, gaD, corrDays, dob, G);
 }
-function renderWHO(who, sex, meas, preterm, gaW, gaD, corrDays, dob){
+function renderWHO(who, sex, meas, preterm, gaW, gaD, corrDays, dob, G){
   if(!who){ $("growthNote").textContent="WHO data unavailable."; return; }
   const useCorr=preterm;
   const pts=meas.map(m=>{ const x=useCorr?m.corr:m.act, p=lmsAt(who,sex,x), z=zFromLMS(m.kg,p.L,p.M,p.S);
@@ -2828,23 +2931,24 @@ function renderWHO(who, sex, meas, preterm, gaW, gaD, corrDays, dob){
   for(let w=1; w*7/MO<=xMax; w++) minor.push(w*7/MO);
   const ref0=new Date(dob.getTime()+off*86400000);    // birthday (or corrected "birthday")
   for(let m=1; ; m++){ const bd=addMonths(ref0,m), x=(bd-ref0)/86400000/MO; if(x>xMax) break; months.push({ x, label:m+" mo", sub:fmtDay(bd) }); }
-  percentileCfg("growthChart", { label:"Weight against WHO growth percentiles", x0:0, x1:xMax, win:3, bands:bandSeries, pts, minor, months,
+  const height = G.key==="lengthCm" && lastX>=24;   // WHO: standing height from 2 years
+  percentileCfg("growthChart", { label:`${height?"Height":G.name} against WHO growth percentiles`, unit:G.unit, dec:G.dec, x0:0, x1:xMax, win:3, bands:bandSeries, pts, minor, months,
     ticks:[{x:0,label:useCorr?"Term":"Birth"}],
     ageOf:p=> ageText(p.days)+" old"+(useCorr?` · ${ageText(p.days-corrDays, ref0)} corrected`:"") });
   const meta=$("growthMeta");
   if(pts.length){
     const last=pts[pts.length-1];
-    meta.innerHTML=metaRow(last.pc,last.z,last.x.toFixed(1)+" mo",useCorr?"corrected age":"age","weight-for-age");
+    meta.innerHTML=metaRow(last.pc,last.z,last.x.toFixed(1)+" mo",useCorr?"corrected age":"age",height?"height-for-age":G.ind,G);
     const lms=lmsAt(who,sex,last.x);
-    renderTargets(last, z=>valFromLMS(z,lms.L,lms.M,lms.S), last.x.toFixed(1)+" mo"+(useCorr?" corrected":""));
+    renderTargets(last, z=>valFromLMS(z,lms.L,lms.M,lms.S), last.x.toFixed(1)+" mo"+(useCorr?" corrected":""), G);
     setFlip(growthFlipped);
-  } else { meta.innerHTML=`<div class="tile" style="grid-column:1/-1"><div class="tile-l">No measurements in the WHO range yet.</div></div>`; setFlip(false); }
-  let note=`<b>WHO</b> weight-for-age standard. `+(useCorr?`Plotted at <b>corrected age</b> (born ${gaW}w${gaD?"+"+gaD+"d":""}, ~${Math.round(corrDays/7)}w early).`:`Plotted at actual age.`);
+  } else { meta.innerHTML=emptyTile(G, meas.length ? "No measurements in the WHO range yet." : null); setFlip(false); }
+  let note=`<b>WHO</b> ${height?"height-for-age":G.ind} standard. `+(useCorr?`Plotted at <b>corrected age</b> (born ${gaW}w${gaD?"+"+gaD+"d":""}, ~${Math.round(corrDays/7)}w early).`:`Plotted at actual age.`);
   if(preterm) note+=` Before term-equivalent your baby is charted on INTERGROWTH-21st, then switches here automatically.`;
   note+=`<br>Not a medical device — your pediatrician interprets growth.`;
   $("growthNote").innerHTML=note;
 }
-function renderIGPostnatal(T, sex, meas, gaW, gaD, dob){
+function renderIGPostnatal(T, sex, meas, gaW, gaD, dob, G){
   const zc=T.zCols, gaBirthWk=gaW+gaD/7;
   const pts=meas.filter(m=>m.pma>=T.wkMin && m.pma<=T.wkMax).map(m=>{ const z=zFromAnchors(anchorRowAt(T,sex,m.pma),zc,m.kg);
     return { x:m.pma, y:m.kg, t:m.t, z, pc:pctFromZ(z), days:m.actDays }; }).sort((a,b)=>a.x-b.x);
@@ -2856,17 +2960,17 @@ function renderIGPostnatal(T, sex, meas, gaW, gaD, dob){
   const minor=[], months=[], ticks=[];
   for(let w=Math.ceil(xMin); w<=xMax; w++){ minor.push(w); if(w%2===0) ticks.push({x:w,label:w+"w"}); }
   for(let m=1; ; m++){ const bd=addMonths(dob,m), x=gaBirthWk+(bd-dob)/86400000/7; if(x>xMax) break; months.push({ x, label:m+" mo", sub:fmtDay(bd) }); }
-  percentileCfg("growthChart", { label:"Weight against INTERGROWTH-21st preterm percentiles", x0:xMin, x1:xMax, win, bands:bandSeries, pts, minor, months, ticks,
+  percentileCfg("growthChart", { label:`${G.name} against INTERGROWTH-21st preterm percentiles`, unit:G.unit, dec:G.dec, x0:xMin, x1:xMax, win, bands:bandSeries, pts, minor, months, ticks,
     ageOf:p=> `${p.x.toFixed(1)} wk PMA · ${ageText(p.days)} old` });
   const meta=$("growthMeta");
   if(pts.length){
     const last=pts[pts.length-1];
-    meta.innerHTML=metaRow(last.pc,last.z,last.x.toFixed(1)+" wk","postmenstrual age","weight-for-PMA");
+    meta.innerHTML=metaRow(last.pc,last.z,last.x.toFixed(1)+" wk","postmenstrual age",G.igInd,G);
     const row=anchorRowAt(T,sex,last.x);
-    renderTargets(last, z=>wFromAnchors(row,zc,z), last.x.toFixed(1)+" wk PMA");
+    renderTargets(last, z=>wFromAnchors(row,zc,z), last.x.toFixed(1)+" wk PMA", G);
     setFlip(growthFlipped);
-  } else { meta.innerHTML=`<div class="tile" style="grid-column:1/-1"><div class="tile-l">No measurements in the 27–64 week range yet.</div></div>`; setFlip(false); }
-  $("growthNote").innerHTML=`<b>INTERGROWTH-21st Postnatal</b> Growth Standard for Preterm Infants — weight-for-postmenstrual-age (born ${gaW}w${gaD?"+"+gaD+"d":""}). Switches to WHO after 64 weeks PMA. © University of Oxford; Villar et al. Lancet Glob Health 2015.<br>Not a medical device — your pediatrician interprets growth.`;
+  } else { meta.innerHTML=emptyTile(G, meas.length ? "No measurements in the 27–64 week range yet." : null); setFlip(false); }
+  $("growthNote").innerHTML=`<b>INTERGROWTH-21st Postnatal</b> Growth Standard for Preterm Infants — ${G.igInd.replace("PMA","postmenstrual-age")} (born ${gaW}w${gaD?"+"+gaD+"d":""}). Switches to WHO after 64 weeks PMA. © University of Oxford; Villar et al. Lancet Glob Health 2015.<br>Not a medical device — your pediatrician interprets growth.`;
 }
 function babyColor(id){ const i=babyList().findIndex(b=>b.id===id); return "c"+((Math.max(0,i)%4)+1); }
 function renderBabyStrip(){
@@ -3002,7 +3106,7 @@ function applyTrack(){
   $("growthBtn").setAttribute("aria-label", gw?"Growth":"Trends");
   $("growthTitle").textContent = gw ? "Growth" : "Trends";
   $("weightCard").classList.toggle("hidden", !gw); $("growthCard").classList.toggle("hidden", !gw);
-  const names=[["feed","Feed"],["diaper","Diaper"],["pump","Pump"],["weight","Weight"]].filter(([k])=>trk(k)).map(x=>x[1]);
+  const names=[["feed","Feed"],["diaper","Diaper"],["pump","Pump"],["weight","Measure"]].filter(([k])=>trk(k)).map(x=>x[1]);
   $("emptyMsg").textContent = names.length ? `Nothing logged yet. Tap ${names.length>1?names.slice(0,-1).join(", ")+" or "+names.at(-1):names[0]} below to start.` : "Nothing to log: every section is switched off in Settings.";
   if(!$("settingsPanel").hidden) paintTrack();
 }
@@ -3219,19 +3323,20 @@ function render(){
   filterEvents(); applyTrack();
   const feeds = events.filter(e=>e.type==="feed");
   const diapers = events.filter(e=>e.type==="diaper");
-  const weights = events.filter(e=>e.type==="weight").sort((a,b)=>toDate(a.t)-toDate(b.t));
+  const measures = events.filter(e=>e.type==="weight").sort((a,b)=>toDate(a.t)-toDate(b.t));
+  const weights = measures.filter(e=>e.kg>0);
 
   renderSince(feeds, diapers);
   renderBabyStrip();
   if(!$("milestonePanel").hidden) renderMilestones();
   if(!$("vaxPanel").hidden) renderVax();
   // the recommended feed still uses saved weights when weight tracking is off
-  const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
+  const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
   buildDayCards(feeds, diapers, wAll);
   renderTimeline();
   renderWeight(weights);
   renderWeightChart(weights);
-  renderGrowth(weights);
+  renderGrowth(measures);
   renderFeedChart(feeds);
   renderPumpChart(events.filter(e=>e.type==="pump"), feeds);
   $("trHead").classList.toggle("hidden", $("pumpWrap").classList.contains("hidden") && $("trendWrap").classList.contains("hidden"));

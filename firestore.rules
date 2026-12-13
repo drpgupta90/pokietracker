@@ -1,0 +1,153 @@
+rules_version = '2';
+
+// Pokie Tracker — Firestore security rules.
+// Publish: Firebase console → Firestore Database → Rules → paste → Publish.
+//
+// Roles: admins (core family) and caretakers (everyone else in members).
+//  - Admins promote caretakers, remove caretakers, change the share code and can delete the household.
+//  - Nobody can demote or remove another admin; an admin steps down only by leaving.
+//  - Admins who leave move to adminsAway and may rejoin; caretakers who leave need a new code.
+//  - Caretakers may edit/delete only entries they logged; admins may edit/delete any entry.
+//  - While a deletion is pending (7-day grace), the household is read-only except "Cancel deletion" and leaving.
+// Households created before roles have no `admins` field: their members count as admins until the
+// app writes admins = members on first open.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+
+    function hh(hid) { return get(/databases/$(database)/documents/households/$(hid)).data; }
+    function adminsOf(h) { return h.get('admins', h.members); }          // legacy: members are admins
+    function isMemberOf(h) { return signedIn() && me() in h.members; }
+    function isAdminOf(h) { return isMemberOf(h) && me() in adminsOf(h); }
+    function pendingOf(h) { return h.get('deletion', null) != null; }
+
+    // ---------- users: each person only touches their own record ----------
+    match /users/{uid} {
+      allow read, write: if signedIn() && me() == uid;
+    }
+
+    // ---------- share codes ----------
+    // Anyone signed in can look a code up (the code is the secret; it reveals only the household id).
+    // Only an admin of that household can create or retire a code.
+    match /inviteCodes/{code} {
+      allow read: if signedIn();
+      allow create: if signedIn() && isAdminOf(hh(request.resource.data.householdId));
+      allow delete: if signedIn() && isAdminOf(hh(resource.data.householdId));
+      allow update: if false;
+    }
+
+    match /households/{hid} {
+      // Members read; admins who stepped out can still read (to rejoin).
+      allow read: if signedIn() && (me() in resource.data.members || me() in resource.data.get('adminsAway', []));
+
+      // Create: you are the only member and the only admin.
+      allow create: if signedIn()
+        && request.resource.data.members == [me()]
+        && request.resource.data.get('admins', [me()]) == [me()]
+        && request.resource.data.get('deletion', null) == null;
+
+      allow update: if memberUpdate() || joinUpdate();
+      allow delete: if false;        // only the server wipes a household
+
+      // ----- helpers for updates -----
+      function o() { return resource.data; }
+      function n() { return request.resource.data; }
+      function changed() { return n().diff(o()).affectedKeys(); }
+      function oAdmins() { return adminsOf(o()); }
+      function oA() { return o().get('admins', []); }           // stored lists, for comparing changes
+      function nA() { return n().get('admins', []); }
+      function oAway() { return o().get('adminsAway', []); }
+      function nAway() { return n().get('adminsAway', []); }
+      function amAdmin() { return me() in oAdmins(); }
+      function activeAdmins() { return oAdmins().toSet().intersection(o().members.toSet()); }
+
+      // members: you may remove yourself (leave); an admin may also remove caretakers. Nobody adds others.
+      function membersOk() {
+        let removed = o().members.toSet().difference(n().members.toSet());
+        let added = n().members.toSet().difference(o().members.toSet());
+        return added.size() == 0
+          && (removed.difference([me()].toSet()).size() == 0
+              || (amAdmin() && removed.intersection(oAdmins().toSet()).difference([me()].toSet()).size() == 0));
+      }
+      // admins: an admin may add current members; anyone may remove only themselves (leaving).
+      function adminsOk() {
+        let added = nA().toSet().difference(oA().toSet());
+        let removed = oA().toSet().difference(nA().toSet());
+        return ('admins' in o() || !('admins' in changed()))     // a pre-roles household gets its list only via migration
+          && removed.difference([me()].toSet()).size() == 0
+          && (added.size() == 0 || (amAdmin() && n().members.toSet().hasAll(added)));
+      }
+      // adminsAway: only you, about yourself.
+      function awayOk() {
+        let added = nAway().toSet().difference(oAway().toSet());
+        let removed = oAway().toSet().difference(nAway().toSet());
+        return added.difference([me()].toSet()).size() == 0
+          && removed.difference([me()].toSet()).size() == 0
+          && (added.size() == 0 || me() in oAdmins());
+      }
+      // deletion: only the last active admin can schedule it (about 7 days ahead); any active admin can cancel.
+      function deletionOk() {
+        return !('deletion' in changed())
+          || (amAdmin() && n().get('deletion', null) == null)
+          || (amAdmin()
+              && activeAdmins() == [me()].toSet()
+              && n().deletion.requestedBy == me()
+              && n().deletion.deleteAt is timestamp
+              && n().deletion.deleteAt > request.time + duration.value(6, 'd'));
+      }
+      // admin-only fields
+      function adminFieldsOk() {
+        return !changed().hasAny(['inviteCode', 'track']) || amAdmin();
+      }
+      // legacy households: the first open writes admins = members
+      function migrationOk() {
+        return !('admins' in o())
+          && changed().hasOnly(['admins'])
+          && n().admins.toSet() == o().members.toSet();
+      }
+
+      function memberUpdate() {
+        return isMemberOf(o())
+          && (migrationOk()
+              || (pendingOf(o())
+                    // during the grace period: only cancel, or leave
+                    ? ((changed().hasOnly(['deletion']) && deletionOk())
+                       || (changed().hasOnly(['members', 'admins', 'adminsAway']) && membersOk() && adminsOk() && awayOk()))
+                    : (membersOk() && adminsOk() && awayOk() && deletionOk() && adminFieldsOk())));
+      }
+
+      // Joining with a share code (non-member adds only themselves, as caretaker),
+      // or an admin who stepped out rejoining (moves from adminsAway back to admins).
+      function joinUpdate() {
+        let added = n().members.toSet().difference(o().members.toSet());
+        let rejoining = me() in oAway();
+        return signedIn()
+          && !(me() in o().members)
+          && !pendingOf(o())
+          && changed().hasOnly(['members', 'names', 'admins', 'adminsAway'])
+          && added == [me()].toSet()
+          && o().members.toSet().difference(n().members.toSet()).size() == 0
+          && (rejoining
+                ? (nA().toSet() == oA().toSet().union([me()].toSet())
+                   && nAway().toSet() == oAway().toSet().difference([me()].toSet()))
+                : (nA().toSet() == oA().toSet() && nAway().toSet() == oAway().toSet()));
+      }
+
+      // ---------- entries: feeds, diapers, weights, pumping ----------
+      match /events/{eventId} {
+        allow read: if isMemberOf(hh(hid));
+        // new entries are yours; an admin may also restore someone else's entry (Undo after delete)
+        allow create: if isMemberOf(hh(hid)) && !pendingOf(hh(hid))
+          && (request.resource.data.createdBy == me() || isAdminOf(hh(hid)));
+        allow update: if isMemberOf(hh(hid)) && !pendingOf(hh(hid))
+          && request.resource.data.createdBy == resource.data.createdBy
+          && (resource.data.createdBy == me() || isAdminOf(hh(hid)));
+        allow delete: if isMemberOf(hh(hid)) && !pendingOf(hh(hid))
+          && (resource.data.createdBy == me() || isAdminOf(hh(hid)));
+      }
+    }
+  }
+}

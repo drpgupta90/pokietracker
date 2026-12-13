@@ -3528,6 +3528,12 @@ $("apptClear").onclick=()=>{ apptWrite(null); showToast("Back to the schedule da
 
 /* dashboard reminder: vaccines due within 2 weeks (or recently missed), else a new milestone checkpoint.
    × hides that one reminder on this phone; a new date or the next checkpoint brings a new card. */
+// milestones follow corrected age for preterm babies until 2 years (same rule as the Milestones tab)
+function msRef(dob){
+  const gaW=(household.gaWeeks!=null?household.gaWeeks:40), gaD=(household.gaDays!=null?household.gaDays:0);
+  const early=gaW<37 ? 280-(gaW*7+gaD) : 0;
+  return early>0 && (Date.now()-dob)/86400000 < 730+early ? new Date(dob.getTime()+early*86400000) : dob;
+}
 function dismissed(){ try{ return JSON.parse(localStorage.getItem("pokie.dismiss")||"[]"); }catch(e){ return []; } }
 function dueReminder(){
   if(!household) return null;
@@ -3546,8 +3552,9 @@ function dueReminder(){
     }
   }
   if(trk("ms") && window.MILESTONES){
+    const ref=msRef(dob);
     for(const e of window.MILESTONES){
-      const at=day0(addMonths(dob,e.age)), n=Math.round((at-today)/86400000), key=pre+`ms:${e.age}`;
+      const at=day0(addMonths(ref,e.age)), n=Math.round((at-today)/86400000), key=pre+`ms:${e.age}`;
       if(n<=7 && n>=-21 && !msItems(e).every(msSeen) && !dismissed().includes(key))
         return { key, tab:"ms", icon:TRACK_ICON.ms || "", title:`New milestones to look for at ${msLong(e.age)}`, sub: n>0 ? `Checkpoint in ${vxDaysTxt(n)} · tap to see what's typical` : "Tap to see what's typical by now" };
     }

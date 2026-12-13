@@ -1,6 +1,6 @@
 # Every push to main puts the app live: website + Firestore security rules.
 # No stored key: GitHub signs in to Google Cloud directly (Workload Identity Federation),
-# and Google only accepts it from the drpgupta90/pokie-tracker repo.
+# and Google only accepts it from the drpgupta90/pokietracker repo.
 # The server function (nightly purge) changes rarely; deploy it from a computer with
 # `firebase deploy --only functions`.
 name: Deploy to Firebase

@@ -638,7 +638,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 :root.light{ --c-feed:#b7791f; --c-sleep:#4f5fd6; --c-diaper:#178f7c; --c-pump:#7a5aa6; --c-meas:#3f8f3a; }
 :root.night{ --c-feed:#e0915e; --c-sleep:#b49a8c; --c-diaper:#b8a06e; --c-pump:#d6a3b8; --c-meas:#c9c27f; }
 #app.tilemode #heroCard, #app.tilemode #days, #app.tilemode .quick{ display:none !important; }
-.tiles{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:var(--s2); }
+.tiles{ display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:1fr; gap:10px; margin-bottom:var(--s2); }
 .tiles.hidden{ display:none; }
 .tl-t{ --k:var(--accent); position:relative; background:var(--surface); border-radius:22px; padding:14px; min-height:136px; display:flex; flex-direction:column; overflow:hidden; text-align:left; color:var(--text); font:inherit; width:100%; }
 :root.light .tl-t{ box-shadow:0 0 0 1px var(--line); }
@@ -671,7 +671,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 #viewBtn svg{ width:23px; height:23px; }
 .tl-t{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
 .tl-t.fill{ grid-column:span 2; }
-.tl-t.big{ min-height:220px; }
+.tl-t.big{ grid-row:span 2; }
 .tl-t.big .v{ font-size:46px; color:var(--k); }
 .tl-t.big .v.txt{ font-size:32px; }
 .tiles.edit .tl-t{ touch-action:none; cursor:grab; animation:tlwig .45s ease-in-out infinite alternate; }
@@ -3893,7 +3893,7 @@ function renderTiles(feeds, diapers, measures, wAll){
   const plus=(open,label)=>`<button class="plus" type="button" data-tadd="${open}" aria-label="${label}">${PLUS_SVG}</button>`;
   const T={};
   if(trk("feed")){
-    const tf=feeds.filter(isToday), last=feeds[0];
+    const tf=feeds.filter(isToday), last=feeds[0], small=tileSize("feed")==="s";
     let ml=0, bfNoVol=0, br=0, bt=0; tf.forEach(e=>{ ml+=e.ml||0; if(e.feedType==="breast"||!e.feedType){ br++; if(!(e.ml>0)) bfNoVol++; } else bt++; });
     let r=null; const FT=window.FEED_TARGET;
     if(FT){ try{ r=FT.compute({ dob:household.babyDob, gaWeeks:household.gaWeeks, gaDays:household.gaDays, day:now,
@@ -3901,15 +3901,14 @@ function renderTiles(feeds, diapers, measures, wAll){
     let sub="", bar="";
     if(r && r.status==="ok"){
       const daily = r.dailyLo===r.dailyHi ? `${r.dailyLo}` : `${r.dailyLo}–${r.dailyHi}`;
-      const dayFrac=(now-day0(now))/864e5, expect=r.dailyLo*dayFrac, pct=Math.min(100, ml/r.dailyLo*100);
-      const pace = ml>=r.dailyLo ? "target reached" : ml>=expect*0.9 ? "on pace" : "behind pace";
-      sub=`of ≈${daily} ml for ${her} weight · ${pace}`;
-      bar=`<div class="pbar" role="progressbar" aria-label="Intake against recommended" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i><u style="left:${Math.min(99.5,dayFrac*100)}%"></u></div>`;
+      const pct=Math.min(100, ml/r.dailyLo*100);
+      sub=`of ≈${daily} ml${small?"":` for ${her} weight`}${ml>=r.dailyLo?" · target reached":""}`;
+      bar=`<div class="pbar" role="progressbar" aria-label="Intake against recommended" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div>`;
     } else if(r && r.status==="needWeight") sub="Log a weight to see the recommended feed";
     else if(r && r.status==="needDetails") sub="Add birth date in settings to see the recommended feed";
     else if(r && r.status==="earlyDays") sub="First days: feed on cue";
-    const lastLine = last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
-    const mix = tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
+    const lastLine = small && last ? `Last <b>${last.ml?`${last.ml} ml`:esc(eventText(last).what)}</b> · ${fmtTime(toDate(last.t))}` : last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
+    const mix = small ? (tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today` : "") : tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
     T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
       ${ic("feed","Feed")}${last?`<span class="ago">${shortAgo(toDate(last.t))} ago</span>`:""}
       <div class="v num">${ml}<small>ml</small></div>${sub?`<div class="s">${sub}</div>`:""}${bar}

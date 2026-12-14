@@ -669,6 +669,29 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .live{ background:var(--k); vertical-align:5px; }
 .tl-t .pad{ margin-right:50px; }
 #viewBtn svg{ width:23px; height:23px; }
+.tl-t{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+.tl-t.fill{ grid-column:span 2; }
+.tl-t.big{ min-height:220px; }
+.tl-t.big .v{ font-size:46px; color:var(--k); }
+.tl-t.big .v.txt{ font-size:32px; }
+.tiles.edit .tl-t{ touch-action:none; cursor:grab; animation:tlwig .45s ease-in-out infinite alternate; }
+.tiles.edit .tl-t:nth-child(2n){ animation-delay:-.22s; }
+.tiles.edit .tl-t *{ pointer-events:none; }
+.tiles.edit .tl-t.sel{ animation:none; outline:2.5px solid var(--accent); outline-offset:3px; }
+.tiles.edit .tl-t.dragging{ animation:none; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.35); cursor:grabbing; transition:none; }
+@keyframes tlwig{ from{ transform:rotate(-.5deg); } to{ transform:rotate(.5deg); } }
+@media (prefers-reduced-motion: reduce){ .tiles.edit .tl-t{ animation:none; } }
+.scroll.tiledit{ padding-bottom:120px; }
+.tile-size, .tile-done{ -webkit-user-select:none; user-select:none; }
+.tile-size{ position:fixed; z-index:40; width:252px; background:var(--surface); border-radius:18px; padding:10px; box-shadow:0 12px 40px rgba(0,0,0,.4), 0 0 0 1px var(--line); }
+.tile-size .hd{ font-size:var(--t-12); font-weight:700; color:var(--text-2); margin:2px 4px 8px; text-transform:uppercase; letter-spacing:.03em; }
+.tile-size .row{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.tile-size button{ display:grid; grid-template-rows:40px auto; justify-items:center; align-items:center; gap:4px; padding:8px 4px; border-radius:12px; background:var(--bg); color:var(--text); font-size:var(--t-12); font-weight:600; }
+.tile-size button i{ display:block; border-radius:4px; background:var(--text-2); opacity:.7; }
+.tile-size button[aria-pressed="true"]{ background:color-mix(in srgb, var(--accent) 20%, var(--surface)); box-shadow:0 0 0 2px var(--accent); }
+.tile-done{ position:fixed; z-index:40; left:0; right:0; margin:0 auto; bottom:calc(18px + env(safe-area-inset-bottom)); width:min(calc(100% - 32px), 528px); display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface); border-radius:16px; padding:10px 10px 10px 16px; box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 1px var(--line); font-size:var(--t-13); color:var(--text-2); }
+.tile-done .btn{ background:var(--accent); color:var(--on-accent); min-height:40px; padding:0 20px; border-radius:var(--r-pill); font-weight:700; }
+
 </style>
 </head>
 <body>
@@ -771,7 +794,12 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="sk-tl"><i class="sk sk-t"></i><i class="sk sk-dot"></i><i class="sk" style="flex:1;max-width:58%"></i><i class="sk sk-pill"></i></div>
     </div>
     <div id="dueCard" class="hidden"></div>
-    <div class="tiles hidden" id="tiles" aria-label="Today at a glance"></div>
+    <div class="tiles hidden" id="tiles" aria-label="Today at a glance. Long-press a tile to resize or move it"></div>
+    <div class="tile-size" id="tileSize" role="dialog" aria-label="Tile size" hidden><div class="hd" id="tileSizeHd"></div><div class="row">
+      <button type="button" data-tsize="s" aria-pressed="false"><i style="width:20px;height:20px"></i>Small</button>
+      <button type="button" data-tsize="w" aria-pressed="false"><i style="width:44px;height:20px"></i>Wide</button>
+      <button type="button" data-tsize="l" aria-pressed="false"><i style="width:44px;height:36px"></i>Large</button></div></div>
+    <div class="tile-done" id="tileDone" hidden><span>Tap a tile to resize · drag to move</span><button type="button" class="btn">Done</button></div>
     <section class="card hero reveal" id="heroCard" aria-label="Last feed and diaper">
       <div class="lrow" id="heroFeed">
         <span class="hnode big" id="heroFeedIcon" aria-hidden="true"></span>
@@ -3816,6 +3844,7 @@ function paintView(){
   b.setAttribute("aria-label", t ? "Switch to the standard home" : "Switch to tile home");
 }
 $("viewBtn").onclick = () => {
+  if(tileEdit) exitTileEdit();
   homeView = homeView==="tiles" ? "list" : "tiles";
   try{ localStorage.setItem("pokie.view", homeView); }catch(e){}
   haptic("select"); paintView(); if(household) render();
@@ -3837,6 +3866,24 @@ function weightPc(kg, t){
   const x=(preterm ? actDays-corrDays : actDays)/MO; if(!Gr.who || x<0 || x>60) return null;
   const p=lmsAt(Gr.who,sex,x); return pctFromZ(zFromLMS(kg,p.L,p.M,p.S));
 }
+/* tile layout: order + size per tile, saved on this phone. Long-press a tile to arrange:
+   tap a tile to pick Small / Wide / Large, drag to move, Done to finish. */
+const TILE_KEYS=["feed","sleep","diaper","pump","meas"], TILE_SIZE_DEF={ feed:"w" };
+let tileCfg=(()=>{ try{ const c=JSON.parse(localStorage.getItem("pokie.tiles")||"null"); return c && typeof c==="object" ? { order:Array.isArray(c.order)?c.order:[], size:c.size||{} } : { order:[], size:{} }; }catch(e){ return { order:[], size:{} }; } })();
+let tileEdit=false, tileSel=null;
+function saveTiles(){ try{ localStorage.setItem("pokie.tiles", JSON.stringify(tileCfg)); }catch(e){} }
+function tileOrder(){ const o=tileCfg.order.filter(k=>TILE_KEYS.includes(k)); TILE_KEYS.forEach(k=>{ if(!o.includes(k)) o.push(k); }); return o; }
+function tileSize(k){ return tileCfg.size[k] || TILE_SIZE_DEF[k] || "s"; }
+// sizes as classes; a small tile left alone on its row stretches so the grid has no hole
+function applyTileSizes(){
+  const els=[...$("tiles").children];
+  els.forEach(el=>{ const z=tileSize(el.dataset.key); el.classList.toggle("wide", z!=="s"); el.classList.toggle("big", z==="l"); el.classList.remove("fill"); });
+  for(let i=0;i<els.length;){
+    if(tileSize(els[i].dataset.key)!=="s"){ i++; continue; }
+    if(els[i+1] && tileSize(els[i+1].dataset.key)==="s"){ i+=2; continue; }
+    els[i].classList.add("fill"); i++;
+  }
+}
 function renderTiles(feeds, diapers, measures, wAll){
   if(homeView!=="tiles") return;
   const now=new Date(), todayKey=now.toDateString(), isToday=e=>dayKey(toDate(e.t))===todayKey;
@@ -3844,7 +3891,7 @@ function renderTiles(feeds, diapers, measures, wAll){
   const ic=(k,name)=>`<span class="ic" aria-hidden="true">${pk(name)}</span>`;
   const foot=(left,open,label)=>`<div class="ft">${left||"<span></span>"}${open?`<button class="plus" type="button" data-tadd="${open}" aria-label="${label}">${PLUS_SVG}</button>`:""}</div>`;
   const plus=(open,label)=>`<button class="plus" type="button" data-tadd="${open}" aria-label="${label}">${PLUS_SVG}</button>`;
-  const out=[];
+  const T={};
   if(trk("feed")){
     const tf=feeds.filter(isToday), last=feeds[0];
     let ml=0, bfNoVol=0, br=0, bt=0; tf.forEach(e=>{ ml+=e.ml||0; if(e.feedType==="breast"||!e.feedType){ br++; if(!(e.ml>0)) bfNoVol++; } else bt++; });
@@ -3863,7 +3910,7 @@ function renderTiles(feeds, diapers, measures, wAll){
     else if(r && r.status==="earlyDays") sub="First days: feed on cue";
     const lastLine = last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
     const mix = tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
-    out.push(`<div class="tl-t wide" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
+    T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
       ${ic("feed","Feed")}${last?`<span class="ago">${shortAgo(toDate(last.t))} ago</span>`:""}
       <div class="v num">${ml}<small>ml</small></div>${sub?`<div class="s">${sub}</div>`:""}${bar}
       <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${plus("feed","Log a feed")}</div>`);
@@ -3883,13 +3930,13 @@ function renderTiles(feeds, diapers, measures, wAll){
       body=`<span class="ago">awake</span><div class="v num">${dur(now-en)}</div>
         <div class="s">awake since ${fmtTime(en)}<br>last ${lastS.kind==="night"?"night sleep":"nap"} ${dur(en-toDate(lastS.t))}${totLine?`<br>${totLine}`:""}</div>${foot("","sleep","Log sleep")}`;
     } else body=`<div class="v txt">No sleep yet</div><div class="s">Tap + when ${household&&household.babySex==="boys"?"he":"she"} falls asleep</div>${foot("","sleep","Log sleep")}`;
-    out.push(`<div class="tl-t" style="--k:var(--c-sleep)" data-topen="sleep" role="button" tabindex="0" aria-label="Sleep. Open sleep trends">${ic("sleep", run&&run.kind!=="night"?"Nap":"Sleep")}${body}</div>`);
+    T.sleep=(`<div class="tl-t" data-key="sleep" style="--k:var(--c-sleep)" data-topen="sleep" role="button" tabindex="0" aria-label="Sleep. Open sleep trends">${ic("sleep", run&&run.kind!=="night"?"Nap":"Sleep")}${body}</div>`);
   }
   if(trk("diaper")){
     const td=diapers.filter(isToday), last=diapers[0];
     const wet=td.filter(x=>x.kind==="wet"||x.kind==="both").length, dirty=td.filter(x=>x.kind==="dirty"||x.kind==="both").length;
     const kind = last ? (last.kind==="wet"?"Wet":last.kind==="dirty"?"Dirty":"Wet + dirty") : "None yet";
-    out.push(`<div class="tl-t" style="--k:var(--c-diaper)">${ic("diaper","Diaper")}${last?`<span class="ago">${shortAgo(toDate(last.t))}</span>`:""}
+    T.diaper=(`<div class="tl-t" data-key="diaper" style="--k:var(--c-diaper)">${ic("diaper","Diaper")}${last?`<span class="ago">${shortAgo(toDate(last.t))}</span>`:""}
       <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${foot("","diaper","Log a diaper")}</div>`);
   }
   if(trk("pump")){
@@ -3897,7 +3944,7 @@ function renderTiles(feeds, diapers, measures, wAll){
     let pt=0,pl=0,pr=0; tp.forEach(e=>{ pt+=e.ml||0; if(e.side==="L") pl+=e.ml||0; else if(e.side==="R") pr+=e.ml||0; else if(e.mlL!=null){ pl+=e.mlL; pr+=e.mlR; } });
     const ebmAll=eventsAll.filter(e=>e.type==="feed" && e.feedType==="ebm" && dayKey(toDate(e.t))===todayKey).reduce((s,e)=>s+(e.ml||0),0), spare=pt-ebmAll;
     const lines=[]; if(pl||pr) lines.push(`L ${pl} · R ${pr}`); if(tp.length && trk("feed")) lines.push(spare>=0?`+${spare} ml to spare`:`${-spare} ml short`);
-    out.push(`<div class="tl-t" style="--k:var(--c-pump)" data-topen="pump" role="button" tabindex="0" aria-label="Pumped today ${pt} ml. Open pump trends">${ic("pump","Pump")}${lastP?`<span class="ago">${shortAgo(toDate(lastP.t))}</span>`:""}
+    T.pump=(`<div class="tl-t" data-key="pump" style="--k:var(--c-pump)" data-topen="pump" role="button" tabindex="0" aria-label="Pumped today ${pt} ml. Open pump trends">${ic("pump","Pump")}${lastP?`<span class="ago">${shortAgo(toDate(lastP.t))}</span>`:""}
       <div class="v num">${pt}<small>ml</small></div><div class="s">${lines.length?lines.join("<br>"):"Nothing pumped today"}</div>${foot("","pump","Log pumping")}</div>`);
   }
   if(trk("weight")){
@@ -3916,14 +3963,17 @@ function renderTiles(feeds, diapers, measures, wAll){
       const d=sp.map((w,i)=>`${i?"L":"M"}${X(w).toFixed(1)} ${Y(w).toFixed(1)}`).join(" "), e=sp[sp.length-1];
       spark=`<svg class="spark" viewBox="0 0 140 32" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--k)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${X(e).toFixed(1)}" cy="${Y(e).toFixed(1)}" r="3" fill="var(--accent)"/></svg>`;
     }
-    out.push(`<div class="tl-t" style="--k:var(--c-meas)" data-topen="growth" role="button" tabindex="0" aria-label="Measure. Open growth">${ic("meas","Measure")}${lw?`<span class="ago">${agoCoarse(toDate(lw.t))}</span>`:""}
+    T.meas=(`<div class="tl-t" data-key="meas" style="--k:var(--c-meas)" data-topen="growth" role="button" tabindex="0" aria-label="Measure. Open growth">${ic("meas","Measure")}${lw?`<span class="ago">${agoCoarse(toDate(lw.t))}</span>`:""}
       <div class="v num">${lw?(+lw.kg).toFixed(2):"—"}${lw?"<small>kg</small>":""}</div>
       <div class="s">${lw?[...lines, cm.join(" · ")].filter(Boolean).join("<br>"):"No weight logged yet"}</div>${foot(spark,"weight","Log a measurement")}</div>`);
   }
-  if(out.length%2===0 && trk("feed")) out[out.length-1]=out[out.length-1].replace('class="tl-t"','class="tl-t wide"');   // keep the grid even
-  $("tiles").innerHTML=out.join("");
+  if(tileEdit) return;    // don't rebuild under the finger while arranging
+  $("tiles").innerHTML=tileOrder().filter(k=>T[k]).map(k=>T[k]).join("");
+  applyTileSizes();
 }
 $("tiles").addEventListener("click", e=>{
+  if(lpFired){ lpFired=false; e.preventDefault(); e.stopPropagation(); return; }
+  if(tileEdit){ e.preventDefault(); e.stopPropagation(); const t=e.target.closest(".tl-t"); if(t) selectTile(t.dataset.key); return; }
   const a=e.target.closest("[data-tadd]"); if(a){ e.stopPropagation(); haptic("tap"); openSheet(a.dataset.tadd); return; }
   const w=e.target.closest("[data-twake]");
   if(w){ e.stopPropagation(); const ev=events.find(x=>x.id===w.dataset.twake); if(!ev) return; if(w.dataset.stale) openEdit(ev.id); else wakeNow(ev); return; }
@@ -3934,6 +3984,92 @@ $("tiles").addEventListener("click", e=>{
   openHealth("trends");
   if(k==="sleep"||k==="pump") requestAnimationFrame(()=>{ const el=$(k==="pump"?"pumpWrap":"sleepWrap"); if(el) el.scrollIntoView({block:"start"}); });
 });
+
+/* arrange mode */
+let lpTimer=null, lpFired=false, lpStart=null, drag=null;
+const SIZE_NAMES={ s:"Small", w:"Wide", l:"Large" }, TILE_NAMES={ feed:"Feed", sleep:"Sleep", diaper:"Diaper", pump:"Pump", meas:"Measure" };
+function enterTileEdit(key){
+  tileEdit=true; $("tiles").classList.add("edit"); $("scroll").classList.add("tiledit"); $("tileDone").hidden=false;
+  haptic("select"); A($("tileDone"), { opacity:[0,1], y:[12,0] }, { duration:.2 });
+  selectTile(key);
+}
+function exitTileEdit(){
+  if(!tileEdit) return;
+  tileCfg.order=[...$("tiles").children].map(el=>el.dataset.key).concat(tileCfg.order.filter(k=>!$("tiles").querySelector(`[data-key="${k}"]`)));
+  saveTiles(); tileEdit=false; tileSel=null;
+  $("tiles").classList.remove("edit"); $("scroll").classList.remove("tiledit"); $("tileDone").hidden=true; $("tileSize").hidden=true;
+  qsa("#tiles .tl-t.sel").forEach(el=>el.classList.remove("sel"));
+  haptic("success"); if(household) render();
+}
+function selectTile(key){
+  tileSel=key; qsa("#tiles .tl-t").forEach(el=>el.classList.toggle("sel", el.dataset.key===key));
+  const pop=$("tileSize"); $("tileSizeHd").textContent=`${TILE_NAMES[key]||""} tile size`;
+  qsa("#tileSize [data-tsize]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.tsize===tileSize(key)));
+  pop.hidden=false; placeSizePop();
+}
+function placeSizePop(){
+  const el=tileSel && $("tiles").querySelector(`[data-key="${tileSel}"]`), pop=$("tileSize"); if(!el){ pop.hidden=true; return; }
+  const r=el.getBoundingClientRect(), pr=pop.getBoundingClientRect(), bar=$("tileDone").getBoundingClientRect();
+  let top=r.bottom+10; if(top+pr.height>bar.top-8) top=Math.max(8, r.top-pr.height-10);
+  pop.style.top=top+"px"; pop.style.left=Math.max(12, Math.min(innerWidth-pr.width-12, r.left+8))+"px";
+}
+$("tileSize").addEventListener("click", e=>{
+  const b=e.target.closest("[data-tsize]"); if(!b || !tileSel) return;
+  tileCfg.size[tileSel]=b.dataset.tsize; saveTiles(); haptic("select");
+  qsa("#tileSize [data-tsize]").forEach(x=>x.setAttribute("aria-pressed", x===b));
+  applyTileSizes(); requestAnimationFrame(placeSizePop);
+});
+$("tileDone").querySelector("button").onclick=exitTileEdit;
+$("scroll").addEventListener("scroll", ()=>{ if(tileEdit && !$("tileSize").hidden) placeSizePop(); }, { passive:true });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape" && tileEdit) exitTileEdit(); });
+document.addEventListener("pointerdown", e=>{ if(tileEdit && !e.target.closest("#tiles, #tileSize, #tileDone")){ tileSel=null; $("tileSize").hidden=true; qsa("#tiles .tl-t.sel").forEach(el=>el.classList.remove("sel")); } });
+$("tiles").addEventListener("contextmenu", e=>{ if(e.target.closest(".tl-t")) e.preventDefault(); });
+$("tiles").addEventListener("pointerdown", e=>{
+  const t=e.target.closest(".tl-t"); if(!t || e.button>0) return;
+  lpStart={ x:e.clientX, y:e.clientY, el:t, id:e.pointerId };
+  if(tileEdit){
+    const g=$("tiles").getBoundingClientRect(), r=t.getBoundingClientRect();
+    drag={ el:t, ox:e.clientX-r.left, oy:e.clientY-r.top, moved:false, id:e.pointerId, g };
+    return;
+  }
+  clearTimeout(lpTimer);
+  lpTimer=setTimeout(()=>{ lpFired=true; enterTileEdit(t.dataset.key); }, 480);
+});
+function moveDrag(e){
+  if(!drag || e.pointerId!==drag.id) return;
+  if(!drag.moved){
+    if(Math.hypot(e.clientX-lpStart.x, e.clientY-lpStart.y)<8) return;
+    drag.moved=true; drag.el.classList.add("dragging"); $("tileSize").hidden=true;
+    try{ drag.el.setPointerCapture(e.pointerId); }catch(x){}
+  }
+  e.preventDefault();
+  const g=$("tiles").getBoundingClientRect(), el=drag.el;
+  el.style.transform=`translate(${e.clientX-g.left-drag.ox-el.offsetLeft+$("tiles").offsetLeft}px, ${e.clientY-g.top-drag.oy-el.offsetTop+$("tiles").offsetTop}px) scale(1.03)`;
+  // hovering over another tile moves this one to that slot
+  const others=[...$("tiles").children].filter(x=>x!==el);
+  const over=others.find(x=>{ const r=x.getBoundingClientRect(); return e.clientX>r.left && e.clientX<r.right && e.clientY>r.top && e.clientY<r.bottom; });
+  if(over){
+    const kids=[...$("tiles").children], from=kids.indexOf(el), to=kids.indexOf(over);
+    $("tiles").insertBefore(el, from<to ? over.nextSibling : over); applyTileSizes(); haptic("select");
+  }
+  const sc=$("scroll"), sr=sc.getBoundingClientRect();
+  if(e.clientY<sr.top+60) sc.scrollTop-=10; else if(e.clientY>sr.bottom-110) sc.scrollTop+=10;
+}
+$("tiles").addEventListener("pointermove", e=>{
+  if(lpTimer && lpStart && !tileEdit && Math.hypot(e.clientX-lpStart.x, e.clientY-lpStart.y)>10){ clearTimeout(lpTimer); lpTimer=null; }
+  if(tileEdit) moveDrag(e);
+});
+function endPress(e){
+  clearTimeout(lpTimer); lpTimer=null;
+  if(drag && drag.moved){
+    drag.el.classList.remove("dragging"); drag.el.style.transform="";
+    lpFired=true; setTimeout(()=>{ lpFired=false; }, 60);   // the click that follows a drag is not a tap
+    tileCfg.order=[...$("tiles").children].map(el=>el.dataset.key); saveTiles();
+    if(tileSel) requestAnimationFrame(()=>{ $("tileSize").hidden=false; placeSizePop(); });
+  }
+  drag=null;
+}
+$("tiles").addEventListener("pointerup", endPress); $("tiles").addEventListener("pointercancel", endPress);
 $("tiles").addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches("[data-topen]")){ e.preventDefault(); e.target.click(); } });
 function render(){
   if(!household || loadState) return;

@@ -374,7 +374,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .q-pump{ background:var(--pump-soft); color:var(--pump); }
 /* bottom bar: four equal buttons, one soft wash of the theme's accent, icons in the accent */
 #app .quick .qbtn{ background:color-mix(in srgb, var(--accent) 16%, var(--surface)); color:var(--text); box-shadow:none; }
-#app .quick .qbtn svg{ color:var(--hl); }
+#app .quick .qbtn svg{ color:var(--text); }
 .tl-item.pump .node{ background:var(--pump-soft); color:var(--pump); }
 .pump-line{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:var(--t-13); color:var(--text-2); margin-top:var(--s1); }
 .pump-line .pi{ width:24px; height:24px; border-radius:50%; background:var(--pump-soft); color:var(--pump); display:grid; place-items:center; } .pump-line .pi svg{ width:15px; height:15px; }
@@ -511,7 +511,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 /* reminder card + vaccine appointment */
 .dcard{ position:relative; display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-bottom:var(--s2);
   background:color-mix(in srgb, var(--accent) 16%, var(--surface)); border-radius:var(--r-lg, 18px); padding:14px 48px 14px 14px; cursor:pointer; }
-.dcard .ic{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--surface); color:var(--hl); flex:none; }
+.dcard .ic{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--surface); color:var(--text); flex:none; }
 .dcard .ic svg{ width:22px; height:22px; }
 .dcard b{ display:block; font-size:16px; } .dcard small{ display:block; color:var(--text-2); font-size:13px; margin-top:2px; }
 .dcard .x{ position:absolute; top:6px; right:6px; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; border:0; background:none; color:var(--text-2); font-size:20px; line-height:1; }
@@ -574,7 +574,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .trk .tx{ flex:1; min-width:0; } .trk .tx b{ display:block; font-size:var(--t-16); font-weight:600; }
 .trk small{ display:block; color:var(--text-2); font-size:13px; margin-top:2px; }
 .trk[aria-checked="false"] small{ color:var(--hl); }
-.trk .ic{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none; background:color-mix(in srgb, var(--accent) 14%, var(--surface)); color:var(--hl); }
+.trk .ic{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none; background:color-mix(in srgb, var(--accent) 14%, var(--surface)); color:var(--text); }
 .trk .ic svg{ width:19px; height:19px; }
 .trk[aria-checked="false"] .ic{ opacity:.5; }
 .trk:disabled{ cursor:default; }
@@ -1303,7 +1303,14 @@ function genCode(){
 }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
 /* Pokie icon set — drawn for this app: 24px grid, 1.6 line, soft tint fills */
-const ICON = {
+/* Pokie icon set (style B, "soft duotone + dot"): 24 px grid, 1.8 stroke, round caps, a light tint inside
+   each shape, and the logo dot in the accent colour on the thing that matters. on=true fills the shape (selected). */
+const PK_ICONS={"Feed":{"s":"<rect x=\"8\" y=\"5.2\" width=\"8\" height=\"2.6\" rx=\"1.3\"/><path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/><path d=\"M8.2 12.2h2.6M8.2 15.4h1.8\"/>","f":"<path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/>","d":[12,3.1,1.7]},"Breastfeed":{"s":"<circle cx=\"7.8\" cy=\"5.6\" r=\"2.4\"/><path d=\"M4.2 21v-5.2c0-2.3 1.1-3.9 2.9-4.7\"/><path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6\"/>","f":"<path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6-2.4-.2-5.4-1-7.6-2.3-2.2-1.2-4.6-1.5-7 1.7z\"/>","d":[13.4,12.4,2.6]},"Diaper":{"s":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8 7.5c0 3 1.8 5.4 4 5.4s4-2.4 4-5.4\"/>","f":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/>","d":[12,15.6,1.5]},"Wet":{"s":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","f":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","d":[9.8,14.6,1.5]},"Dirty":{"s":"<path d=\"M7.4 13.2a4.6 2.6 0 0 1 9.2 0\"/><path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","f":"<path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","d":[12,8.6,2.3]},"Pump":{"s":"<path d=\"M3 5.2l6 3.2v3.2l-6 3.2z\"/><path d=\"M9 9h3.4v2H9\"/><rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/><path d=\"M12.4 13h3\"/>","f":"<rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/>","d":[6,18.2,1.6]},"Measure":{"s":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/><path d=\"M16.6 11h4.6v4.4h-4.6\"/><path d=\"M18.6 11v1.8M20.6 11v1.2\"/>","f":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/>","d":[10,11,1.8]},"Weight":{"s":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/><path d=\"M8 12.6a4 4 0 0 1 8 0\"/><path d=\"M12 12.6l1.9-2.2\"/>","f":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/>","d":[12,12.6,1.3]},"Length":{"s":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/><path d=\"M6.5 8.6v2.6M10 8.6v1.6M13.5 8.6v2.6M17 8.6v1.6\"/>","f":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/>","d":[18.6,12.9,1.4]},"Head":{"s":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/><path d=\"M4.6 10.4c4.6 1.7 10.2 1.7 14.8 0\"/>","f":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/>","d":[19.4,10.4,1.6]},"Sleep":{"s":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","f":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","d":[17.2,5.8,1.7]},"Nap":{"s":"<path d=\"M5 15.6a7 7 0 0 1 14 0\"/><path d=\"M3 19h18M12 4.2v2M5.6 7.4l1.4 1.4M18.4 7.4L17 8.8\"/>","f":"<path d=\"M5 15.6a7 7 0 0 1 14 0z\"/>","d":[12,15.4,1.6]},"Health":{"s":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","f":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","d":[12,12.4,1.8]},"Growth":{"s":"<path d=\"M4 4v16h16\"/><path d=\"M7.4 16.4c3 0 4.2-4.8 7.1-6.4 1.7-.9 2.8-2.2 3.6-3.6\"/>","f":"<path d=\"M4 20V4h0v16h16z\" opacity=\"0\"/>","d":[18.6,5.8,1.8]},"Trends":{"s":"<path d=\"M6.5 20v-6M12 20v-9.5M17.5 20v-7.5\"/>","f":"<rect x=\"4.5\" y=\"13\" width=\"15\" height=\"8\" rx=\"2\" opacity=\".0\"/>","d":[12,5.6,1.8]},"Milestones":{"s":"<path d=\"M6.5 21V3.8\"/><path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5\"/>","f":"<path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5z\"/>","d":[6.5,21.2,1.6]},"Vaccines":{"s":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4\"/><path d=\"M14.6 4.8l4.6 4.6M18 2.6l3.4 3.4M19.7 4.3l-2 2M11 12.8l1 1M13.2 10.6l1 1\"/>","f":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4z\"/>","d":[4.6,19.6,1.5]},"Night mode":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"<path d=\"M12 4a8 8 0 0 0 0 16z\"/>","d":[19.2,4.6,1.3]},"Menu":{"s":"<path d=\"M4 7h16M4 12h16M4 17h9.5\"/>","f":"","d":[18,17,1.8]},"Settings":{"s":"<path d=\"M4 8h9M17.8 8H20M4 16h2.4M11.2 16H20\"/><circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","f":"<circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","d":[8.8,16,2.4]},"Family":{"s":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.6a5.6 5.6 0 0 1 11.2 0\"/><path d=\"M14.2 19.6a3.1 3.1 0 0 1 6.2 0\"/>","f":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/>","d":[17.3,12.6,2]},"Export":{"s":"<path d=\"M12 6.4v8M8.4 11l3.6 3.6 3.6-3.6\"/><path d=\"M4 14.6v3a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4v-3\"/>","f":"","d":[12,3.6,1.5]},"Privacy":{"s":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/><path d=\"M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4\"/>","f":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/>","d":[12,15.4,1.7]},"Top":{"s":"<path d=\"M5.6 5.4h12.8v2.8H5.6z\"/><path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","f":"<path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","d":[12,14.6,1.9]},"Theme":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"","d":[19.2,4.6,1.3]}};
+function pk(name, on){
+  const ic=PK_ICONS[name]; if(!ic) return "";
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic.f?`<g class="pk-f" fill="currentColor" stroke="none" opacity="${on?.9:.2}">${ic.f}</g>`:""}${ic.s}<circle class="pk-d" cx="${ic.d[0]}" cy="${ic.d[1]}" r="${ic.d[2]}" fill="var(--accent)" stroke="none"/></svg>`;
+}
+const ICON_OLD = {
   pump: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 6.4 10 9.6v4.2l-7.2 3.2z" fill="currentColor" fill-opacity=".18"/><path d="M10 10.4h2.6v2.6H10"/><rect x="12.6" y="7.8" width="7.4" height="13" rx="2.4" fill="currentColor" fill-opacity=".18"/><path d="M13.6 5.4h5.4l-.6 2.4h-4.2z"/><path d="M12.6 15.6h2.6M12.6 18.2h2.6"/></svg>`,
   breast: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="4.6" r="2.4" fill="currentColor" fill-opacity=".18"/><path d="M6.4 9.2C5 10.4 4.3 12.4 4.3 14.8V21"/><path d="M6.4 9.2c1.3-.9 3.2-1.1 4.8-.4 1.3.6 2.1 1.7 2.3 3"/><rect x="6.6" y="12.6" width="9.4" height="4.6" rx="2.3" transform="rotate(-16 11.3 14.9)" fill="currentColor" fill-opacity=".18"/><circle cx="16.6" cy="12.4" r="2.2" fill="currentColor" fill-opacity=".18"/><path d="M5.2 15.2c1.2 2.8 3.8 4.4 7.2 4.2 2.4-.1 4.5-1 6.2-2.6"/></svg>`,
   ebm: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="15" cy="8.6" rx="4.6" ry="3.2" transform="rotate(-40 15 8.6)" fill="currentColor" fill-opacity=".18"/><path d="M11.9 11.9 4.6 19.4"/><path d="M18.9 18a1.6 1.6 0 0 0 1.6-1.6c0-1-.8-1.9-1.6-3-.8 1.1-1.6 2-1.6 3a1.6 1.6 0 0 0 1.6 1.6z" fill="currentColor" fill-opacity=".18"/></svg>`,
@@ -1313,15 +1320,25 @@ const ICON = {
   both: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13.2a3.7 3.7 0 0 0 3.7-3.7C10.7 7.3 8.6 5.1 7 2.6 5.4 5.1 3.3 7.3 3.3 9.5A3.7 3.7 0 0 0 7 13.2z" fill="currentColor" fill-opacity=".18"/><g transform="translate(10.4 9.6) scale(.58)" stroke-width="2.75"><path d="M6.6 20.2h10.8a2.5 2.5 0 0 0 .3-5H6.3a2.5 2.5 0 0 0 .3 5z" fill="currentColor" fill-opacity=".18"/><path d="M8.3 15.2h7.4a2.1 2.1 0 0 0 .2-4.2H8.1a2.1 2.1 0 0 0 .2 4.2z" fill="currentColor" fill-opacity=".18"/><path d="M10 11h4a1.9 1.9 0 0 0 .4-3.7c-.1-1.8-1.2-3.2-3-3.7.4 1.4-.1 2.6-1.3 3.7A1.9 1.9 0 0 0 10 11z" fill="currentColor" fill-opacity=".18"/></g></svg>`,
   weight: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="4" fill="currentColor" fill-opacity=".18"/><path d="M8.2 9.2a5.2 5.2 0 0 1 7.6 0"/><path d="M12 10.8l1.4-2"/><text x="12" y="17.4" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif" font-size="5.6" font-weight="700" fill="currentColor" stroke="none">kg</text></svg>`
 };
+// the app's icons: one set everywhere
+const ICON = { pump:pk("Pump"), breast:pk("Breastfeed"), ebm:pk("Feed"), top:pk("Top"), wet:pk("Wet"), dirty:pk("Dirty"), both:pk("Diaper"),
+  weight:pk("Weight"), tape:pk("Measure"), sleep:pk("Sleep"), nap:pk("Nap") };
+(function paintIcons(){
+  const put=(sel, name)=>{ document.querySelectorAll(sel).forEach(el=>{ const old=el.querySelector("svg"); if(old) old.outerHTML=pk(name); else el.insertAdjacentHTML("afterbegin", pk(name)); }); };
+  put('.quick [data-open="feed"]',"Feed"); put('.quick [data-open="diaper"]',"Diaper"); put('.quick [data-open="pump"]',"Pump");
+  put('.quick [data-open="weight"]',"Measure"); put('.quick [data-open="sleep"]',"Sleep");
+  put("#healthBtn","Health"); put("#menuBtn","Menu");
+  put("#growthBtn","Growth"); put("#milestoneBtn","Milestones"); put("#vaxBtn","Vaccines"); put("#settingsBtn","Settings");
+  put('#menuPop [data-menu="settings"]',"Settings"); put('#menuPop [data-menu="family"]',"Family"); put('#menuPop [data-menu="csv"]',"Export"); put('#menuPop a[href="/privacy.html"]',"Privacy");
+  put("#heroSleep .hnode","Sleep");
+})();
 function iconFor(e){
-  if(e.type==="sleep") return ICON.sleep;
+  if(e.type==="sleep") return e.kind==="night" ? ICON.sleep : ICON.nap;
   if(e.type==="pump") return ICON.pump;
   if(e.type==="feed") return ICON[e.feedType] || ICON.breast;
   if(e.type==="diaper") return ICON[e.kind] || ICON.wet;
   return e.kg>0 ? ICON.weight : ICON.tape;
 }
-ICON.sleep=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18.2 15.6A7.4 7.4 0 0 1 8.4 5.8a7.4 7.4 0 1 0 9.8 9.8z" fill="currentColor" fill-opacity=".18"/><path d="M14.2 3.6h4l-4 4h4"/></svg>`;
-ICON.tape=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="8" width="18.4" height="8" rx="2" fill="currentColor" fill-opacity=".18"/><path d="M6.5 8v3M10 8v2M13.5 8v3M17 8v2"/></svg>`;
 const FEED_LABEL = { breast:"Breast", ebm:"EBM", top:"Top" };
 const SIDE_LABEL={ L:"Left", R:"Right", B:"Both" };
 // "Left · 12 min" · "Both · L 8 + R 10 min" · "Both · L 60 + R 45 ml"
@@ -1404,8 +1421,8 @@ const TRACK=[
   { k:"pump",   name:"Pumping",         on:"Pump button, pumping trend" },
   { k:"weight", name:"Weight & growth", on:"Measure button, growth charts" },
   { k:"sleep",  name:"Sleep",           on:"Sleep button, sleep timer, sleep trend" },
-  { k:"ms",     name:"Milestones",      on:"Star in the top bar" },
-  { k:"vax",    name:"Vaccinations",    on:"Syringe in the top bar" },
+  { k:"ms",     name:"Milestones",      on:"Milestones tab in Health, checkpoint reminders" },
+  { k:"vax",    name:"Vaccinations",    on:"Vaccines tab in Health, appointment reminders" },
 ];
 const TRACK_ICON={};
 function trackIcons(){
@@ -2557,7 +2574,7 @@ function applyTheme(p, save, animateIt){
   r.classList.toggle("night", c==="night"); r.classList.toggle("light", c==="light");
   document.querySelector('meta[name="theme-color"]').content = THEME_BAR[c];
   const b=$("nightBtn"), toLight=c!=="light";
-  b.innerHTML = toLight ? SUN_SVG : MOON_SVG;          // the icon shows where a tap takes you
+  b.innerHTML = pk("Theme");          // one theme glyph; the label says where a tap goes
   b.setAttribute("aria-label", toLight ? "Switch to light theme" : "Switch to dark theme");
   setSeg($("themeSeg"), "data-theme", p, animateIt);
   if(save) try{ localStorage.setItem("pokie.theme", p); localStorage.removeItem("pokie.night"); }catch(e){}
@@ -2649,6 +2666,8 @@ function renderSleepHero(){
   const on=trk("sleep"); $("heroSleep").classList.toggle("hidden", !on); if(!on) return;
   $("heroSleepHr").classList.toggle("hidden", $("heroFeed").classList.contains("hidden") && $("heroDiaper").classList.contains("hidden"));
   const run=runningSleep(), btn=$("slBtn");
+  const lastS=run || events.filter(e=>e.type==="sleep" && e.end).sort((a,b)=>toDate(b.end)-toDate(a.end))[0];
+  $("heroSleep").querySelector(".hnode").innerHTML = run && run.kind!=="night" ? ICON.nap : ICON.sleep;
   if(run){
     const st=toDate(run.t), ms=Date.now()-st, stale=ms>14*3600000;
     $("slL").innerHTML=`<span class="live"></span>Asleep · ${run.kind==="night"?"night":"nap"}`;

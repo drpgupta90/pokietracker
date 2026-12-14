@@ -508,6 +508,11 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .g-change b{ color:var(--text); }
 .g-change:empty{ display:none; }
 .tg-k:empty{ visibility:hidden; }
+/* install */
+.ios-steps{ list-style:none; padding:0; margin:var(--s2) 0; display:grid; gap:12px; }
+.ios-steps li{ display:flex; gap:12px; align-items:center; font-size:var(--t-16); }
+.ios-steps .n{ width:30px; height:30px; border-radius:50%; display:grid; place-items:center; background:color-mix(in srgb, var(--accent) 22%, var(--surface)); font-weight:700; flex:none; }
+.ios-ic{ display:inline-grid; place-items:center; vertical-align:-5px; width:26px; height:26px; border-radius:7px; background:var(--bg); color:#2f7cf6; } .ios-ic svg{ width:18px; height:18px; }
 /* reminder card + vaccine appointment */
 .dcard{ position:relative; display:flex; align-items:center; gap:12px; width:100%; text-align:left; border:0; font:inherit; color:var(--text); margin-bottom:var(--s2);
   background:color-mix(in srgb, var(--accent) 16%, var(--surface)); border-radius:var(--r-lg, 18px); padding:14px 48px 14px 14px; cursor:pointer; }
@@ -692,6 +697,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <header class="top reveal">
     <input id="babyName" class="name" aria-label="Baby's name (tap to edit)" placeholder="Baby" spellcheck="false" />
     <button class="icon-btn sw-btn" id="babySwitch" aria-label="Switch baby or add a baby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button class="icon-btn hidden" id="getAppBtn" aria-label="Install Pokie on this phone"></button>
     <button class="icon-btn" id="nightBtn" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     <button class="icon-btn" id="healthBtn" aria-label="Health: growth, trends, milestones, vaccines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1.2-2.2 1.8 4 1.2-1.8H16"/></svg></button>
     
@@ -709,7 +715,6 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <button class="famchip hidden" id="famChip" type="button" aria-label="Switch family"><span id="famChipName"></span><span class="dot">·</span><b id="famChipRole"></b><span class="sw">Switch ▾</span></button>
 
   <main class="scroll" id="scroll">
-    <button id="installBtn" class="install-pill hidden">Install Pokie on this device</button>
 
     <div id="skel" class="skel" aria-hidden="true">
       <div class="card sk-card">
@@ -932,6 +937,20 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <input id="vaxDate" class="field" type="date" aria-label="Date given" />
   <button class="cta" id="vaxSave">Mark as given</button>
   <button class="btn btn-secondary btn-block hidden" id="vaxRemove" style="margin-top:var(--s1)">Mark as not given</button>
+</section>
+
+<!-- INSTALL GUIDE (iPhone / iPad: Safari can't show an install prompt) -->
+<section class="sheet" id="sheet-ios" role="dialog" aria-modal="true" aria-labelledby="iosTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="iosTitle">Add Pokie to your Home Screen</h3>
+  <div class="hint">It then opens full screen like any app, and works offline.</div>
+  <ol class="ios-steps">
+    <li><span class="n">1</span><span>Tap <b>Share</b> <span class="ios-ic" aria-label="Share icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span> in Safari's toolbar</span></li>
+    <li><span class="n">2</span><span>Scroll down and tap <b>Add to Home Screen</b></span></li>
+    <li><span class="n">3</span><span>Tap <b>Add</b>. Open Pokie from its new icon.</span></li>
+  </ol>
+  <div class="hint" id="iosNotSafari" hidden>On iPhone this works from <b>Safari</b>. Open pokietracker.in in Safari first.</div>
+  <button class="cta" id="iosOk">Got it</button>
 </section>
 
 <!-- APPOINTMENT SHEET: a custom date for the next vaccines -->
@@ -1305,7 +1324,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* Pokie icon set — drawn for this app: 24px grid, 1.6 line, soft tint fills */
 /* Pokie icon set (style B, "soft duotone + dot"): 24 px grid, 1.8 stroke, round caps, a light tint inside
    each shape, and the logo dot in the accent colour on the thing that matters. on=true fills the shape (selected). */
-const PK_ICONS={"Feed":{"s":"<rect x=\"8\" y=\"5.2\" width=\"8\" height=\"2.6\" rx=\"1.3\"/><path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/><path d=\"M8.2 12.2h2.6M8.2 15.4h1.8\"/>","f":"<path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/>","d":[12,3.1,1.7]},"Breastfeed":{"s":"<circle cx=\"7.8\" cy=\"5.6\" r=\"2.4\"/><path d=\"M4.2 21v-5.2c0-2.3 1.1-3.9 2.9-4.7\"/><path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6\"/>","f":"<path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6-2.4-.2-5.4-1-7.6-2.3-2.2-1.2-4.6-1.5-7 1.7z\"/>","d":[13.4,12.4,2.6]},"Diaper":{"s":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8 7.5c0 3 1.8 5.4 4 5.4s4-2.4 4-5.4\"/>","f":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/>","d":[12,15.6,1.5]},"Wet":{"s":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","f":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","d":[9.8,14.6,1.5]},"Dirty":{"s":"<path d=\"M7.4 13.2a4.6 2.6 0 0 1 9.2 0\"/><path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","f":"<path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","d":[12,8.6,2.3]},"Pump":{"s":"<path d=\"M3 5.2l6 3.2v3.2l-6 3.2z\"/><path d=\"M9 9h3.4v2H9\"/><rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/><path d=\"M12.4 13h3\"/>","f":"<rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/>","d":[6,18.2,1.6]},"Measure":{"s":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/><path d=\"M16.6 11h4.6v4.4h-4.6\"/><path d=\"M18.6 11v1.8M20.6 11v1.2\"/>","f":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/>","d":[10,11,1.8]},"Weight":{"s":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/><path d=\"M8 12.6a4 4 0 0 1 8 0\"/><path d=\"M12 12.6l1.9-2.2\"/>","f":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/>","d":[12,12.6,1.3]},"Length":{"s":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/><path d=\"M6.5 8.6v2.6M10 8.6v1.6M13.5 8.6v2.6M17 8.6v1.6\"/>","f":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/>","d":[18.6,12.9,1.4]},"Head":{"s":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/><path d=\"M4.6 10.4c4.6 1.7 10.2 1.7 14.8 0\"/>","f":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/>","d":[19.4,10.4,1.6]},"Sleep":{"s":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","f":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","d":[17.2,5.8,1.7]},"Nap":{"s":"<path d=\"M5 15.6a7 7 0 0 1 14 0\"/><path d=\"M3 19h18M12 4.2v2M5.6 7.4l1.4 1.4M18.4 7.4L17 8.8\"/>","f":"<path d=\"M5 15.6a7 7 0 0 1 14 0z\"/>","d":[12,15.4,1.6]},"Health":{"s":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","f":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","d":[12,12.4,1.8]},"Growth":{"s":"<path d=\"M4 4v16h16\"/><path d=\"M7.4 16.4c3 0 4.2-4.8 7.1-6.4 1.7-.9 2.8-2.2 3.6-3.6\"/>","f":"<path d=\"M4 20V4h0v16h16z\" opacity=\"0\"/>","d":[18.6,5.8,1.8]},"Trends":{"s":"<path d=\"M6.5 20v-6M12 20v-9.5M17.5 20v-7.5\"/>","f":"<rect x=\"4.5\" y=\"13\" width=\"15\" height=\"8\" rx=\"2\" opacity=\".0\"/>","d":[12,5.6,1.8]},"Milestones":{"s":"<path d=\"M6.5 21V3.8\"/><path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5\"/>","f":"<path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5z\"/>","d":[6.5,21.2,1.6]},"Vaccines":{"s":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4\"/><path d=\"M14.6 4.8l4.6 4.6M18 2.6l3.4 3.4M19.7 4.3l-2 2M11 12.8l1 1M13.2 10.6l1 1\"/>","f":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4z\"/>","d":[4.6,19.6,1.5]},"Night mode":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"<path d=\"M12 4a8 8 0 0 0 0 16z\"/>","d":[19.2,4.6,1.3]},"Menu":{"s":"<path d=\"M4 7h16M4 12h16M4 17h9.5\"/>","f":"","d":[18,17,1.8]},"Settings":{"s":"<path d=\"M4 8h9M17.8 8H20M4 16h2.4M11.2 16H20\"/><circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","f":"<circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","d":[8.8,16,2.4]},"Family":{"s":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.6a5.6 5.6 0 0 1 11.2 0\"/><path d=\"M14.2 19.6a3.1 3.1 0 0 1 6.2 0\"/>","f":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/>","d":[17.3,12.6,2]},"Export":{"s":"<path d=\"M12 6.4v8M8.4 11l3.6 3.6 3.6-3.6\"/><path d=\"M4 14.6v3a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4v-3\"/>","f":"","d":[12,3.6,1.5]},"Privacy":{"s":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/><path d=\"M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4\"/>","f":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/>","d":[12,15.4,1.7]},"Top":{"s":"<path d=\"M5.6 5.4h12.8v2.8H5.6z\"/><path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","f":"<path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","d":[12,14.6,1.9]},"Theme":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"","d":[19.2,4.6,1.3]}};
+const PK_ICONS={"Install":{"s":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/><path d=\"M12 6.8v6.4M9.4 10.6l2.6 2.6 2.6-2.6\"/>","f":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/>","d":[12,17.9,1.2]},"Feed":{"s":"<rect x=\"8\" y=\"5.2\" width=\"8\" height=\"2.6\" rx=\"1.3\"/><path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/><path d=\"M8.2 12.2h2.6M8.2 15.4h1.8\"/>","f":"<path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/>","d":[12,3.1,1.7]},"Breastfeed":{"s":"<circle cx=\"7.8\" cy=\"5.6\" r=\"2.4\"/><path d=\"M4.2 21v-5.2c0-2.3 1.1-3.9 2.9-4.7\"/><path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6\"/>","f":"<path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6-2.4-.2-5.4-1-7.6-2.3-2.2-1.2-4.6-1.5-7 1.7z\"/>","d":[13.4,12.4,2.6]},"Diaper":{"s":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8 7.5c0 3 1.8 5.4 4 5.4s4-2.4 4-5.4\"/>","f":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/>","d":[12,15.6,1.5]},"Wet":{"s":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","f":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","d":[9.8,14.6,1.5]},"Dirty":{"s":"<path d=\"M7.4 13.2a4.6 2.6 0 0 1 9.2 0\"/><path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","f":"<path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","d":[12,8.6,2.3]},"Pump":{"s":"<path d=\"M3 5.2l6 3.2v3.2l-6 3.2z\"/><path d=\"M9 9h3.4v2H9\"/><rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/><path d=\"M12.4 13h3\"/>","f":"<rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/>","d":[6,18.2,1.6]},"Measure":{"s":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/><path d=\"M16.6 11h4.6v4.4h-4.6\"/><path d=\"M18.6 11v1.8M20.6 11v1.2\"/>","f":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/>","d":[10,11,1.8]},"Weight":{"s":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/><path d=\"M8 12.6a4 4 0 0 1 8 0\"/><path d=\"M12 12.6l1.9-2.2\"/>","f":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/>","d":[12,12.6,1.3]},"Length":{"s":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/><path d=\"M6.5 8.6v2.6M10 8.6v1.6M13.5 8.6v2.6M17 8.6v1.6\"/>","f":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/>","d":[18.6,12.9,1.4]},"Head":{"s":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/><path d=\"M4.6 10.4c4.6 1.7 10.2 1.7 14.8 0\"/>","f":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/>","d":[19.4,10.4,1.6]},"Sleep":{"s":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","f":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","d":[17.2,5.8,1.7]},"Nap":{"s":"<path d=\"M5 15.6a7 7 0 0 1 14 0\"/><path d=\"M3 19h18M12 4.2v2M5.6 7.4l1.4 1.4M18.4 7.4L17 8.8\"/>","f":"<path d=\"M5 15.6a7 7 0 0 1 14 0z\"/>","d":[12,15.4,1.6]},"Health":{"s":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","f":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","d":[12,12.4,1.8]},"Growth":{"s":"<path d=\"M4 4v16h16\"/><path d=\"M7.4 16.4c3 0 4.2-4.8 7.1-6.4 1.7-.9 2.8-2.2 3.6-3.6\"/>","f":"<path d=\"M4 20V4h0v16h16z\" opacity=\"0\"/>","d":[18.6,5.8,1.8]},"Trends":{"s":"<path d=\"M6.5 20v-6M12 20v-9.5M17.5 20v-7.5\"/>","f":"<rect x=\"4.5\" y=\"13\" width=\"15\" height=\"8\" rx=\"2\" opacity=\".0\"/>","d":[12,5.6,1.8]},"Milestones":{"s":"<path d=\"M6.5 21V3.8\"/><path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5\"/>","f":"<path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5z\"/>","d":[6.5,21.2,1.6]},"Vaccines":{"s":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4\"/><path d=\"M14.6 4.8l4.6 4.6M18 2.6l3.4 3.4M19.7 4.3l-2 2M11 12.8l1 1M13.2 10.6l1 1\"/>","f":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4z\"/>","d":[4.6,19.6,1.5]},"Night mode":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"<path d=\"M12 4a8 8 0 0 0 0 16z\"/>","d":[19.2,4.6,1.3]},"Menu":{"s":"<path d=\"M4 7h16M4 12h16M4 17h9.5\"/>","f":"","d":[18,17,1.8]},"Settings":{"s":"<path d=\"M4 8h9M17.8 8H20M4 16h2.4M11.2 16H20\"/><circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","f":"<circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","d":[8.8,16,2.4]},"Family":{"s":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.6a5.6 5.6 0 0 1 11.2 0\"/><path d=\"M14.2 19.6a3.1 3.1 0 0 1 6.2 0\"/>","f":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/>","d":[17.3,12.6,2]},"Export":{"s":"<path d=\"M12 6.4v8M8.4 11l3.6 3.6 3.6-3.6\"/><path d=\"M4 14.6v3a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4v-3\"/>","f":"","d":[12,3.6,1.5]},"Privacy":{"s":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/><path d=\"M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4\"/>","f":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/>","d":[12,15.4,1.7]},"Top":{"s":"<path d=\"M5.6 5.4h12.8v2.8H5.6z\"/><path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","f":"<path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","d":[12,14.6,1.9]},"Theme":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"","d":[19.2,4.6,1.3]}};
 function pk(name, on){
   const ic=PK_ICONS[name]; if(!ic) return "";
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic.f?`<g class="pk-f" fill="currentColor" stroke="none" opacity="${on?.9:.2}">${ic.f}</g>`:""}${ic.s}<circle class="pk-d" cx="${ic.d[0]}" cy="${ic.d[1]}" r="${ic.d[2]}" fill="var(--accent)" stroke="none"/></svg>`;
@@ -3785,18 +3804,32 @@ setInterval(()=>{ if(household) render(); }, 30000);
 if("serviceWorker" in navigator){
   window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(()=>{}));
 }
+/* Install button (top bar): Android/Chrome uses the browser's install prompt; iPhone gets a short guide.
+   Hidden when Pokie is already running as the installed app, or once it has been installed. */
 let deferredPrompt = null;
-const inStandalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
-window.addEventListener("beforeinstallprompt", (e) => {
-  e.preventDefault(); deferredPrompt = e;
-  if(!inStandalone) $("installBtn").classList.remove("hidden");
-});
-$("installBtn").onclick = async () => {
-  if(!deferredPrompt) return;
-  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null;
-  $("installBtn").classList.add("hidden");
+const inStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+function installedFlag(){ try{ return localStorage.getItem("pokie.installed")==="1"; }catch(e){ return false; } }
+function paintGetApp(){
+  const show = !inStandalone() && !installedFlag() && (!!deferredPrompt || isIOS);
+  $("getAppBtn").classList.toggle("hidden", !show);
+}
+$("getAppBtn").innerHTML = pk("Install");
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; try{ localStorage.removeItem("pokie.installed"); }catch(err){} paintGetApp(); });
+$("getAppBtn").onclick = async () => {
+  haptic("tap");
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice; deferredPrompt = null;
+    if(outcome==="accepted"){ try{ localStorage.setItem("pokie.installed","1"); }catch(e){} }
+    paintGetApp(); return;
+  }
+  if(isIOS){ $("iosNotSafari").hidden = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent); openSheet("ios"); }
 };
-window.addEventListener("appinstalled", () => $("installBtn").classList.add("hidden"));
+$("iosOk").onclick = () => closeSheet();
+window.addEventListener("appinstalled", () => { try{ localStorage.setItem("pokie.installed","1"); }catch(e){} deferredPrompt=null; paintGetApp(); showToast("Pokie is installed · open it from your home screen"); });
+matchMedia("(display-mode: standalone)").addEventListener?.("change", paintGetApp);
+paintGetApp();
 // The splash stays up until Firebase restores the saved session, so the sign-in screen never flashes.
 
 </script>

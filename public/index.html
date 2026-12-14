@@ -632,6 +632,43 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   .scroll{ padding-top:var(--s3); }
   .toast{ bottom:110px; }
 }
+
+/* ---------- tile home (alternate layout, switched from the top bar) ---------- */
+:root{ --c-feed:#f4c07a; --c-sleep:#a7b2ff; --c-diaper:#6fd3c1; --c-pump:#c9a7f0; --c-meas:#a6dc86; }
+:root.light{ --c-feed:#b7791f; --c-sleep:#4f5fd6; --c-diaper:#178f7c; --c-pump:#7a5aa6; --c-meas:#3f8f3a; }
+:root.night{ --c-feed:#e0915e; --c-sleep:#b49a8c; --c-diaper:#b8a06e; --c-pump:#d6a3b8; --c-meas:#c9c27f; }
+#app.tilemode #heroCard, #app.tilemode #days, #app.tilemode .quick{ display:none !important; }
+.tiles{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:var(--s2); }
+.tiles.hidden{ display:none; }
+.tl-t{ --k:var(--accent); position:relative; background:var(--surface); border-radius:22px; padding:14px; min-height:136px; display:flex; flex-direction:column; overflow:hidden; text-align:left; color:var(--text); font:inherit; width:100%; }
+:root.light .tl-t{ box-shadow:0 0 0 1px var(--line); }
+.tl-t.wide{ grid-column:span 2; min-height:0; }
+.tl-t .ic{ width:32px; height:32px; border-radius:10px; display:grid; place-items:center; color:var(--k); background:color-mix(in srgb, var(--k) 18%, var(--surface)); }
+.tl-t .ic svg{ width:20px; height:20px; }
+.tl-t .ago{ position:absolute; top:14px; right:14px; font-size:var(--t-12); font-weight:700; padding:4px 9px; border-radius:var(--r-pill); background:var(--chip); color:var(--text); }
+.tl-t .v{ font-family:var(--f-display); font-weight:700; font-size:30px; line-height:1.05; margin-top:10px; font-variant-numeric:tabular-nums lining-nums; }
+.tl-t .v small{ font-size:16px; font-weight:600; margin-left:3px; }
+.tl-t .v.txt{ font-size:23px; }
+.tl-t.wide .v{ font-size:38px; color:var(--k); }
+.tl-t .s{ font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.4; }
+.tl-t .s b{ color:var(--text); font-weight:600; }
+.tl-t .cnt{ display:flex; gap:14px; margin-top:8px; font-size:13px; color:var(--text-2); }
+.tl-t .cnt b{ font-family:var(--f-display); font-size:20px; color:var(--text); margin-right:3px; }
+.tl-t .pbar{ position:relative; height:7px; border-radius:var(--r-pill); background:var(--chip); margin-top:10px; overflow:hidden; }
+.tl-t .pbar i{ position:absolute; left:0; top:0; bottom:0; border-radius:var(--r-pill); background:var(--k); }
+.tl-t .pbar u{ position:absolute; top:-2px; bottom:-2px; width:2px; background:var(--text-2); }
+.tl-t .plus{ position:absolute; right:10px; bottom:10px; width:44px; height:44px; border-radius:14px; display:grid; place-items:center; color:var(--k); background:color-mix(in srgb, var(--k) 18%, var(--surface)); }
+.tl-t .plus svg{ width:22px; height:22px; }
+.tl-t .plus:active{ transform:scale(.94); }
+.tl-t .wake{ align-self:flex-start; background:var(--k); color:var(--bg); }
+:root.light .tl-t .wake{ color:#fff; }
+.tl-t .spark{ height:30px; flex:1; min-width:0; display:block; margin-bottom:6px; }
+.tl-t .ft{ margin-top:auto; padding-top:10px; display:flex; align-items:flex-end; justify-content:space-between; gap:8px; }
+.tl-t .ft .plus{ position:static; margin:0 -4px -4px 0; flex:none; }
+.tl-t .ft .wake{ margin:0; }
+.tl-t .live{ background:var(--k); vertical-align:5px; }
+.tl-t .pad{ margin-right:50px; }
+#viewBtn svg{ width:23px; height:23px; }
 </style>
 </head>
 <body>
@@ -698,6 +735,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <input id="babyName" class="name" aria-label="Baby's name (tap to edit)" placeholder="Baby" spellcheck="false" />
     <button class="icon-btn sw-btn" id="babySwitch" aria-label="Switch baby or add a baby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <button class="icon-btn hidden" id="getAppBtn" aria-label="Install Pokie on this phone"></button>
+    <button class="icon-btn" id="viewBtn" aria-label="Switch to tile home"></button>
     <button class="icon-btn" id="nightBtn" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     <button class="icon-btn" id="healthBtn" aria-label="Health: growth, trends, milestones, vaccines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1.2-2.2 1.8 4 1.2-1.8H16"/></svg></button>
     
@@ -733,6 +771,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="sk-tl"><i class="sk sk-t"></i><i class="sk sk-dot"></i><i class="sk" style="flex:1;max-width:58%"></i><i class="sk sk-pill"></i></div>
     </div>
     <div id="dueCard" class="hidden"></div>
+    <div class="tiles hidden" id="tiles" aria-label="Today at a glance"></div>
     <section class="card hero reveal" id="heroCard" aria-label="Last feed and diaper">
       <div class="lrow" id="heroFeed">
         <span class="hnode big" id="heroFeedIcon" aria-hidden="true"></span>
@@ -1324,7 +1363,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* Pokie icon set — drawn for this app: 24px grid, 1.6 line, soft tint fills */
 /* Pokie icon set (style B, "soft duotone + dot"): 24 px grid, 1.8 stroke, round caps, a light tint inside
    each shape, and the logo dot in the accent colour on the thing that matters. on=true fills the shape (selected). */
-const PK_ICONS={"Install":{"s":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/><path d=\"M12 6.8v6.4M9.4 10.6l2.6 2.6 2.6-2.6\"/>","f":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/>","d":[12,17.9,1.2]},"Feed":{"s":"<rect x=\"8\" y=\"5.2\" width=\"8\" height=\"2.6\" rx=\"1.3\"/><path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/><path d=\"M8.2 12.2h2.6M8.2 15.4h1.8\"/>","f":"<path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/>","d":[12,3.1,1.7]},"Breastfeed":{"s":"<circle cx=\"7.8\" cy=\"5.6\" r=\"2.4\"/><path d=\"M4.2 21v-5.2c0-2.3 1.1-3.9 2.9-4.7\"/><path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6\"/>","f":"<path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6-2.4-.2-5.4-1-7.6-2.3-2.2-1.2-4.6-1.5-7 1.7z\"/>","d":[13.4,12.4,2.6]},"Diaper":{"s":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8 7.5c0 3 1.8 5.4 4 5.4s4-2.4 4-5.4\"/>","f":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/>","d":[12,15.6,1.5]},"Wet":{"s":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","f":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","d":[9.8,14.6,1.5]},"Dirty":{"s":"<path d=\"M7.4 13.2a4.6 2.6 0 0 1 9.2 0\"/><path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","f":"<path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","d":[12,8.6,2.3]},"Pump":{"s":"<path d=\"M3 5.2l6 3.2v3.2l-6 3.2z\"/><path d=\"M9 9h3.4v2H9\"/><rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/><path d=\"M12.4 13h3\"/>","f":"<rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/>","d":[6,18.2,1.6]},"Measure":{"s":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/><path d=\"M16.6 11h4.6v4.4h-4.6\"/><path d=\"M18.6 11v1.8M20.6 11v1.2\"/>","f":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/>","d":[10,11,1.8]},"Weight":{"s":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/><path d=\"M8 12.6a4 4 0 0 1 8 0\"/><path d=\"M12 12.6l1.9-2.2\"/>","f":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/>","d":[12,12.6,1.3]},"Length":{"s":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/><path d=\"M6.5 8.6v2.6M10 8.6v1.6M13.5 8.6v2.6M17 8.6v1.6\"/>","f":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/>","d":[18.6,12.9,1.4]},"Head":{"s":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/><path d=\"M4.6 10.4c4.6 1.7 10.2 1.7 14.8 0\"/>","f":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/>","d":[19.4,10.4,1.6]},"Sleep":{"s":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","f":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","d":[17.2,5.8,1.7]},"Nap":{"s":"<path d=\"M5 15.6a7 7 0 0 1 14 0\"/><path d=\"M3 19h18M12 4.2v2M5.6 7.4l1.4 1.4M18.4 7.4L17 8.8\"/>","f":"<path d=\"M5 15.6a7 7 0 0 1 14 0z\"/>","d":[12,15.4,1.6]},"Health":{"s":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","f":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","d":[12,12.4,1.8]},"Growth":{"s":"<path d=\"M4 4v16h16\"/><path d=\"M7.4 16.4c3 0 4.2-4.8 7.1-6.4 1.7-.9 2.8-2.2 3.6-3.6\"/>","f":"<path d=\"M4 20V4h0v16h16z\" opacity=\"0\"/>","d":[18.6,5.8,1.8]},"Trends":{"s":"<path d=\"M6.5 20v-6M12 20v-9.5M17.5 20v-7.5\"/>","f":"<rect x=\"4.5\" y=\"13\" width=\"15\" height=\"8\" rx=\"2\" opacity=\".0\"/>","d":[12,5.6,1.8]},"Milestones":{"s":"<path d=\"M6.5 21V3.8\"/><path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5\"/>","f":"<path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5z\"/>","d":[6.5,21.2,1.6]},"Vaccines":{"s":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4\"/><path d=\"M14.6 4.8l4.6 4.6M18 2.6l3.4 3.4M19.7 4.3l-2 2M11 12.8l1 1M13.2 10.6l1 1\"/>","f":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4z\"/>","d":[4.6,19.6,1.5]},"Night mode":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"<path d=\"M12 4a8 8 0 0 0 0 16z\"/>","d":[19.2,4.6,1.3]},"Menu":{"s":"<path d=\"M4 7h16M4 12h16M4 17h9.5\"/>","f":"","d":[18,17,1.8]},"Settings":{"s":"<path d=\"M4 8h9M17.8 8H20M4 16h2.4M11.2 16H20\"/><circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","f":"<circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","d":[8.8,16,2.4]},"Family":{"s":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.6a5.6 5.6 0 0 1 11.2 0\"/><path d=\"M14.2 19.6a3.1 3.1 0 0 1 6.2 0\"/>","f":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/>","d":[17.3,12.6,2]},"Export":{"s":"<path d=\"M12 6.4v8M8.4 11l3.6 3.6 3.6-3.6\"/><path d=\"M4 14.6v3a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4v-3\"/>","f":"","d":[12,3.6,1.5]},"Privacy":{"s":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/><path d=\"M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4\"/>","f":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/>","d":[12,15.4,1.7]},"Top":{"s":"<path d=\"M5.6 5.4h12.8v2.8H5.6z\"/><path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","f":"<path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","d":[12,14.6,1.9]},"Theme":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"","d":[19.2,4.6,1.3]}};
+const PK_ICONS={"Install":{"s":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/><path d=\"M12 6.8v6.4M9.4 10.6l2.6 2.6 2.6-2.6\"/>","f":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/>","d":[12,17.9,1.2]},"Feed":{"s":"<rect x=\"8\" y=\"5.2\" width=\"8\" height=\"2.6\" rx=\"1.3\"/><path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/><path d=\"M8.2 12.2h2.6M8.2 15.4h1.8\"/>","f":"<path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/>","d":[12,3.1,1.7]},"Breastfeed":{"s":"<circle cx=\"7.8\" cy=\"5.6\" r=\"2.4\"/><path d=\"M4.2 21v-5.2c0-2.3 1.1-3.9 2.9-4.7\"/><path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6\"/>","f":"<path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6-2.4-.2-5.4-1-7.6-2.3-2.2-1.2-4.6-1.5-7 1.7z\"/>","d":[13.4,12.4,2.6]},"Diaper":{"s":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8 7.5c0 3 1.8 5.4 4 5.4s4-2.4 4-5.4\"/>","f":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/>","d":[12,15.6,1.5]},"Wet":{"s":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","f":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","d":[9.8,14.6,1.5]},"Dirty":{"s":"<path d=\"M7.4 13.2a4.6 2.6 0 0 1 9.2 0\"/><path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","f":"<path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","d":[12,8.6,2.3]},"Pump":{"s":"<path d=\"M3 5.2l6 3.2v3.2l-6 3.2z\"/><path d=\"M9 9h3.4v2H9\"/><rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/><path d=\"M12.4 13h3\"/>","f":"<rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/>","d":[6,18.2,1.6]},"Measure":{"s":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/><path d=\"M16.6 11h4.6v4.4h-4.6\"/><path d=\"M18.6 11v1.8M20.6 11v1.2\"/>","f":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/>","d":[10,11,1.8]},"Weight":{"s":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/><path d=\"M8 12.6a4 4 0 0 1 8 0\"/><path d=\"M12 12.6l1.9-2.2\"/>","f":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/>","d":[12,12.6,1.3]},"Length":{"s":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/><path d=\"M6.5 8.6v2.6M10 8.6v1.6M13.5 8.6v2.6M17 8.6v1.6\"/>","f":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/>","d":[18.6,12.9,1.4]},"Head":{"s":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/><path d=\"M4.6 10.4c4.6 1.7 10.2 1.7 14.8 0\"/>","f":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/>","d":[19.4,10.4,1.6]},"Sleep":{"s":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","f":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","d":[17.2,5.8,1.7]},"Nap":{"s":"<path d=\"M5 15.6a7 7 0 0 1 14 0\"/><path d=\"M3 19h18M12 4.2v2M5.6 7.4l1.4 1.4M18.4 7.4L17 8.8\"/>","f":"<path d=\"M5 15.6a7 7 0 0 1 14 0z\"/>","d":[12,15.4,1.6]},"Health":{"s":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","f":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","d":[12,12.4,1.8]},"Growth":{"s":"<path d=\"M4 4v16h16\"/><path d=\"M7.4 16.4c3 0 4.2-4.8 7.1-6.4 1.7-.9 2.8-2.2 3.6-3.6\"/>","f":"<path d=\"M4 20V4h0v16h16z\" opacity=\"0\"/>","d":[18.6,5.8,1.8]},"Trends":{"s":"<path d=\"M6.5 20v-6M12 20v-9.5M17.5 20v-7.5\"/>","f":"<rect x=\"4.5\" y=\"13\" width=\"15\" height=\"8\" rx=\"2\" opacity=\".0\"/>","d":[12,5.6,1.8]},"Milestones":{"s":"<path d=\"M6.5 21V3.8\"/><path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5\"/>","f":"<path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5z\"/>","d":[6.5,21.2,1.6]},"Vaccines":{"s":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4\"/><path d=\"M14.6 4.8l4.6 4.6M18 2.6l3.4 3.4M19.7 4.3l-2 2M11 12.8l1 1M13.2 10.6l1 1\"/>","f":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4z\"/>","d":[4.6,19.6,1.5]},"Night mode":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"<path d=\"M12 4a8 8 0 0 0 0 16z\"/>","d":[19.2,4.6,1.3]},"Menu":{"s":"<path d=\"M4 7h16M4 12h16M4 17h9.5\"/>","f":"","d":[18,17,1.8]},"Settings":{"s":"<path d=\"M4 8h9M17.8 8H20M4 16h2.4M11.2 16H20\"/><circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","f":"<circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","d":[8.8,16,2.4]},"Family":{"s":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.6a5.6 5.6 0 0 1 11.2 0\"/><path d=\"M14.2 19.6a3.1 3.1 0 0 1 6.2 0\"/>","f":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/>","d":[17.3,12.6,2]},"Export":{"s":"<path d=\"M12 6.4v8M8.4 11l3.6 3.6 3.6-3.6\"/><path d=\"M4 14.6v3a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4v-3\"/>","f":"","d":[12,3.6,1.5]},"Privacy":{"s":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/><path d=\"M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4\"/>","f":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/>","d":[12,15.4,1.7]},"Top":{"s":"<path d=\"M5.6 5.4h12.8v2.8H5.6z\"/><path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","f":"<path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","d":[12,14.6,1.9]},"Tiles":{"s":"<rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"3.5\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2\"/>","f":"<rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2\"/>","d":[16.75,7.25,1.5]},"List":{"s":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"2\"/><path d=\"M4 14h16M4 19h11\"/>","f":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"2\"/>","d":[18.5,19,1.5]},"Theme":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"","d":[19.2,4.6,1.3]}};
 function pk(name, on){
   const ic=PK_ICONS[name]; if(!ic) return "";
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic.f?`<g class="pk-f" fill="currentColor" stroke="none" opacity="${on?.9:.2}">${ic.f}</g>`:""}${ic.s}<circle class="pk-d" cx="${ic.d[0]}" cy="${ic.d[1]}" r="${ic.d[2]}" fill="var(--accent)" stroke="none"/></svg>`;
@@ -3480,7 +3519,7 @@ function applyTrack(){
 
   $("weightCard").classList.toggle("hidden", !gw); $("growthCard").classList.toggle("hidden", !gw);
   const names=[["feed","Feed"],["diaper","Diaper"],["pump","Pump"],["weight","Measure"],["sleep","Sleep"]].filter(([k])=>trk(k)).map(x=>x[1]);
-  $("emptyMsg").textContent = names.length ? `Nothing logged yet. Tap ${names.length>1?names.slice(0,-1).join(", ")+" or "+names.at(-1):names[0]} below to start.` : "Nothing to log: every section is switched off in Settings.";
+  $("emptyMsg").textContent = names.length ? `Nothing logged yet. Tap ${names.length>1?names.slice(0,-1).join(", ")+" or "+names.at(-1):names[0]}${homeView==="tiles"?" (the + on its tile)":" below"} to start.` : "Nothing to log: every section is switched off in Settings.";
   if(!$("settingsPanel").hidden) paintTrack();
 }
 function trackHidden(k){
@@ -3766,6 +3805,136 @@ $("msList").addEventListener("click", ev => {
   updateDoc(doc(db,"households",householdId), { [bkey("milestones")+"."+id]: on ? { at:Timestamp.fromDate(new Date()), by:currentUser.uid } : null }).catch(()=>{});
 });
 
+
+/* ---------- tile home: an alternate home layout, remembered per phone ----------
+   Tiles for the five things you log (each with its own +), then the usual timeline. */
+let homeView = (()=>{ try{ return localStorage.getItem("pokie.view")==="tiles" ? "tiles" : "list"; }catch(e){ return "list"; } })();
+function paintView(){
+  const t=homeView==="tiles";
+  $("app").classList.toggle("tilemode", t); $("tiles").classList.toggle("hidden", !t);
+  const b=$("viewBtn"); b.innerHTML=pk(t ? "List" : "Tiles");
+  b.setAttribute("aria-label", t ? "Switch to the standard home" : "Switch to tile home");
+}
+$("viewBtn").onclick = () => {
+  homeView = homeView==="tiles" ? "list" : "tiles";
+  try{ localStorage.setItem("pokie.view", homeView); }catch(e){}
+  haptic("select"); paintView(); if(household) render();
+  A(qsa(homeView==="tiles" ? "#tiles .tl-t" : "#heroCard, #days"), { opacity:[0,1], y:[8,0] }, { delay:M&&M.stagger?M.stagger(.04):0, duration:.3, ease:EASE });
+};
+paintView();
+const PLUS_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+function shortAgo(d){ return ago(d).replace(/ ago$/,""); }
+function agoCoarse(d){ const m=Math.max(0,(Date.now()-d)/60000); return m<60 ? `${Math.round(m)}m` : m<2880 ? `${Math.floor(m/60)}h` : `${Math.floor(m/1440)}d`; }
+// weight centile at the time of a weighing: INTERGROWTH while preterm and 27–64 wk PMA, else WHO (corrected age if preterm)
+function weightPc(kg, t){
+  const dob=babyDob(), sex=household && household.babySex, Gr=window.GROWTH||{};
+  if(!dob || !(sex==="boys"||sex==="girls")) return null;
+  const gaW=(household.gaWeeks!=null?household.gaWeeks:40), gaD=(household.gaDays!=null?household.gaDays:0);
+  const preterm=gaW<37, gaBirthWk=gaW+gaD/7, corrDays=280-(gaW*7+gaD), actDays=(t-dob)/86400000;
+  if(actDays<0) return null;
+  const pma=gaBirthWk+actDays/7, T=Gr.igPostnatal;
+  if(preterm && T && pma>=T.wkMin && pma<=T.wkMax) return pctFromZ(zFromAnchors(anchorRowAt(T,sex,pma),T.zCols,kg));
+  const x=(preterm ? actDays-corrDays : actDays)/MO; if(!Gr.who || x<0 || x>60) return null;
+  const p=lmsAt(Gr.who,sex,x); return pctFromZ(zFromLMS(kg,p.L,p.M,p.S));
+}
+function renderTiles(feeds, diapers, measures, wAll){
+  if(homeView!=="tiles") return;
+  const now=new Date(), todayKey=now.toDateString(), isToday=e=>dayKey(toDate(e.t))===todayKey;
+  const her = household && household.babySex==="boys" ? "his" : "her";
+  const ic=(k,name)=>`<span class="ic" aria-hidden="true">${pk(name)}</span>`;
+  const foot=(left,open,label)=>`<div class="ft">${left||"<span></span>"}${open?`<button class="plus" type="button" data-tadd="${open}" aria-label="${label}">${PLUS_SVG}</button>`:""}</div>`;
+  const plus=(open,label)=>`<button class="plus" type="button" data-tadd="${open}" aria-label="${label}">${PLUS_SVG}</button>`;
+  const out=[];
+  if(trk("feed")){
+    const tf=feeds.filter(isToday), last=feeds[0];
+    let ml=0, bfNoVol=0, br=0, bt=0; tf.forEach(e=>{ ml+=e.ml||0; if(e.feedType==="breast"||!e.feedType){ br++; if(!(e.ml>0)) bfNoVol++; } else bt++; });
+    let r=null; const FT=window.FEED_TARGET;
+    if(FT){ try{ r=FT.compute({ dob:household.babyDob, gaWeeks:household.gaWeeks, gaDays:household.gaDays, day:now,
+      weights:wAll.map(w=>({ kg:w.kg, t:toDate(w.t) })), intervalMins:0, measuredMl:ml, bfNoVol, isToday:true }); }catch(e){ r=null; } }
+    let sub="", bar="";
+    if(r && r.status==="ok"){
+      const daily = r.dailyLo===r.dailyHi ? `${r.dailyLo}` : `${r.dailyLo}–${r.dailyHi}`;
+      const dayFrac=(now-day0(now))/864e5, expect=r.dailyLo*dayFrac, pct=Math.min(100, ml/r.dailyLo*100);
+      const pace = ml>=r.dailyLo ? "target reached" : ml>=expect*0.9 ? "on pace" : "behind pace";
+      sub=`of ≈${daily} ml for ${her} weight · ${pace}`;
+      bar=`<div class="pbar" role="progressbar" aria-label="Intake against recommended" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i><u style="left:${Math.min(99.5,dayFrac*100)}%"></u></div>`;
+    } else if(r && r.status==="needWeight") sub="Log a weight to see the recommended feed";
+    else if(r && r.status==="needDetails") sub="Add birth date in settings to see the recommended feed";
+    else if(r && r.status==="earlyDays") sub="First days: feed on cue";
+    const lastLine = last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
+    const mix = tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
+    out.push(`<div class="tl-t wide" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
+      ${ic("feed","Feed")}${last?`<span class="ago">${shortAgo(toDate(last.t))} ago</span>`:""}
+      <div class="v num">${ml}<small>ml</small></div>${sub?`<div class="s">${sub}</div>`:""}${bar}
+      <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${plus("feed","Log a feed")}</div>`);
+  }
+  if(trk("sleep")){
+    const run=runningSleep(), lastS=events.filter(e=>e.type==="sleep" && e.end).sort((a,b)=>toDate(b.end)-toDate(a.end))[0];
+    const d24=now-864e5; let tot=0; events.filter(e=>e.type==="sleep").forEach(e=>{ const a=Math.max(toDate(e.t),d24), b=e.end?toDate(e.end):now; if(b>a) tot+=b-a; });
+    const totLine = tot ? `${dur(tot)} in 24 h` : "";
+    let body;
+    if(run){
+      const st=toDate(run.t), ms=now-st, stale=ms>14*3600000;
+      body=`<div class="v num"><span class="live"></span>${dur(ms)}</div>
+        <div class="s">${stale?"Still asleep? Set wake time":`asleep since ${fmtTime(st)}`}${totLine?`<br>${totLine}`:""}</div>
+        ${foot(`<button class="btn wake" type="button" data-twake="${run.id}" data-stale="${stale?1:""}">${stale?"Set wake time":"Woke up"}</button>`)}`;
+    } else if(lastS){
+      const en=toDate(lastS.end);
+      body=`<span class="ago">awake</span><div class="v num">${dur(now-en)}</div>
+        <div class="s">awake since ${fmtTime(en)}<br>last ${lastS.kind==="night"?"night sleep":"nap"} ${dur(en-toDate(lastS.t))}${totLine?`<br>${totLine}`:""}</div>${foot("","sleep","Log sleep")}`;
+    } else body=`<div class="v txt">No sleep yet</div><div class="s">Tap + when ${household&&household.babySex==="boys"?"he":"she"} falls asleep</div>${foot("","sleep","Log sleep")}`;
+    out.push(`<div class="tl-t" style="--k:var(--c-sleep)" data-topen="sleep" role="button" tabindex="0" aria-label="Sleep. Open sleep trends">${ic("sleep", run&&run.kind!=="night"?"Nap":"Sleep")}${body}</div>`);
+  }
+  if(trk("diaper")){
+    const td=diapers.filter(isToday), last=diapers[0];
+    const wet=td.filter(x=>x.kind==="wet"||x.kind==="both").length, dirty=td.filter(x=>x.kind==="dirty"||x.kind==="both").length;
+    const kind = last ? (last.kind==="wet"?"Wet":last.kind==="dirty"?"Dirty":"Wet + dirty") : "None yet";
+    out.push(`<div class="tl-t" style="--k:var(--c-diaper)">${ic("diaper","Diaper")}${last?`<span class="ago">${shortAgo(toDate(last.t))}</span>`:""}
+      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${foot("","diaper","Log a diaper")}</div>`);
+  }
+  if(trk("pump")){
+    const tp=events.filter(e=>e.type==="pump" && isToday(e)), lastP=events.filter(e=>e.type==="pump").sort((a,b)=>toDate(b.t)-toDate(a.t))[0];
+    let pt=0,pl=0,pr=0; tp.forEach(e=>{ pt+=e.ml||0; if(e.side==="L") pl+=e.ml||0; else if(e.side==="R") pr+=e.ml||0; else if(e.mlL!=null){ pl+=e.mlL; pr+=e.mlR; } });
+    const ebmAll=eventsAll.filter(e=>e.type==="feed" && e.feedType==="ebm" && dayKey(toDate(e.t))===todayKey).reduce((s,e)=>s+(e.ml||0),0), spare=pt-ebmAll;
+    const lines=[]; if(pl||pr) lines.push(`L ${pl} · R ${pr}`); if(tp.length && trk("feed")) lines.push(spare>=0?`+${spare} ml to spare`:`${-spare} ml short`);
+    out.push(`<div class="tl-t" style="--k:var(--c-pump)" data-topen="pump" role="button" tabindex="0" aria-label="Pumped today ${pt} ml. Open pump trends">${ic("pump","Pump")}${lastP?`<span class="ago">${shortAgo(toDate(lastP.t))}</span>`:""}
+      <div class="v num">${pt}<small>ml</small></div><div class="s">${lines.length?lines.join("<br>"):"Nothing pumped today"}</div>${foot("","pump","Log pumping")}</div>`);
+  }
+  if(trk("weight")){
+    const ws=measures.filter(e=>e.kg>0), lw=ws[ws.length-1];
+    const lastOf=k=>{ const m=measures.filter(e=>e[k]>0); return m.length?m[m.length-1][k]:null; };
+    const len=lastOf("lengthCm"), hc=lastOf("hcCm");
+    const lines=[];
+    if(lw){ const pc=weightPc(+lw.kg, toDate(lw.t)); if(pc!=null) lines.push(`${pctText(pc)} centile`);
+      if(ws.length>1){ const pv=ws[ws.length-2], days=(toDate(lw.t)-toDate(pv.t))/864e5; if(days>=1){ const g=Math.round((lw.kg-pv.kg)*1000/days); lines.push(`${g>=0?"+":""}${g} g/day`); } } }
+    const cm=[]; if(len) cm.push(`${(+len).toFixed(1)} cm`); if(hc) cm.push(`head ${(+hc).toFixed(1)}`);
+    let spark="";
+    const sp=ws.slice(-8);
+    if(sp.length>=2){
+      const t0=+toDate(sp[0].t), t1=+toDate(sp[sp.length-1].t), lo=Math.min(...sp.map(w=>+w.kg)), hi=Math.max(...sp.map(w=>+w.kg));
+      const X=w=>4+(t1>t0?(toDate(w.t)-t0)/(t1-t0):1)*132, Y=w=>hi>lo?28-(w.kg-lo)/(hi-lo)*24:16;
+      const d=sp.map((w,i)=>`${i?"L":"M"}${X(w).toFixed(1)} ${Y(w).toFixed(1)}`).join(" "), e=sp[sp.length-1];
+      spark=`<svg class="spark" viewBox="0 0 140 32" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--k)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><circle cx="${X(e).toFixed(1)}" cy="${Y(e).toFixed(1)}" r="3" fill="var(--accent)"/></svg>`;
+    }
+    out.push(`<div class="tl-t" style="--k:var(--c-meas)" data-topen="growth" role="button" tabindex="0" aria-label="Measure. Open growth">${ic("meas","Measure")}${lw?`<span class="ago">${agoCoarse(toDate(lw.t))}</span>`:""}
+      <div class="v num">${lw?(+lw.kg).toFixed(2):"—"}${lw?"<small>kg</small>":""}</div>
+      <div class="s">${lw?[...lines, cm.join(" · ")].filter(Boolean).join("<br>"):"No weight logged yet"}</div>${foot(spark,"weight","Log a measurement")}</div>`);
+  }
+  if(out.length%2===0 && trk("feed")) out[out.length-1]=out[out.length-1].replace('class="tl-t"','class="tl-t wide"');   // keep the grid even
+  $("tiles").innerHTML=out.join("");
+}
+$("tiles").addEventListener("click", e=>{
+  const a=e.target.closest("[data-tadd]"); if(a){ e.stopPropagation(); haptic("tap"); openSheet(a.dataset.tadd); return; }
+  const w=e.target.closest("[data-twake]");
+  if(w){ e.stopPropagation(); const ev=events.find(x=>x.id===w.dataset.twake); if(!ev) return; if(w.dataset.stale) openEdit(ev.id); else wakeNow(ev); return; }
+  const t=e.target.closest("[data-topen]"); if(!t) return;
+  const k=t.dataset.topen;
+  if(k==="growth"){ if(htabOn("growth")) openHealth("growth"); return; }
+  if(!htabOn("trends")) return;
+  openHealth("trends");
+  if(k==="sleep"||k==="pump") requestAnimationFrame(()=>{ const el=$(k==="pump"?"pumpWrap":"sleepWrap"); if(el) el.scrollIntoView({block:"start"}); });
+});
+$("tiles").addEventListener("keydown", e=>{ if((e.key==="Enter"||e.key===" ") && e.target.matches("[data-topen]")){ e.preventDefault(); e.target.click(); } });
 function render(){
   if(!household || loadState) return;
   filterEvents(); applyTrack();
@@ -3782,6 +3951,7 @@ function render(){
   // the recommended feed still uses saved weights when weight tracking is off
   const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
   buildDayCards(feeds, diapers, wAll);
+  renderTiles(feeds, diapers, measures, wAll);
   renderTimeline();
   renderWeight(weights);
   renderWeightChart(weights);

@@ -424,8 +424,12 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tot{ font-size:var(--t-13); color:var(--text-2); margin-top:var(--s1); } .tot b{ color:var(--text); }
 .q-pump{ background:var(--pump-soft); color:var(--pump); }
 /* bottom bar: four equal buttons, one soft wash of the theme's accent, icons in the accent */
-#app .quick .qbtn{ background:color-mix(in srgb, var(--accent) 16%, var(--surface)); color:var(--text); box-shadow:none; }
-#app .quick .qbtn svg{ color:var(--text); }
+#app .quick .qbtn{ background:color-mix(in srgb, var(--k, var(--accent)) 16%, var(--surface)); color:var(--text); box-shadow:none; }
+#app .quick .qbtn svg{ color:var(--k, var(--text)); }
+.quick [data-open="feed"]{ --k:var(--c-feed); } .quick [data-open="diaper"]{ --k:var(--c-diaper); } .quick [data-open="pump"]{ --k:var(--c-pump); }
+.quick [data-open="weight"]{ --k:var(--c-meas); } .quick [data-open="sleep"]{ --k:var(--c-sleep); }
+/* the day-summary slider is replaced by History's day view */
+#days{ display:none !important; }
 .tl-item.pump .node{ background:var(--pump-soft); color:var(--pump); }
 .pump-line{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:var(--t-13); color:var(--text-2); margin-top:var(--s1); }
 .pump-line .pi{ width:24px; height:24px; border-radius:50%; background:var(--pump-soft); color:var(--pump); display:grid; place-items:center; } .pump-line .pi svg{ width:15px; height:15px; }

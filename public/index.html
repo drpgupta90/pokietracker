@@ -199,7 +199,8 @@ body, .top, .card, .quick, .sheet, .panel, .panel-top, .seg, .chip, .step, .tl-i
 .tl-item.just{ animation:justlogged 2.6s ease-out both; }
 @keyframes justlogged{ 0%{ background:var(--pos-soft); opacity:0; transform:translateY(-6px); } 10%{ opacity:1; transform:none; } 35%{ background:var(--pos-soft); } 100%{ background:transparent; } }
 .tl-none{ color:var(--text-2); font-size:var(--t-14); padding:var(--s2) 0; }
-.edit-head{ display:flex; align-items:center; gap:12px; }
+.edit-head{ display:flex; align-items:center; gap:12px; margin-bottom:var(--s2); }
+.edit-head .node{ flex:none; }
 
 /* ---------- History: timeline as one card per day, coloured squircle icons; fold into day summaries ---------- */
 .hx-head{ display:flex; align-items:center; justify-content:space-between; margin:var(--s4) 4px 0; }
@@ -728,6 +729,21 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .pad{ margin-right:50px; }
 #viewBtn svg{ width:23px; height:23px; }
 
+
+/* each sheet takes its activity's colour: selected options, the main button and the header icon */
+:root{ --k-on:#1b1622; } :root.light{ --k-on:#ffffff; }
+#sheet-feed{ --k:var(--c-feed); } #sheet-diaper{ --k:var(--c-diaper); } #sheet-pump{ --k:var(--c-pump); } #sheet-weight{ --k:var(--c-meas); } #sheet-sleep{ --k:var(--c-sleep); }
+.sheet .cta{ background:var(--k, var(--accent)); color:var(--k-on); }
+.sheet .sides button[aria-pressed="true"], #sheet-solid .sides button[aria-pressed="true"]{ background:var(--k, var(--accent)); color:var(--k-on); }
+.sheet .sides button[aria-pressed="true"] b, #sheet-solid .sides button[aria-pressed="true"] b{ color:var(--k-on); }
+.sheet .chip[aria-pressed="true"]{ background:var(--k, var(--text)); color:var(--k-on); }
+.sheet .seg .thumb{ background:color-mix(in srgb, var(--k, var(--accent)) 24%, var(--surface)); box-shadow:inset 0 0 0 1.5px var(--k, transparent); }
+.sheet .sl-tabs button[aria-pressed="true"]{ background:color-mix(in srgb, var(--k, var(--accent)) 22%, var(--surface)); }
+#sheet-diaper .big3 button{ background:color-mix(in srgb, var(--k) 14%, var(--bg)); }
+#editIcon{ color:var(--k, var(--text)); background:color-mix(in srgb, var(--k, var(--text)) 18%, var(--surface)); outline:0; }
+.sheet .when-v b{ color:var(--k, var(--accent)); }
+.sheet .when-ch, .sheet .when-reset{ color:var(--k, var(--accent)); }
+:root.light .sheet .when-v b{ filter:brightness(.85); }
 /* breastfeeding timer */
 .bft{ margin-top:var(--s2); background:var(--bg); border-radius:var(--r-lg); padding:10px; }
 .bft-sides{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -2835,6 +2851,7 @@ function openEdit(id){
     haptic("warn"); showToast(`Logged by ${w}. Only they or an admin can change it.`); return;
   }
   editing=ev;
+  $("sheet-edit").style.setProperty("--k", `var(--c-${evKey(ev)})`);
   const who=whoName(ev.createdBy);
   $("editTitle").textContent = ev.type==="solid" ? "Edit solids" : ev.type==="temp" ? "Edit temperature" : ev.type==="med" ? "Edit medicine" : ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : ev.type==="sleep" ? "Edit sleep" : "Edit measurement";
   $("editHint").textContent = `${eventText(ev).what} · ${fmtTime(toDate(ev.t))}${who?` · logged by ${who==="You"?"you":who}`:""}`;

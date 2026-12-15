@@ -223,6 +223,7 @@ body, .top, .card, .quick, .sheet, .panel, .panel-top, .seg, .chip, .step, .tl-i
 .k-feed{ --k:var(--c-feed); } .k-diaper{ --k:var(--c-diaper); } .k-pump{ --k:var(--c-pump); } .k-sleep{ --k:var(--c-sleep); } .k-meas{ --k:var(--c-meas); }
 /* day summaries */
 .ds{ background:var(--surface); border-radius:18px; padding:16px; margin-top:10px; }
+.tl-list + .ds, .tl-none + .ds{ margin-top:var(--s3); }
 :root.light .ds{ box-shadow:0 0 0 1px var(--line); }
 .ds-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; width:100%; text-align:left; color:var(--text); }
 .ds-top b{ font-weight:600; font-size:16px; }
@@ -3029,16 +3030,17 @@ function timelineHTML(items, gapOf){
 }
 
 /* History fold: every entry, or one summary card per day (tap a day for its entries). Remembered per phone. */
-let foldDays=(()=>{ try{ return localStorage.getItem("pokie.fold")==="1"; }catch(e){ return false; } })();
+// default: today as single entries, earlier days folded into summaries. The button shows every entry instead.
+let foldDays=(()=>{ try{ return localStorage.getItem("pokie.hist")!=="all"; }catch(e){ return true; } })();
 let dsOpen=new Set(), dsLimit=14;
 const FOLD_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6M12 8V2M4 12h16"/><path d="m15 19-3-3-3 3M15 5l-3 3-3-3"/></svg>';
 const UNFOLD_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6M12 8V2M4 12h16"/><path d="m15 19-3 3-3-3M15 5l-3-3-3 3"/></svg>';
 const CHEV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
 function paintFold(){
   const b=$("hxTog"); b.innerHTML=foldDays?UNFOLD_SVG:FOLD_SVG;
-  b.setAttribute("aria-label", foldDays?"Show every entry":"Fold history into days"); b.setAttribute("aria-pressed", foldDays);
+  b.setAttribute("aria-label", foldDays?"Show every entry":"Fold earlier days into summaries"); b.setAttribute("aria-pressed", foldDays);
 }
-$("hxTog").onclick=()=>{ foldDays=!foldDays; try{ localStorage.setItem("pokie.fold", foldDays?"1":"0"); }catch(e){} haptic("select"); paintFold(); renderTimeline(); };
+$("hxTog").onclick=()=>{ foldDays=!foldDays; try{ localStorage.setItem("pokie.hist", foldDays?"days":"all"); }catch(e){} haptic("select"); paintFold(); renderTimeline(); };
 paintFold();
 function daysHTML(items, gapOf){
   const groups={}; items.forEach(it=>{ const k=dayKey(tlT(it)); (groups[k]=groups[k]||[]).push(it); });
@@ -3092,11 +3094,15 @@ function renderTimeline(){
   const tl=$("timeline");
   if(!items.length){ tl.innerHTML=""; $("historyList").innerHTML=""; hide("historyBtn"); hide("hxHead"); show("emptyState"); return; }
   hide("emptyState"); show("hxHead");
-  const recentKeys=new Set([new Date().toDateString(), new Date(Date.now()-864e5).toDateString()]);
-  const recent=items.filter(it=>recentKeys.has(dayKey(tlT(it))));
-  if(foldDays){ tl.innerHTML=daysHTML(items, gapOf); hide("historyBtn"); $("historyList").innerHTML = timelineHTML(items, gapOf); return; }
-  tl.innerHTML = recent.length ? timelineHTML(recent, gapOf) : `<div class="tl-day"><h2>Today</h2></div><div class="tl-none">Nothing logged today or yesterday.</div>`;
-  $("historyBtn").classList.toggle("hidden", recent.length===items.length);
+  hide("historyBtn");
+  const tk=new Date().toDateString(), todays=items.filter(it=>dayKey(tlT(it))===tk);
+  const todayHTML = todays.length ? timelineHTML(todays, gapOf) : `<div class="tl-day"><h2>Today</h2></div><div class="tl-none">Nothing logged today yet.</div>`;
+  if(foldDays){ tl.innerHTML = todayHTML + daysHTML(items.filter(it=>dayKey(tlT(it))!==tk), gapOf); }
+  else {
+    // every entry, a few days at a time
+    const keys=[...new Set(items.map(it=>dayKey(tlT(it))))], shown=new Set(keys.slice(0,dsLimit));
+    tl.innerHTML = timelineHTML(items.filter(it=>shown.has(dayKey(tlT(it)))), gapOf) + (keys.length>dsLimit?`<button class="btn btn-secondary btn-block ds-more" id="dsMore" type="button">Show earlier days</button>`:"");
+  }
   $("historyList").innerHTML = timelineHTML(items, gapOf);
 }
 ["timeline","historyList"].forEach(id => $(id).addEventListener("click", e => {

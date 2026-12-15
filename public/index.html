@@ -199,6 +199,57 @@ body, .top, .card, .quick, .sheet, .panel, .panel-top, .seg, .chip, .step, .tl-i
 @keyframes justlogged{ 0%{ background:var(--pos-soft); opacity:0; transform:translateY(-6px); } 10%{ opacity:1; transform:none; } 35%{ background:var(--pos-soft); } 100%{ background:transparent; } }
 .tl-none{ color:var(--text-2); font-size:var(--t-14); padding:var(--s2) 0; }
 .edit-head{ display:flex; align-items:center; gap:12px; }
+
+/* ---------- History: timeline as one card per day, coloured squircle icons; fold into day summaries ---------- */
+.hx-head{ display:flex; align-items:center; justify-content:space-between; margin:var(--s4) 4px 0; }
+.hx-head h2{ font-family:var(--f-display); font-size:20px; font-weight:600; }
+.hx-tog{ width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:var(--text); background:var(--chip); }
+.hx-tog svg{ width:20px; height:20px; }
+.hx-tog:active{ transform:scale(.96); }
+#timeline .tl-day, #historyList .tl-day{ margin:var(--s3) 4px 8px; }
+.tl-list{ background:var(--surface); border-radius:18px; overflow:hidden; }
+:root.light .tl-list{ box-shadow:0 0 0 1px var(--line); }
+.tl-item{ grid-template-columns:62px 34px minmax(0,1fr) auto; column-gap:10px; min-height:56px; padding:6px 14px; border-radius:0; }
+.tl-item + .tl-item, .tl-gap + .tl-item, .tl-item + .tl-gap{ border-top:1px solid var(--line); }
+.tl-item:active{ background:var(--chip); }
+.tl-item::before, .tl-gap::before{ display:none; }
+.tl-item .time{ text-align:left; font-size:var(--t-13); }
+.tl-item .node, .sq{ width:34px; height:34px; border-radius:11px; outline:0; color:var(--k, var(--text)); background:color-mix(in srgb, var(--k, var(--text)) 18%, var(--surface)); display:grid; place-items:center; }
+.tl-item .node svg, .sq svg{ width:19px; height:19px; }
+.tl-item.pump .node{ background:color-mix(in srgb, var(--k) 18%, var(--surface)); color:var(--k); }
+.tl-item .who{ background:none; padding:0; font-weight:500; color:var(--text-2); }
+.tl-gap{ grid-template-columns:62px 34px minmax(0,1fr); column-gap:10px; padding:0 14px; }
+.tl-gap span{ padding:6px 0; }
+.k-feed{ --k:var(--c-feed); } .k-diaper{ --k:var(--c-diaper); } .k-pump{ --k:var(--c-pump); } .k-sleep{ --k:var(--c-sleep); } .k-meas{ --k:var(--c-meas); }
+/* day summaries */
+.ds{ background:var(--surface); border-radius:18px; padding:16px; margin-top:10px; }
+:root.light .ds{ box-shadow:0 0 0 1px var(--line); }
+.ds-top{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; width:100%; text-align:left; color:var(--text); }
+.ds-top b{ font-weight:600; font-size:16px; }
+.ds-top b i{ font-style:normal; color:var(--text-2); font-weight:500; margin-left:6px; }
+.ds-top span{ font-size:var(--t-13); color:var(--text-2); white-space:nowrap; display:inline-flex; align-items:center; gap:4px; }
+.ds-top span svg{ width:14px; height:14px; transition:transform .2s var(--ease, ease); }
+.ds.open .ds-top span svg{ transform:rotate(180deg); }
+.ds-feed{ display:flex; align-items:center; gap:12px; margin-top:14px; }
+.ds-feed .v{ font-family:var(--f-display); font-size:30px; font-weight:600; line-height:1; font-variant-numeric:lining-nums tabular-nums; }
+.ds-feed .v small{ font-family:var(--f-body); font-size:14px; font-weight:500; color:var(--text-2); margin-left:3px; }
+.ds-feed .of{ font-size:var(--t-13); color:var(--text-2); margin-top:4px; }
+.split{ display:flex; height:10px; gap:3px; margin-top:12px; }
+.split i{ display:block; height:100%; border-radius:4px; min-width:6px; }
+.ds-leg{ display:flex; flex-wrap:wrap; gap:6px 14px; margin-top:8px; font-size:var(--t-13); color:var(--text-2); }
+.ds-leg b{ color:var(--text); font-weight:600; }
+.ds-leg em{ display:inline-block; width:8px; height:8px; border-radius:3px; margin-right:6px; }
+.ds-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; padding-top:14px; border-top:1px solid var(--line); }
+.ds-m{ display:flex; align-items:center; gap:10px; min-width:0; }
+.ds-m .sq{ width:30px; height:30px; border-radius:10px; flex:none; }
+.ds-m .sq svg{ width:17px; height:17px; }
+.ds-m b{ display:block; font-weight:600; font-size:var(--t-14); font-variant-numeric:tabular-nums; }
+.ds-m span{ font-size:var(--t-12); color:var(--text-2); }
+.ds-m.none{ opacity:.5; }
+.ds-entries{ margin:14px -16px -16px; border-top:1px solid var(--line); }
+.ds-entries .tl-list{ border-radius:0; box-shadow:none; background:transparent; }
+.ds-more{ margin-top:12px; }
+
 .foot{ text-align:center; color:var(--text-2); font-size:var(--t-12); margin-top:var(--s4); line-height:1.6; }
 
 .empty{ text-align:center; padding:var(--s3) var(--s2) 0; color:var(--text-2); }
@@ -827,6 +878,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
     <div class="days reveal" id="days" aria-label="Daily summary, swipe for earlier days"></div>
 
+    <div class="hx-head" id="hxHead"><h2>History</h2><button class="hx-tog" id="hxTog" type="button"></button></div>
     <div id="timeline"></div>
     <button class="btn btn-secondary btn-block hidden" id="historyBtn" style="margin-top:var(--s2)">Show full history</button>
     <div class="empty hidden" id="emptyState">
@@ -2950,18 +3002,19 @@ $("days").addEventListener("scroll", () => {
 /* timeline: a connected line through each day — icon per entry, who logged it, long gaps between feeds.
    Home shows today and yesterday; the full history opens on its own page. Tap an entry to edit it. */
 function tlT(e){ return e.type==="sleep" ? (e.end ? toDate(e.end) : new Date()) : toDate(e.t); }
+const evKey=e=>e.type==="weight"?"meas":e.type;
 function timelineHTML(items, gapOf){
   const groups={};
   items.forEach(it=>{ const k=dayKey(tlT(it)); (groups[k]=groups[k]||[]).push(it); });
   const now=Date.now();
   return Object.keys(groups).sort((a,b)=>new Date(b)-new Date(a)).map((k,gi)=>`
-    <div class="tl-day"><h2>${esc(dayLabel(k))}</h2></div>
+    <div class="tl-day"><h2>${esc(dayLabel(k))}</h2><span>${groups[k].length} ${groups[k].length===1?"entry":"entries"}</span></div>
     <div class="tl-list" role="list">${groups[k].map(it=>{
       const { what, sub, live } = eventText(it), who=whoName(it.createdBy), time = live ? "now" : fmtTime(tlT(it));
       const jl = justLogged && justLogged.id===it.id && (now-justLogged.at)<2600;
       const g = gapOf.get(it.id);
       const gap = g>=3*3600000 ? `<div class="tl-gap" aria-hidden="true"><span>${dur(g)} since the feed before</span></div>` : "";
-      return `<button class="tl-item${jl?" just":""}${it.type==="pump"?" pump":""}" role="listitem" data-edit="${it.id}" aria-label="${esc(what)} at ${time}${who?`, by ${esc(who)}`:""}. Tap to edit"${jl?` style="animation-delay:-${now-justLogged.at}ms"`:""}>
+      return `<button class="tl-item k-${evKey(it)}${jl?" just":""}${it.type==="pump"?" pump":""}" role="listitem" data-edit="${it.id}" aria-label="${esc(what)} at ${time}${who?`, by ${esc(who)}`:""}. Tap to edit"${jl?` style="animation-delay:-${now-justLogged.at}ms"`:""}>
         <span class="time num">${time}</span>
         <span class="node" aria-hidden="true">${iconFor(it)}</span>
         <span class="what">${live?'<span class="live"></span>':""}${esc(what)}${sub?`<small>${esc(sub)}</small>`:""}</span>
@@ -2969,15 +3022,74 @@ function timelineHTML(items, gapOf){
       </button>${gap}`;
     }).join("")}</div>`).join("");
 }
+
+/* History fold: every entry, or one summary card per day (tap a day for its entries). Remembered per phone. */
+let foldDays=(()=>{ try{ return localStorage.getItem("pokie.fold")==="1"; }catch(e){ return false; } })();
+let dsOpen=new Set(), dsLimit=14;
+const FOLD_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6M12 8V2M4 12h16"/><path d="m15 19-3-3-3 3M15 5l-3 3-3-3"/></svg>';
+const UNFOLD_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-6M12 8V2M4 12h16"/><path d="m15 19-3 3-3-3M15 5l-3-3-3 3"/></svg>';
+const CHEV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+function paintFold(){
+  const b=$("hxTog"); b.innerHTML=foldDays?UNFOLD_SVG:FOLD_SVG;
+  b.setAttribute("aria-label", foldDays?"Show every entry":"Fold history into days"); b.setAttribute("aria-pressed", foldDays);
+}
+$("hxTog").onclick=()=>{ foldDays=!foldDays; try{ localStorage.setItem("pokie.fold", foldDays?"1":"0"); }catch(e){} haptic("select"); paintFold(); renderTimeline(); };
+paintFold();
+function daysHTML(items, gapOf){
+  const groups={}; items.forEach(it=>{ const k=dayKey(tlT(it)); (groups[k]=groups[k]||[]).push(it); });
+  const keys=Object.keys(groups).sort((a,b)=>new Date(b)-new Date(a));
+  const todayKey=new Date().toDateString(), her = household && household.babySex==="boys" ? "his" : "her";
+  const wAll=events.filter(e=>e.type==="weight" && e.kg>0).map(w=>({ kg:w.kg, t:toDate(w.t) })).sort((a,b)=>a.t-b.t);
+  const sleeps=events.filter(e=>e.type==="sleep");
+  const sq=(k,ic)=>`<span class="sq k-${k}" aria-hidden="true">${pk(ic)}</span>`;
+  const out=keys.slice(0,dsLimit).map(k=>{
+    const list=groups[k], d=new Date(k), isToday=k===todayKey;
+    const feeds=list.filter(e=>e.type==="feed"), dia=list.filter(e=>e.type==="diaper"), pumps=list.filter(e=>e.type==="pump"), meas=list.filter(e=>e.type==="weight");
+    const by={ ebm:0, top:0, breast:0 }; let bfN=0, ml=0;
+    feeds.forEach(f=>{ const t=f.feedType||"breast"; if(f.ml>0){ by[t]=(by[t]||0)+f.ml; ml+=f.ml; } else if(t==="breast") bfN++; });
+    let target=""; const FT=window.FEED_TARGET;
+    if(FT && trk("feed")){ try{ const r=FT.compute({ dob:household.babyDob, gaWeeks:household.gaWeeks, gaDays:household.gaDays, day:isToday?new Date():new Date(d.getTime()+86399000), weights:wAll, intervalMins:0, measuredMl:ml, bfNoVol:bfN, isToday });
+      if(r && r.status==="ok") target = r.dailyLo===r.dailyHi ? `${r.dailyLo}` : `${r.dailyLo}–${r.dailyHi}`; }catch(e){} }
+    const parts=[["EBM",by.ebm,"var(--c-feed)"],["Top",by.top,"color-mix(in srgb, var(--c-feed) 50%, var(--surface))"],["Breast",by.breast,"var(--c-pump)"]].filter(p=>p[1]>0);
+    if(bfN) parts.push(["Breast",0,"var(--c-pump)",bfN]);
+    const bar=parts.map(p=>`<i style="flex:${p[1]||Math.max(1,ml*0.05)*(p[3]||1)};background:${p[2]}${p[1]?"":";opacity:.55"}"></i>`).join("");
+    const leg=parts.map(p=>`<span><em style="background:${p[2]}${p[1]?"":";opacity:.55"}"></em>${p[0]} <b>${p[1]?`${p[1]} ml`:`${p[3]} feed${p[3]>1?"s":""}`}</b></span>`).join("");
+    const feedBlock = trk("feed") ? `<div class="ds-feed">${sq("feed","Feed")}<div><div class="v num">${ml}<small>ml${isToday?" so far":""}</small></div>
+        <div class="of">${target?`of ≈${target} ml for ${her} weight · `:""}${feeds.length} feed${feeds.length===1?"":"s"}</div></div></div>
+        ${parts.length?`<div class="split" aria-hidden="true">${bar}</div><div class="ds-leg">${leg}</div>`:""}` : "";
+    const m=[];
+    if(trk("diaper")){ const wet=dia.filter(x=>x.kind==="wet"||x.kind==="both").length, dirty=dia.filter(x=>x.kind==="dirty"||x.kind==="both").length;
+      m.push(`<div class="ds-m">${sq("diaper","Diaper")}<div><b>${wet} wet · ${dirty} dirty</b><span>Diapers</span></div></div>`); }
+    if(trk("pump")){ const pt=pumps.reduce((s,e)=>s+(e.ml||0),0); m.push(`<div class="ds-m${pt?"":" none"}">${sq("pump","Pump")}<div><b>${pt?`${pt} ml`:"—"}</b><span>Pumped</span></div></div>`); }
+    if(trk("sleep")){ const sl=sleepDay(sleeps,k); m.push(`<div class="ds-m${sl.total?"":" none"}">${sq("sleep","Sleep")}<div><b>${sl.total?hm(sl.total):"—"}</b><span>Sleep${sl.naps?` · ${sl.naps} nap${sl.naps>1?"s":""}`:""}</span></div></div>`); }
+    if(trk("weight")){ const lm=meas[0]; const txt = lm ? (lm.kg>0 ? `${(+lm.kg).toFixed(2)} kg` : lm.lengthCm>0 ? `${(+lm.lengthCm).toFixed(1)} cm` : lm.hcCm>0 ? `head ${(+lm.hcCm).toFixed(1)} cm` : "") : "";
+      m.push(`<div class="ds-m${txt?"":" none"}">${sq("meas","Measure")}<div><b>${txt||"—"}</b><span>${txt?"Measured":"No measurement"}</span></div></div>`); }
+    const open=dsOpen.has(k);
+    const date=d.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" });
+    const name=isToday||k===new Date(Date.now()-864e5).toDateString() ? `${dayLabel(k)}<i>${date}</i>` : date;
+    return `<section class="ds${open?" open":""}" aria-label="${esc(dayLabel(k))}">
+      <button class="ds-top" type="button" data-dsday="${k}" aria-expanded="${open}"><b>${name}</b><span>${open?"Hide":`${list.length} entr${list.length===1?"y":"ies"}`}${CHEV_SVG}</span></button>
+      ${feedBlock}${m.length?`<div class="ds-grid">${m.join("")}</div>`:""}
+      ${open?`<div class="ds-entries"><div class="tl-list" role="list">${timelineHTML(list,gapOf).replace(/^[\s\S]*?<div class="tl-list" role="list">/,"").replace(/<\/div>\s*$/,"")}</div></div>`:""}
+    </section>`;
+  });
+  if(keys.length>dsLimit) out.push(`<button class="btn btn-secondary btn-block ds-more" id="dsMore" type="button">Show earlier days</button>`);
+  return out.join("");
+}
+$("timeline").addEventListener("click", e=>{
+  const t=e.target.closest("[data-dsday]"); if(t){ const k=t.dataset.dsday; dsOpen.has(k)?dsOpen.delete(k):dsOpen.add(k); haptic("select"); renderTimeline(); return; }
+  if(e.target.closest("#dsMore")){ dsLimit+=14; renderTimeline(); }
+});
 function renderTimeline(){
   const items=[...events].sort((a,b)=>tlT(b)-tlT(a));
   const feedsDesc=items.filter(e=>e.type==="feed"), gapOf=new Map();
   for(let i=0;i<feedsDesc.length-1;i++) gapOf.set(feedsDesc[i].id, toDate(feedsDesc[i].t)-toDate(feedsDesc[i+1].t));
   const tl=$("timeline");
-  if(!items.length){ tl.innerHTML=""; $("historyList").innerHTML=""; hide("historyBtn"); show("emptyState"); return; }
-  hide("emptyState");
+  if(!items.length){ tl.innerHTML=""; $("historyList").innerHTML=""; hide("historyBtn"); hide("hxHead"); show("emptyState"); return; }
+  hide("emptyState"); show("hxHead");
   const recentKeys=new Set([new Date().toDateString(), new Date(Date.now()-864e5).toDateString()]);
   const recent=items.filter(it=>recentKeys.has(dayKey(tlT(it))));
+  if(foldDays){ tl.innerHTML=daysHTML(items, gapOf); hide("historyBtn"); $("historyList").innerHTML = timelineHTML(items, gapOf); return; }
   tl.innerHTML = recent.length ? timelineHTML(recent, gapOf) : `<div class="tl-day"><h2>Today</h2></div><div class="tl-none">Nothing logged today or yesterday.</div>`;
   $("historyBtn").classList.toggle("hidden", recent.length===items.length);
   $("historyList").innerHTML = timelineHTML(items, gapOf);

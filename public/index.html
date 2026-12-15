@@ -582,8 +582,9 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .appt button{ font:inherit; font-weight:700; font-size:14px; border:0; border-radius:var(--r-pill); padding:8px 14px; background:color-mix(in srgb, var(--accent) 18%, var(--surface)); color:var(--text); flex:none; }
 .vx-appt{ display:inline-block; margin-top:4px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:var(--r-pill); background:color-mix(in srgb, var(--accent) 22%, var(--surface)); color:var(--text); }
 /* Health tabs + menu */
-.htabs{ display:grid; grid-template-columns:repeat(var(--n,4),1fr); gap:3px; background:var(--surface); padding:4px; border-radius:var(--r-pill); margin:0 var(--s2) var(--s1); }
-.htabs button{ font:inherit; font-weight:600; font-size:14px; padding:9px 2px; border-radius:var(--r-pill); border:0; background:none; color:var(--text-2); white-space:nowrap; }
+.htabs{ display:flex; overflow-x:auto; scrollbar-width:none; gap:3px; background:var(--surface); padding:4px; border-radius:var(--r-pill); margin:0 var(--s2) var(--s1); }
+.htabs::-webkit-scrollbar{ display:none; }
+.htabs button{ flex:1 0 auto; font:inherit; font-weight:600; font-size:14px; padding:9px 12px; border-radius:var(--r-pill); border:0; background:none; color:var(--text-2); white-space:nowrap; }
 .htabs button[aria-selected="true"]{ background:color-mix(in srgb, var(--accent) 22%, var(--surface)); color:var(--text); }
 .menu-pop{ position:fixed; top:calc(env(safe-area-inset-top) + 58px); right:max(12px, calc(50% - var(--col)/2 + 12px)); z-index:60; width:250px; background:var(--surface); border-radius:16px; padding:6px; box-shadow:0 12px 40px rgba(0,0,0,.35); border:1px solid var(--line); }
 .menu-pop button, .menu-pop a{ display:flex; align-items:center; gap:12px; width:100%; padding:13px 12px; border:0; background:none; font:inherit; color:var(--text); text-align:left; border-radius:10px; font-size:16px; text-decoration:none; }
@@ -726,6 +727,65 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .live{ background:var(--k); vertical-align:5px; }
 .tl-t .pad{ margin-right:50px; }
 #viewBtn svg{ width:23px; height:23px; }
+
+/* breastfeeding timer */
+.bft{ margin-top:var(--s2); background:var(--bg); border-radius:var(--r-lg); padding:10px; }
+.bft-sides{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.bft-sides button{ display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 0; border-radius:var(--r-md); background:var(--surface); color:var(--text-2); font-weight:600; }
+.bft-sides button b{ font-family:var(--f-display); font-size:26px; color:var(--text); font-variant-numeric:tabular-nums lining-nums; }
+.bft-sides button[aria-pressed="true"]{ background:color-mix(in srgb, var(--c-feed) 26%, var(--surface)); color:var(--text); box-shadow:inset 0 0 0 2px var(--c-feed); }
+.bft-sides button[aria-pressed="true"] small::before{ content:""; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--c-feed); margin-right:6px; vertical-align:1px; animation:bftp 1.4s ease-in-out infinite; }
+@keyframes bftp{ 50%{ opacity:.3; } }
+@media (prefers-reduced-motion: reduce){ .bft-sides button[aria-pressed="true"] small::before{ animation:none; } }
+.bft-foot{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; font-size:var(--t-12); color:var(--text-2); }
+.bft-acts{ display:flex; gap:6px; flex:none; }
+.bft-acts button{ padding:7px 12px; border-radius:var(--r-pill); background:var(--surface); font-weight:700; font-size:var(--t-13); color:var(--text); }
+#bftDone{ background:var(--accent); color:var(--on-accent); }
+.tl-t .watch.bf{ color:var(--text); background:color-mix(in srgb, var(--c-feed) 22%, var(--surface)); }
+.tl-t .watch.bf i{ background:var(--c-feed); animation:bftp 1.4s ease-in-out infinite; }
+/* ---------- solids, fever & medicine ---------- */
+:root{ --c-solid:#c8dc6a; --c-med:#f07c7c; } :root.light{ --c-solid:#6b8a12; --c-med:#c93636; } :root.night{ --c-solid:#a7c46d; --c-med:#e08a7a; }
+.k-solid{ --k:var(--c-solid); } .k-med{ --k:var(--c-med); }
+.fchips{ display:flex; flex-wrap:wrap; gap:8px; margin-top:var(--s1); }
+.fchips.one{ flex-wrap:nowrap; margin-top:0; }
+.fchips.one button{ flex:1 1 0; min-width:0; padding:10px 4px; }
+.fchips button{ padding:9px 13px; border-radius:var(--r-pill); background:var(--bg); font-size:var(--t-14); font-weight:600; color:var(--text); }
+.fchips button[aria-pressed="true"]{ background:color-mix(in srgb, var(--k, var(--accent)) 24%, var(--surface)); color:var(--k, var(--accent)); box-shadow:inset 0 0 0 1.5px var(--k, var(--accent)); }
+.fchips button.add{ color:var(--text-2); font-weight:500; }
+#sheet-solid{ --k:var(--c-solid); } #sheet-med{ --k:var(--c-med); }
+#sheet-solid .sides button[aria-pressed="true"]{ background:var(--c-solid); color:#1d2306; } #sheet-solid .sides button[aria-pressed="true"] b{ color:#1d2306; }
+.sol-note{ margin-top:10px; border-radius:var(--r-md); background:var(--cau-soft); color:var(--cau-ink); padding:10px 12px; font-size:var(--t-13); line-height:1.45; }
+.sol-note b{ color:inherit; }
+.sol-note.ok{ background:color-mix(in srgb, var(--k) 14%, var(--surface)); color:var(--text); }
+.sol-qty{ display:flex; gap:var(--s1); align-items:center; }
+.sol-qty .mins{ flex:0 0 auto; }
+.sol-qty .fchips.one{ flex:1; }
+.tl-t .watch{ display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; font-weight:600; color:var(--cau-ink); background:var(--cau-soft); padding:5px 10px; border-radius:var(--r-pill); align-self:flex-start; }
+.tl-t .watch i{ width:7px; height:7px; border-radius:50%; background:var(--cau); }
+.tl-t .v.hot{ color:var(--c-med); }
+.tag{ display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:var(--r-pill); margin-left:6px; vertical-align:2px; }
+.tag.new{ background:color-mix(in srgb, var(--c-solid) 22%, var(--surface)); color:var(--c-solid); }
+.tag.al{ background:var(--cau-soft); color:var(--cau-ink); }
+.tag.hot{ background:color-mix(in srgb, var(--c-med) 20%, var(--surface)); color:var(--c-med); }
+.ds-m.w2{ grid-column:span 2; }
+/* Foods + Fever pages */
+.fd-big{ font-family:var(--f-display); font-size:34px; font-weight:700; line-height:1; }
+.fd-big small{ font-family:var(--f-body); font-size:15px; font-weight:600; color:var(--text-2); margin-left:6px; }
+.fd-prog{ height:8px; border-radius:5px; background:var(--bg); margin-top:12px; overflow:hidden; } .fd-prog i{ display:block; height:100%; border-radius:5px; background:var(--c-solid); }
+.fd-al{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.fd-al div{ background:var(--bg); border-radius:var(--r-md); padding:10px; font-size:var(--t-13); }
+.fd-al b{ display:block; font-size:var(--t-14); } .fd-al span{ color:var(--text-2); font-size:var(--t-12); }
+.fd-al .ok span{ color:var(--pos); } .fd-al .w span{ color:var(--cau-ink); }
+.fd-cat{ margin-top:14px; } .fd-cat:first-child{ margin-top:0; }
+.fd-cat .h{ display:flex; justify-content:space-between; font-size:var(--t-13); font-weight:600; color:var(--text-2); margin-bottom:8px; }
+.food{ display:inline-flex; align-items:center; gap:6px; padding:7px 11px; border-radius:var(--r-pill); background:var(--bg); font-size:13.5px; font-weight:600; margin:0 6px 6px 0; }
+.food.love{ color:var(--c-solid); } .food.no{ color:var(--text-2); text-decoration:line-through; }
+.fd-tip{ font-size:var(--t-13); color:var(--text-2); margin-top:10px; line-height:1.45; }
+.fv-chart{ width:100%; display:block; margin-top:8px; }
+.fv-row{ display:flex; justify-content:space-between; gap:8px; padding:10px 0; border-top:1px solid var(--line); font-size:var(--t-14); }
+.fv-row small{ display:block; color:var(--text-2); font-size:var(--t-12); }
+.fv-row .r{ text-align:right; color:var(--text-2); font-size:var(--t-13); white-space:nowrap; }
+
 #viewBtn[hidden]{ display:none !important; }
 .tl-t{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
 .tl-t.fill{ grid-column:span 2; }
@@ -919,6 +979,10 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <button data-ftype="breast" aria-pressed="false">Breast</button><button data-ftype="ebm" aria-pressed="false">EBM</button><button data-ftype="top" aria-pressed="false">Top</button>
   </div>
   <div id="bfExtra" class="hidden">
+    <div class="bft" id="bft">
+      <div class="bft-sides"><button type="button" data-bft="L" aria-pressed="false"><small>Left</small><b id="bftL">0:00</b></button><button type="button" data-bft="R" aria-pressed="false"><small>Right</small><b id="bftR">0:00</b></button></div>
+      <div class="bft-foot"><span id="bftNote">Timer: tap the side she's feeding on. Tap again to pause.</span><span class="bft-acts"><button type="button" id="bftReset" class="hidden">Reset</button><button type="button" id="bftDone" class="hidden">Done</button></span></div>
+    </div>
     <div class="lbl">Side <span class="opt">optional</span></div>
     <div class="sides" id="bfSides" role="group" aria-label="Side"><button data-side="L" aria-pressed="false"><b>L</b>Left</button><button data-side="R" aria-pressed="false"><b>R</b>Right</button><button data-side="B" aria-pressed="false"><b>L+R</b>Both</button></div>
     <div class="lbl">Duration <span class="opt">optional</span></div>
@@ -940,6 +1004,63 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="feedTime" class="when-in" type="datetime-local" aria-label="Feed time" /></label>
   <button class="cta" id="feedBtn">Log feed</button>
   <div class="sheet-note" id="feedNote">Volume is optional for breast feeds.</div>
+</section>
+
+
+<!-- SOLIDS SHEET -->
+<section class="sheet" id="sheet-solid" role="dialog" aria-modal="true" aria-labelledby="solidTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="solidTitle">Solids</h3>
+  <div class="hint" id="solidHint">One food per entry. Log each food she tried.</div>
+  <div class="lbl">Food</div>
+  <input id="foodQ" class="field" type="search" autocomplete="off" placeholder="Search or add a food" aria-label="Food" />
+  <div class="fchips" id="foodChips" role="group" aria-label="Foods"></div>
+  <div class="sol-note hidden" id="foodNote" role="note"></div>
+  <div class="lbl">How much <span class="opt">optional</span></div>
+  <div class="sol-qty"><div class="mins"><button class="step sm" data-qstep="-1" aria-label="Less">−</button><label class="mv"><input id="solQty" type="number" inputmode="decimal" min="0" max="20" step="0.5" placeholder="0" aria-label="Amount" /></label><button class="step sm" data-qstep="1" aria-label="More">+</button></div>
+    <div class="fchips one" id="solUnit" role="group" aria-label="Unit"><button data-unit="tsp" aria-pressed="true">tsp</button><button data-unit="tbsp" aria-pressed="false">tbsp</button><button data-unit="katori" aria-pressed="false">katori</button></div></div>
+  <div class="lbl">Texture <span class="opt">optional</span></div>
+  <div class="fchips one" id="solTex" role="group" aria-label="Texture"><button data-tex="puree">Purée</button><button data-tex="mashed">Mashed</button><button data-tex="lumpy">Lumpy</button><button data-tex="finger">Finger</button></div>
+  <div class="lbl">How did it go <span class="opt">optional</span></div>
+  <div class="sides" id="solRx" role="group" aria-label="How did it go"><button data-rx="love" aria-pressed="false"><b>♥</b>Loved it</button><button data-rx="ok" aria-pressed="false"><b>~</b>Okay</button><button data-rx="refused" aria-pressed="false"><b>×</b>Refused</button></div>
+  <div class="lbl">Any reaction <span class="opt">optional</span></div>
+  <div class="fchips" id="solSym" role="group" aria-label="Reaction"><button data-sym="rash">Rash</button><button data-sym="vomit">Vomited</button><button data-sym="loose">Loose stools</button><button data-sym="swelling">Swelling</button><button data-sym="other">Other</button></div>
+  <div class="lbl when-h">Time<button class="when-reset hidden" type="button">Use now</button></div>
+  <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="solidTime" class="when-in" type="datetime-local" aria-label="Solids time" /></label>
+  <button class="cta" id="solidBtn">Log solids</button>
+</section>
+
+<!-- FEVER & MEDICINE SHEET -->
+<section class="sheet" id="sheet-med" role="dialog" aria-modal="true" aria-labelledby="medTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="medTitle">Fever &amp; medicine</h3>
+  <div class="hint" id="medHint"></div>
+  <div class="sl-tabs" id="medTabs" role="group" aria-label="What to log"><button data-mt="temp" type="button">Temperature</button><button data-mt="med" type="button">Medicine</button></div>
+  <div id="mtTemp">
+    <div class="stepper">
+      <button class="step" data-tstep="-1" aria-label="0.1 less">−</button>
+      <label class="vol"><input id="tempIn" type="number" inputmode="decimal" step="0.1" aria-label="Temperature" /><div class="u" id="tempU">°F</div></label>
+      <button class="step" data-tstep="1" aria-label="0.1 more">+</button>
+    </div>
+    <div class="fchips one" id="tempUnit" role="group" aria-label="Unit" style="margin-top:var(--s1)"><button data-tu="F" aria-pressed="true">°F</button><button data-tu="C" aria-pressed="false">°C</button></div>
+    <div class="lbl">Where <span class="opt">optional</span></div>
+    <div class="fchips one" id="tempSite" role="group" aria-label="Where measured"><button data-site="armpit">Armpit</button><button data-site="forehead">Forehead</button><button data-site="ear">Ear</button><button data-site="rectal">Rectal</button></div>
+    <div class="sol-note hidden" id="tempNote" role="note"></div>
+  </div>
+  <div id="mtMed" class="hidden">
+    <div class="lbl">Medicine</div>
+    <input id="medName" class="field" type="text" autocomplete="off" placeholder="e.g. Paracetamol drops" aria-label="Medicine name" />
+    <div class="fchips" id="medRecent" role="group" aria-label="Recent medicines"></div>
+    <div class="lbl">Dose <span class="opt">optional</span></div>
+    <div class="sol-qty"><div class="mins"><button class="step sm" data-dstep="-1" aria-label="Less">−</button><label class="mv"><input id="medDose" type="number" inputmode="decimal" min="0" max="100" step="0.1" placeholder="0" aria-label="Dose" /></label><button class="step sm" data-dstep="1" aria-label="More">+</button></div>
+      <div class="fchips one" id="medUnit" role="group" aria-label="Unit"><button data-mu="ml" aria-pressed="true">ml</button><button data-mu="drops" aria-pressed="false">drops</button><button data-mu="mg" aria-pressed="false">mg</button></div></div>
+    <div class="lbl">For <span class="opt">optional</span></div>
+    <div class="fchips one" id="medFor" role="group" aria-label="Given for"><button data-mfor="fever">Fever</button><button data-mfor="vaccine">After vaccine</button><button data-mfor="cold">Cold</button><button data-mfor="other">Other</button></div>
+  </div>
+  <div class="lbl when-h">Time<button class="when-reset hidden" type="button">Use now</button></div>
+  <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="medTime" class="when-in" type="datetime-local" aria-label="Time" /></label>
+  <button class="cta" id="medBtn">Log temperature</button>
+  <div class="sheet-note">For advice on doses, ask your paediatrician.</div>
 </section>
 
 <!-- DIAPER SHEET -->
@@ -1218,6 +1339,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
         <div class="tiles" id="weightRates"></div>
       </div>
       <button class="btn btn-secondary btn-block" data-open="weight" style="margin-top:var(--s2)">Add a measurement</button>
+      <button class="btn btn-secondary btn-block" id="growthPdf" type="button" style="margin-top:var(--s1)">Export growth charts (PDF)</button>
     </section>
     <section class="sec card" id="growthCard">
       <div class="g-head"><h3>Growth chart</h3><div class="rng" id="gMetricSeg" role="group" aria-label="Growth measure"><button data-g="kg">Weight</button><button data-g="len">Length</button><button data-g="hc">Head</button></div></div>
@@ -1236,6 +1358,17 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 </div>
 
 <!-- TRENDS (Health tab): feed volume, pumping, sleep -->
+
+<div class="panel" id="foodsPanel" role="dialog" aria-modal="true" aria-labelledby="foodsTitle" hidden>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="foodsTitle">Health</h2></div>
+  <div class="panel-in" id="foodsIn"></div>
+</div>
+<div class="panel" id="feverPanel" role="dialog" aria-modal="true" aria-labelledby="feverTitle" hidden>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="feverTitle">Health</h2></div>
+  <div class="panel-in"><div id="feverIn"></div>
+    <button class="btn btn-secondary btn-block" id="feverPdf" type="button" style="margin-top:var(--s2)">Export fever report (PDF)</button>
+    <div class="tr-sub" id="feverPdfNote" style="margin-top:var(--s1);text-align:center">Temperatures and medicines from the last 14 days, to share with your paediatrician.</div></div>
+</div>
 <div class="panel" id="trendsPanel" role="dialog" aria-modal="true" aria-labelledby="trendsTitle" hidden>
   <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="trendsTitle">Health</h2></div>
   <div class="panel-in">
@@ -1451,6 +1584,11 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 /* Pokie icon set (style B, "soft duotone + dot"): 24 px grid, 1.8 stroke, round caps, a light tint inside
    each shape, and the logo dot in the accent colour on the thing that matters. on=true fills the shape (selected). */
 const PK_ICONS={"Install":{"s":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/><path d=\"M12 6.8v6.4M9.4 10.6l2.6 2.6 2.6-2.6\"/>","f":"<rect x=\"6.4\" y=\"2.6\" width=\"11.2\" height=\"18.8\" rx=\"2.8\"/>","d":[12,17.9,1.2]},"Feed":{"s":"<rect x=\"8\" y=\"5.2\" width=\"8\" height=\"2.6\" rx=\"1.3\"/><path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/><path d=\"M8.2 12.2h2.6M8.2 15.4h1.8\"/>","f":"<path d=\"M8.2 7.8h7.6v10.4a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z\"/>","d":[12,3.1,1.7]},"Breastfeed":{"s":"<circle cx=\"7.8\" cy=\"5.6\" r=\"2.4\"/><path d=\"M4.2 21v-5.2c0-2.3 1.1-3.9 2.9-4.7\"/><path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6\"/>","f":"<path d=\"M4.4 15.6c2.6 3.4 9 4.2 14.6.6-2.4-.2-5.4-1-7.6-2.3-2.2-1.2-4.6-1.5-7 1.7z\"/>","d":[13.4,12.4,2.6]},"Diaper":{"s":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/><path d=\"M8 7.5c0 3 1.8 5.4 4 5.4s4-2.4 4-5.4\"/>","f":"<path d=\"M3.5 7.5h17v2.4a8.5 8.5 0 0 1-17 0z\"/>","d":[12,15.6,1.5]},"Wet":{"s":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","f":"<path d=\"M12 3.5c3 4 6 7 6 10.5a6 6 0 0 1-12 0c0-3.5 3-6.5 6-10.5z\"/>","d":[9.8,14.6,1.5]},"Dirty":{"s":"<path d=\"M7.4 13.2a4.6 2.6 0 0 1 9.2 0\"/><path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","f":"<path d=\"M4.6 18.6c0-2.2 3.3-3.6 7.4-3.6s7.4 1.4 7.4 3.6c0 1-1 1.6-2.2 1.6H6.8c-1.2 0-2.2-.6-2.2-1.6z\"/>","d":[12,8.6,2.3]},"Pump":{"s":"<path d=\"M3 5.2l6 3.2v3.2l-6 3.2z\"/><path d=\"M9 9h3.4v2H9\"/><rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/><path d=\"M12.4 13h3\"/>","f":"<rect x=\"12.4\" y=\"6.8\" width=\"7.2\" height=\"13.6\" rx=\"2.6\"/>","d":[6,18.2,1.6]},"Measure":{"s":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/><path d=\"M16.6 11h4.6v4.4h-4.6\"/><path d=\"M18.6 11v1.8M20.6 11v1.2\"/>","f":"<circle cx=\"10\" cy=\"11\" r=\"6.6\"/>","d":[10,11,1.8]},"Weight":{"s":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/><path d=\"M8 12.6a4 4 0 0 1 8 0\"/><path d=\"M12 12.6l1.9-2.2\"/>","f":"<rect x=\"3.5\" y=\"6.5\" width=\"17\" height=\"13.5\" rx=\"3.8\"/>","d":[12,12.6,1.3]},"Length":{"s":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/><path d=\"M6.5 8.6v2.6M10 8.6v1.6M13.5 8.6v2.6M17 8.6v1.6\"/>","f":"<rect x=\"2.5\" y=\"8.6\" width=\"19\" height=\"6.8\" rx=\"1.8\"/>","d":[18.6,12.9,1.4]},"Head":{"s":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/><path d=\"M4.6 10.4c4.6 1.7 10.2 1.7 14.8 0\"/>","f":"<circle cx=\"12\" cy=\"12\" r=\"7.6\"/>","d":[19.4,10.4,1.6]},"Sleep":{"s":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","f":"<path d=\"M19 14.6A8 8 0 0 1 9.4 5a8 8 0 1 0 9.6 9.6z\"/>","d":[17.2,5.8,1.7]},"Nap":{"s":"<path d=\"M5 15.6a7 7 0 0 1 14 0\"/><path d=\"M3 19h18M12 4.2v2M5.6 7.4l1.4 1.4M18.4 7.4L17 8.8\"/>","f":"<path d=\"M5 15.6a7 7 0 0 1 14 0z\"/>","d":[12,15.4,1.6]},"Health":{"s":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","f":"<path d=\"M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z\"/>","d":[12,12.4,1.8]},"Growth":{"s":"<path d=\"M4 4v16h16\"/><path d=\"M7.4 16.4c3 0 4.2-4.8 7.1-6.4 1.7-.9 2.8-2.2 3.6-3.6\"/>","f":"<path d=\"M4 20V4h0v16h16z\" opacity=\"0\"/>","d":[18.6,5.8,1.8]},"Trends":{"s":"<path d=\"M6.5 20v-6M12 20v-9.5M17.5 20v-7.5\"/>","f":"<rect x=\"4.5\" y=\"13\" width=\"15\" height=\"8\" rx=\"2\" opacity=\".0\"/>","d":[12,5.6,1.8]},"Milestones":{"s":"<path d=\"M6.5 21V3.8\"/><path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5\"/>","f":"<path d=\"M6.5 4.6h10.2l-2.6 3.6 2.6 3.6H6.5z\"/>","d":[6.5,21.2,1.6]},"Vaccines":{"s":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4\"/><path d=\"M14.6 4.8l4.6 4.6M18 2.6l3.4 3.4M19.7 4.3l-2 2M11 12.8l1 1M13.2 10.6l1 1\"/>","f":"<path d=\"M16.4 6.6L8 15l-1.4 3.4L10 17l8.4-8.4z\"/>","d":[4.6,19.6,1.5]},"Night mode":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"<path d=\"M12 4a8 8 0 0 0 0 16z\"/>","d":[19.2,4.6,1.3]},"Menu":{"s":"<path d=\"M4 7h16M4 12h16M4 17h9.5\"/>","f":"","d":[18,17,1.8]},"Settings":{"s":"<path d=\"M4 8h9M17.8 8H20M4 16h2.4M11.2 16H20\"/><circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","f":"<circle cx=\"15.4\" cy=\"8\" r=\"2.4\"/>","d":[8.8,16,2.4]},"Family":{"s":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3.4 19.6a5.6 5.6 0 0 1 11.2 0\"/><path d=\"M14.2 19.6a3.1 3.1 0 0 1 6.2 0\"/>","f":"<circle cx=\"9\" cy=\"8\" r=\"3.2\"/>","d":[17.3,12.6,2]},"Export":{"s":"<path d=\"M12 6.4v8M8.4 11l3.6 3.6 3.6-3.6\"/><path d=\"M4 14.6v3a2.4 2.4 0 0 0 2.4 2.4h11.2a2.4 2.4 0 0 0 2.4-2.4v-3\"/>","f":"","d":[12,3.6,1.5]},"Privacy":{"s":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/><path d=\"M8.6 10.4V8a3.4 3.4 0 0 1 6.8 0v2.4\"/>","f":"<rect x=\"5\" y=\"10.4\" width=\"14\" height=\"10\" rx=\"3.2\"/>","d":[12,15.4,1.7]},"Top":{"s":"<path d=\"M5.6 5.4h12.8v2.8H5.6z\"/><path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","f":"<path d=\"M6.4 8.2h11.2v10.6a2.4 2.4 0 0 1-2.4 2.4H8.8a2.4 2.4 0 0 1-2.4-2.4z\"/>","d":[12,14.6,1.9]},"Tiles":{"s":"<rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"3.5\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2\"/>","f":"<rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"13\" width=\"7.5\" height=\"7.5\" rx=\"2\"/>","d":[16.75,7.25,1.5]},"List":{"s":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"2\"/><path d=\"M4 14h16M4 19h11\"/>","f":"<rect x=\"3\" y=\"4\" width=\"18\" height=\"5\" rx=\"2\"/>","d":[18.5,19,1.5]},"Theme":{"s":"<circle cx=\"12\" cy=\"12\" r=\"8\"/><path d=\"M12 4a8 8 0 0 0 0 16z\" fill=\"currentColor\"/>","f":"","d":[19.2,4.6,1.3]}};
+Object.assign(PK_ICONS, {
+  "Solids":{ s:'<path d="M3.6 11.6h16.8a8.4 8.4 0 0 1-16.8 0z"/><path d="M9 20h6"/><path d="M14 9.2 18.8 4.4"/><path d="M7.4 9c.7-1.4 2.1-2.3 3.7-2.3"/>', f:'<path d="M3.6 11.6h16.8a8.4 8.4 0 0 1-16.8 0z"/>', d:[20,3.2,1.6] },
+  "Fever":{ s:'<path d="M10 14.4V5.2a2 2 0 0 1 4 0v9.2a4 4 0 1 1-4 0z"/><path d="M12 10.4v6.4"/><path d="M16.8 7h2M16.8 10h2"/>', f:'<circle cx="12" cy="17.4" r="2.6"/>', d:[18.8,3.6,1.5] },
+  "Medicine":{ s:'<rect x="6.6" y="9" width="10.8" height="12" rx="2.6"/><path d="M8.8 9V6.6h6.4V9"/><path d="M10.4 6.6V3.4h3.2v3.2"/><path d="M12 12.6v4.8M9.6 15h4.8"/>', f:'<rect x="6.6" y="9" width="10.8" height="12" rx="2.6"/>', d:[18.8,4.2,1.5] },
+});
 function pk(name, on){
   const ic=PK_ICONS[name]; if(!ic) return "";
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic.f?`<g class="pk-f" fill="currentColor" stroke="none" opacity="${on?.9:.2}">${ic.f}</g>`:""}${ic.s}<circle class="pk-d" cx="${ic.d[0]}" cy="${ic.d[1]}" r="${ic.d[2]}" fill="var(--accent)" stroke="none"/></svg>`;
@@ -1467,7 +1605,7 @@ const ICON_OLD = {
 };
 // the app's icons: one set everywhere
 const ICON = { pump:pk("Pump"), breast:pk("Breastfeed"), ebm:pk("Feed"), top:pk("Top"), wet:pk("Wet"), dirty:pk("Dirty"), both:pk("Diaper"),
-  weight:pk("Weight"), tape:pk("Measure"), sleep:pk("Sleep"), nap:pk("Nap") };
+  weight:pk("Weight"), tape:pk("Measure"), sleep:pk("Sleep"), nap:pk("Nap"), solid:pk("Solids"), temp:pk("Fever"), med:pk("Medicine") };
 (function paintIcons(){
   const put=(sel, name)=>{ document.querySelectorAll(sel).forEach(el=>{ const old=el.querySelector("svg"); if(old) old.outerHTML=pk(name); else el.insertAdjacentHTML("afterbegin", pk(name)); }); };
   put('.quick [data-open="feed"]',"Feed"); put('.quick [data-open="diaper"]',"Diaper"); put('.quick [data-open="pump"]',"Pump");
@@ -1478,6 +1616,9 @@ const ICON = { pump:pk("Pump"), breast:pk("Breastfeed"), ebm:pk("Feed"), top:pk(
   put("#heroSleep .hnode","Sleep");
 })();
 function iconFor(e){
+  if(e.type==="solid") return ICON.solid;
+  if(e.type==="temp") return ICON.temp;
+  if(e.type==="med") return ICON.med;
   if(e.type==="sleep") return e.kind==="night" ? ICON.sleep : ICON.nap;
   if(e.type==="pump") return ICON.pump;
   if(e.type==="feed") return ICON[e.feedType] || ICON.breast;
@@ -1518,7 +1659,48 @@ function eventText(e){
     const what=parts.join(" · ")||"Measurement";
     return { what: what.charAt(0).toUpperCase()+what.slice(1), sub: e.kg>0 && parts.length===1 ? "weight" : "measurement" };
   }
+  if(e.type==="solid"){
+    const p=[]; if(e.qty>0) p.push(`${fmtQty(e.qty)} ${e.unit||"tsp"}`); if(e.texture) p.push(TEX_LABEL[e.texture]||e.texture); if(e.rx) p.push(RX_LABEL[e.rx]||""); if(e.sym && e.sym.length) p.push(e.sym.map(x=>SYM_LABEL[x]||x).join(", "));
+    return { what:e.food||"Solids", sub:p.filter(Boolean).join(" · ") };
+  }
+  if(e.type==="temp"){ const p=[]; if(e.site) p.push(SITE_LABEL[e.site]||e.site); if(isFever(e)) p.push("fever"); return { what:`${fmtTemp(e)}`, sub:p.join(" · ")||"temperature" }; }
+  if(e.type==="med"){ const p=[]; if(e.dose>0) p.push(`${fmtQty(e.dose)} ${e.unit||"ml"}`); if(e.reason) p.push(`for ${MFOR_LABEL[e.reason]||e.reason}`); return { what:e.name||"Medicine", sub:p.join(" · ")||"medicine" }; }
   return { what:e.type||"Entry", sub:"" };
+}
+/* ---------- solids, fever & medicine: shared helpers ---------- */
+const TEX_LABEL={ puree:"purée", mashed:"mashed", lumpy:"lumpy", finger:"finger food" };
+const RX_LABEL={ love:"loved it", ok:"okay", refused:"refused" };
+const SYM_LABEL={ rash:"rash", vomit:"vomited", loose:"loose stools", swelling:"swelling", other:"other reaction" };
+const SITE_LABEL={ armpit:"armpit", forehead:"forehead", ear:"ear", rectal:"rectal" };
+const MFOR_LABEL={ fever:"fever", vaccine:"after vaccine", cold:"cold", other:"other" };
+function fmtQty(n){ return (Math.round(n*10)/10).toString(); }
+function tempF(e){ const v=+e.deg; return e.unit==="C" ? v*9/5+32 : v; }
+function isFever(e){ return tempF(e)>=100.4; }
+function fmtTemp(e){ return `${(+e.deg).toFixed(1)} °${e.unit==="C"?"C":"F"}`; }
+// first foods, Indian kitchens first. a = common allergens it carries.
+const FOODS=[
+  ["Rice kanji","grain"],["Ragi porridge","grain"],["Suji kheer","grain",["wheat","dairy"]],["Dalia","grain",["wheat"]],["Oats porridge","grain"],["Idli","grain"],["Poha","grain"],["Rice","grain"],["Chapati","grain",["wheat"]],
+  ["Moong dal water","dal"],["Moong dal","dal"],["Masoor dal","dal"],["Toor dal","dal"],["Khichdi","dal"],["Rajma","dal"],["Chana","dal"],
+  ["Banana","fruit"],["Apple purée","fruit"],["Pear","fruit"],["Papaya","fruit"],["Chikoo","fruit"],["Mango","fruit"],["Avocado","fruit"],["Orange","fruit"],
+  ["Sweet potato","veg"],["Carrot","veg"],["Pumpkin","veg"],["Lauki","veg"],["Potato","veg"],["Palak","veg"],["Beetroot","veg"],["Peas","veg"],["Tomato","veg"],
+  ["Curd","dairy",["dairy"]],["Paneer","dairy",["dairy"]],["Ghee","dairy"],["Cheese","dairy",["dairy"]],
+  ["Egg yolk","protein",["egg"]],["Whole egg","protein",["egg"]],["Chicken","protein"],["Fish","protein",["fish"]],
+  ["Peanut powder","nut",["peanut"]],["Almond powder","nut",["treenut"]],["Cashew powder","nut",["treenut"]],["Til (sesame)","nut",["sesame"]],
+].map(([n,c,a])=>({ n, c, a:a||[] }));
+const FOOD_CATS=[["grain","Grains & cereals"],["dal","Dal & legumes"],["fruit","Fruit"],["veg","Vegetables"],["dairy","Dairy"],["protein","Egg, meat & fish"],["nut","Nuts & seeds"],["other","Other"]];
+const ALLERGENS=[["dairy","Dairy"],["egg","Egg"],["wheat","Wheat"],["peanut","Peanut"],["treenut","Tree nuts"],["fish","Fish"],["sesame","Sesame"]];
+function foodInfo(name){ const k=(name||"").trim().toLowerCase(); return FOODS.find(f=>f.n.toLowerCase()===k) || { n:(name||"").trim(), c:"other", a:[] }; }
+// solids for this baby, oldest first, with which entries were a first taste
+function solidLog(){
+  const list=events.filter(e=>e.type==="solid" && e.food).sort((a,b)=>toDate(a.t)-toDate(b.t)), seen=new Set();
+  return list.map(e=>{ const k=e.food.trim().toLowerCase(), first=!seen.has(k); seen.add(k); return { e, first, info:foodInfo(e.food) }; });
+}
+// a first taste of a common allergen in the last 3 days
+function allergenWatch(){
+  const log=solidLog().filter(x=>x.first && x.info.a.length), now=Date.now();
+  const w=log.filter(x=>now-toDate(x.e.t)<3*864e5).pop(); if(!w) return null;
+  const day=Math.floor((day0(new Date())-day0(toDate(w.e.t)))/864e5)+1;
+  return { food:w.e.food, day:Math.min(3,day), at:toDate(w.e.t) };
 }
 function lc1(s){ return s ? s.charAt(0).toLowerCase()+s.slice(1) : s; }   // "Wet diaper" → "wet diaper", "110 ml Top" unchanged
 function whoName(uid){
@@ -1568,6 +1750,8 @@ const TRACK=[
   { k:"sleep",  name:"Sleep",           on:"Sleep button, sleep timer, sleep trend" },
   { k:"ms",     name:"Milestones",      on:"Milestones tab in Health, checkpoint reminders" },
   { k:"vax",    name:"Vaccinations",    on:"Vaccines tab in Health, appointment reminders" },
+  { k:"solid",  name:"Solids",          on:"Solids tile, Foods tab, allergen watch" },
+  { k:"med",    name:"Fever & medicine", on:"Fever & medicine tile, Fever tab, PDF report" },
 ];
 const TRACK_ICON={};
 function trackIcons(){
@@ -1577,9 +1761,12 @@ function trackIcons(){
   TRACK_ICON.pump=svg(document.querySelector('.quick [data-open="pump"]'));
   TRACK_ICON.sleep=svg(document.querySelector('.quick [data-open="sleep"]'));
   TRACK_ICON.weight=svg(document.querySelector('.quick [data-open="weight"]')); TRACK_ICON.ms=svg($("milestoneBtn")); TRACK_ICON.vax=svg($("vaxBtn"));
+  TRACK_ICON.solid=pk("Solids"); TRACK_ICON.med=pk("Fever");
 }
-function trk(k){ const t=householdRaw && householdRaw.track; return !t || t[k]!==false; }
-const EV_TRACK={ feed:"feed", diaper:"diaper", pump:"pump", weight:"weight", sleep:"sleep" };
+function trk(k){ const t=(householdRaw && householdRaw.track)||{}; if(k==="solid" && t.solid==null) return solidsAge(); return t[k]!==false; }
+// solids switch on by itself at about 6 months (corrected age for a preterm baby), unless an admin set it
+function solidsAge(){ try{ const dob=babyDob(); if(!dob || !household) return false; return (Date.now()-msRef(dob))/864e5 >= 5.5*30.4375; }catch(e){ return false; } }
+const EV_TRACK={ feed:"feed", diaper:"diaper", pump:"pump", weight:"weight", sleep:"sleep", solid:"solid", temp:"med", med:"med" };
 function evShown(e){ const k=EV_TRACK[e.type]; return !k || trk(k); }
 function filterEvents(){ events = eventsAll.filter(e => (e.type==="pump" || evBaby(e)===activeBaby) && evShown(e)); }
 function babyStoreKey(){ return "pokie.baby."+(householdId||""); }
@@ -1920,6 +2107,7 @@ function buildCsv(){
     if(e.type==="feed"){ detail=FEED_LABEL[e.feedType]||"Breast"; left=e.minsL??""; right=e.minsR??""; }
     if(e.type==="diaper") detail = e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty";
     if(e.type==="pump"){ left=e.mlL??""; right=e.mlR??""; }
+    if(e.type==="solid"||e.type==="temp"||e.type==="med"){ const x=eventText(e); detail=[x.what,x.sub].filter(Boolean).join(" · "); }
     let mins=e.mins??"", send="";
     if(e.type==="sleep"){ detail=e.kind==="night"?"Night":"Nap"; if(e.end){ const en=toDate(e.end); send=`${fmtD(en)} ${fmtT(en)}`; mins=Math.round((en-d)/60000); } else send="(still asleep)"; }
     rows.push([baby, fmtD(d), fmtT(d), e.type, detail, e.ml??"", e.side?SIDE_LABEL[e.side]:"", mins, left, right, e.kg??"", e.lengthCm??"", e.hcCm??"", send, who]);
@@ -2321,6 +2509,43 @@ function syncMinChips(){ const m=nInt("bfMins"); qsa("#bfMinChips .chip").forEac
 qsa("[data-mstep]").forEach(b => holdRepeat(b, first => { const to=Math.max(0,Math.min(120,nInt("bfMins")+ +b.dataset.mstep)); $("bfMins").value= to||""; syncMinChips(); updateFeedCta(); if(first) haptic("tick"); }));
 qsa("[data-m2]").forEach(b => holdRepeat(b, first => { const id=b.dataset.m2==="L"?"bfMinsL":"bfMinsR"; const to=Math.max(0,Math.min(120,nInt(id)+ +b.dataset.d)); $(id).value= to||""; bfTotal(); updateFeedCta(); if(first) haptic("tick"); }));
 ["bfMins","bfMinsL","bfMinsR"].forEach(id=>$(id).addEventListener("input", ()=>{ syncMinChips(); bfTotal(); updateFeedCta(); }));
+
+/* ---------- breastfeeding timer ----------
+   Kept on this phone (survives closing the app). Tap a side to run it, the other side to switch, the same side to pause.
+   Done fills side and minutes into the form, with the time set to when the feed started; it clears once logged. */
+const BFT_KEY="pokie.bft";
+function bftGet(){ try{ const t=JSON.parse(localStorage.getItem(BFT_KEY)||"null"); return t && t.hid===householdId && t.baby===activeBaby ? t : null; }catch(e){ return null; } }
+function bftSet(t){ try{ t ? localStorage.setItem(BFT_KEY, JSON.stringify(t)) : localStorage.removeItem(BFT_KEY); }catch(e){} }
+function bftMs(t, side){ return (t.acc[side]||0) + (t.side===side && t.since ? Date.now()-t.since : 0); }
+function mmss(ms){ const s=Math.floor(ms/1000); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+function bftTap(side){
+  let t=bftGet()||{ hid:householdId, baby:activeBaby, start:Date.now(), acc:{ L:0, R:0 }, side:null, since:0 };
+  if(t.side){ t.acc[t.side]=(t.acc[t.side]||0)+Date.now()-t.since; }
+  if(t.side===side){ t.side=null; t.since=0; } else { t.side=side; t.since=Date.now(); }
+  t.done=false; bftSet(t); haptic(t.side?"select":"tick"); paintBft(); if(household) render();
+}
+function paintBft(){
+  const t=bftGet();
+  ["L","R"].forEach(sd=>{ $("bft"+sd).textContent=mmss(t?bftMs(t,sd):0); $("bft").querySelector(`[data-bft="${sd}"]`).setAttribute("aria-pressed", !!(t && t.side===sd)); });
+  const any=t && (bftMs(t,"L")+bftMs(t,"R"))>0;
+  $("bftReset").classList.toggle("hidden", !any); $("bftDone").classList.toggle("hidden", !any || !!(t && t.done));
+  $("bftNote").textContent = !t ? "Timer: tap the side she's feeding on. Tap again to pause." : t.done ? "Filled in below. Log the feed to finish." : t.side ? `Started ${fmtTime(new Date(t.start))} · tap the other side to switch` : "Paused · tap a side to carry on";
+}
+function bftDone(){
+  const t=bftGet(); if(!t) return;
+  if(t.side){ t.acc[t.side]+=Date.now()-t.since; t.side=null; t.since=0; }
+  const m=sd=>{ const ms=t.acc[sd]||0; return ms>0 ? Math.max(1, Math.round(ms/60000)) : 0; }, l=m("L"), r=m("R");
+  if(l && r){ if(bfSide!=="B") setBfSide("B"); $("bfMinsL").value=l; $("bfMinsR").value=r; bfTotal(); }
+  else { const sd=l?"L":"R"; if(bfSide!==sd) setBfSide(sd); $("bfMins").value=l||r; syncMinChips(); }
+  const sh=$("sheet-feed"), inp=sh.querySelector(".when-in"); inp.value=toInput(new Date(t.start)); sh.dataset.when="custom"; paintWhen(sh);
+  t.done=true; bftSet(t); updateFeedCta(); paintBft(); haptic("success");
+}
+qsa("#bft [data-bft]").forEach(b=>b.onclick=()=>bftTap(b.dataset.bft));
+$("bftDone").onclick=bftDone;
+$("bftReset").onclick=()=>{ bftSet(null); haptic("undo"); paintBft(); if(household) render(); };
+setInterval(()=>{ const t=bftGet(); if(!t || !t.side) return;
+  if(openSheetEl && openSheetEl.id==="sheet-feed") paintBft();
+  const el=document.querySelector("#tiles .watch.bf b"); if(el) el.textContent=mmss(bftMs(t,"L")+bftMs(t,"R")); }, 1000);
 // For which baby (shown only when there is more than one)
 function paintFor(rowId){
   const L=babyList(), row=$(rowId);
@@ -2346,10 +2571,118 @@ $("feedBtn").onclick = () => {
   const when = whenOf($("sheet-feed"));
   const data = { type:"feed", feedType, t: Timestamp.fromDate(when) };
   if(v>0) data.ml = v;
-  if(feedType==="breast") Object.assign(data, bfData());
+  if(feedType==="breast"){ Object.assign(data, bfData()); if(bftGet()) bftSet(null); }
   const forIds=forPicked("feedFor");
   closeSheet();
   addEvent(data, lc1(eventText(data).what), forIds);
+};
+
+
+/* ---------- solids sheet ---------- */
+let solFood="", solUnit="tsp", solTex=null, solRx=null, solSym=[];
+function pressOne(box, attr, val){ qsa(`#${box} [${attr}]`).forEach(b=>b.setAttribute("aria-pressed", b.getAttribute(attr)===val)); }
+function prepSolid(){
+  solFood=""; solTex=null; solRx=null; solSym=[]; $("foodQ").value=""; $("solQty").value="";
+  const last=events.filter(e=>e.type==="solid").sort((a,b)=>toDate(b.t)-toDate(a.t))[0];
+  solUnit=(last && last.unit)||"tsp"; pressOne("solUnit","data-unit",solUnit);
+  pressOne("solTex","data-tex",null); pressOne("solRx","data-rx",null); qsa("#solSym [data-sym]").forEach(b=>b.setAttribute("aria-pressed","false"));
+  const w=allergenWatch(), first=solidLog().length===0;
+  $("solidHint").textContent = w ? `Watching ${w.food}: day ${w.day} of 3. Best to wait before another new food.` : first ? "Her first taste? Pick or type the food." : "One food per entry. Log each food she tried.";
+  paintFoods(); updateSolidCta();
+}
+function paintFoods(){
+  const q=$("foodQ").value.trim().toLowerCase(), log=solidLog();
+  const recent=[]; [...log].reverse().forEach(x=>{ if(!recent.some(r=>r.toLowerCase()===x.e.food.trim().toLowerCase())) recent.push(x.e.food.trim()); });
+  let list;
+  if(!q){ list=recent.slice(0,8); FOODS.forEach(f=>{ if(list.length<12 && !list.some(r=>r.toLowerCase()===f.n.toLowerCase())) list.push(f.n); }); }
+  else { list=[...recent, ...FOODS.map(f=>f.n)].filter((n,i,a)=>n.toLowerCase().includes(q) && a.findIndex(x=>x.toLowerCase()===n.toLowerCase())===i).slice(0,12);
+    if(!list.some(n=>n.toLowerCase()===q)) list.push("+ "+$("foodQ").value.trim()); }
+  if(solFood && !list.some(n=>n.toLowerCase()===solFood.toLowerCase())) list.unshift(solFood);
+  $("foodChips").innerHTML=list.map(n=>{ const add=n.startsWith("+ "), v=add?n.slice(2):n; return `<button type="button" data-food="${esc(v)}" class="${add?"add":""}" aria-pressed="${v.toLowerCase()===solFood.toLowerCase()}">${esc(add?`Add “${v}”`:v)}</button>`; }).join("");
+  paintFoodNote();
+}
+function paintFoodNote(){
+  const n=$("foodNote"); if(!solFood){ n.classList.add("hidden"); return; }
+  const k=solFood.toLowerCase(), tried=solidLog().some(x=>x.e.food.trim().toLowerCase()===k), info=foodInfo(solFood), w=allergenWatch();
+  let html="";
+  if(!tried && info.a.length){
+    const al=info.a.map(a=>(ALLERGENS.find(x=>x[0]===a)||[0,a])[1].toLowerCase()).join(" and ");
+    html=`<b>First time for ${esc(solFood.toLowerCase())}.</b> It has ${al}, a common allergen. Give a small amount, and wait 3 days before another new food. Watch for rash, vomiting or loose stools.`;
+    n.className="sol-note";
+  } else if(!tried){ html=`<b>New food.</b> Wait a few days before the next new one, so a reaction is easy to trace.${w?` Still watching ${esc(w.food.toLowerCase())} (day ${w.day} of 3).`:""}`; n.className="sol-note"+(w?"":" ok"); }
+  else { n.classList.add("hidden"); return; }
+  n.innerHTML=html;
+}
+function updateSolidCta(){ $("solidBtn").textContent = solFood ? `Log ${solFood.toLowerCase()}${nNum("solQty")?` · ${fmtQty(nNum("solQty"))} ${solUnit}`:""}` : "Pick a food"; }
+function nNum(id){ const v=parseFloat($(id).value); return v>0 ? v : 0; }
+$("foodQ").addEventListener("input", ()=>paintFoods());
+$("foodQ").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); const v=$("foodQ").value.trim(); if(v){ solFood=foodInfo(v).n; $("foodQ").value=""; paintFoods(); updateSolidCta(); $("foodQ").blur(); } } });
+$("foodChips").addEventListener("click", e=>{ const b=e.target.closest("[data-food]"); if(!b) return; const v=b.dataset.food; solFood = solFood.toLowerCase()===v.toLowerCase() ? "" : foodInfo(v).n; $("foodQ").value=""; haptic("select"); paintFoods(); updateSolidCta(); });
+$("solUnit").addEventListener("click", e=>{ const b=e.target.closest("[data-unit]"); if(!b) return; solUnit=b.dataset.unit; pressOne("solUnit","data-unit",solUnit); haptic("select"); updateSolidCta(); });
+$("solTex").addEventListener("click", e=>{ const b=e.target.closest("[data-tex]"); if(!b) return; solTex = solTex===b.dataset.tex ? null : b.dataset.tex; pressOne("solTex","data-tex",solTex); haptic("select"); });
+$("solRx").addEventListener("click", e=>{ const b=e.target.closest("[data-rx]"); if(!b) return; solRx = solRx===b.dataset.rx ? null : b.dataset.rx; pressOne("solRx","data-rx",solRx); haptic("select"); });
+$("solSym").addEventListener("click", e=>{ const b=e.target.closest("[data-sym]"); if(!b) return; const k=b.dataset.sym; solSym = solSym.includes(k) ? solSym.filter(x=>x!==k) : [...solSym,k]; b.setAttribute("aria-pressed", solSym.includes(k)); haptic("select"); });
+qsa("[data-qstep]").forEach(b => holdRepeat(b, first => { const step=solUnit==="katori"?0.25:1; const to=Math.max(0,Math.min(20,Math.round((nNum("solQty")+ +b.dataset.qstep*step)*100)/100)); $("solQty").value= to||""; updateSolidCta(); if(first) haptic("tick"); }));
+$("solQty").addEventListener("input", updateSolidCta);
+$("solidBtn").onclick = () => {
+  if(!solFood){ const w=$("foodQ"); w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); haptic("warn"); w.focus(); return; }
+  const data={ type:"solid", food:solFood, t:Timestamp.fromDate(whenOf($("sheet-solid"))) };
+  const q=nNum("solQty"); if(q){ data.qty=Math.round(q*100)/100; data.unit=solUnit; }
+  if(solTex) data.texture=solTex; if(solRx) data.rx=solRx; if(solSym.length) data.sym=solSym;
+  closeSheet(); addEvent(data, solFood.toLowerCase());
+};
+
+/* ---------- fever & medicine sheet ---------- */
+let medTab="temp", tempUnit="F", tempSite=null, medUnit="ml", medFor=null;
+try{ const u=localStorage.getItem("pokie.tempunit"); if(u==="C"||u==="F") tempUnit=u; }catch(e){}
+function prepMed(){
+  const temps=events.filter(e=>e.type==="temp").sort((a,b)=>toDate(b.t)-toDate(a.t)), meds=events.filter(e=>e.type==="med").sort((a,b)=>toDate(b.t)-toDate(a.t));
+  tempSite=temps[0]&&temps[0].site||null; medFor=null;
+  $("tempIn").value = tempUnit==="C" ? "37.0" : "98.6";
+  $("medName").value=""; $("medDose").value="";
+  medUnit=(meds[0]&&meds[0].unit)||"ml";
+  const lt=temps[0], lm=meds[0], bits=[];
+  if(lt) bits.push(`Last temperature ${fmtTemp(lt)}, ${ago(toDate(lt.t))}`); if(lm) bits.push(`last medicine ${lm.name}${lm.dose?` ${fmtQty(lm.dose)} ${lm.unit||""}`:""}, ${ago(toDate(lm.t))}`);
+  $("medHint").textContent = bits.length ? bits.join(" · ") : "Log a temperature reading or a medicine dose.";
+  const names=[]; meds.forEach(m=>{ if(m.name && !names.includes(m.name)) names.push(m.name); });
+  $("medRecent").innerHTML=names.slice(0,6).map(n=>`<button type="button" data-mname="${esc(n)}">${esc(n)}</button>`).join("");
+  paintMed();
+}
+function paintMed(){
+  qsa("#medTabs [data-mt]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.mt===medTab));
+  $("mtTemp").classList.toggle("hidden", medTab!=="temp"); $("mtMed").classList.toggle("hidden", medTab!=="med");
+  pressOne("tempUnit","data-tu",tempUnit); $("tempU").textContent="°"+tempUnit; pressOne("tempSite","data-site",tempSite);
+  pressOne("medUnit","data-mu",medUnit); pressOne("medFor","data-mfor",medFor);
+  qsa("#medRecent [data-mname]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.mname===$("medName").value.trim()));
+  const v=nNum("tempIn"), f = tempUnit==="C" ? v*9/5+32 : v, n=$("tempNote");
+  if(medTab==="temp" && v && f>=100.4){ n.classList.remove("hidden"); n.className="sol-note"; n.innerHTML = f>=104 ? "<b>Very high temperature.</b> Call your paediatrician now." : "<b>That's a fever</b> (100.4 °F / 38 °C or more). Under 3 months, call your paediatrician for any fever."; }
+  else n.classList.add("hidden");
+  $("medBtn").textContent = medTab==="temp" ? (v?`Log ${v.toFixed(1)} °${tempUnit}`:"Log temperature") : ($("medName").value.trim() ? `Log ${$("medName").value.trim()}${nNum("medDose")?` · ${fmtQty(nNum("medDose"))} ${medUnit}`:""}` : "Log medicine");
+}
+$("medTabs").addEventListener("click", e=>{ const b=e.target.closest("[data-mt]"); if(!b) return; medTab=b.dataset.mt; haptic("select"); paintMed(); });
+$("tempUnit").addEventListener("click", e=>{ const b=e.target.closest("[data-tu]"); if(!b || b.dataset.tu===tempUnit) return;
+  const v=nNum("tempIn"); tempUnit=b.dataset.tu; try{ localStorage.setItem("pokie.tempunit", tempUnit); }catch(x){}
+  if(v) $("tempIn").value = (tempUnit==="C" ? (v-32)*5/9 : v*9/5+32).toFixed(1); haptic("select"); paintMed(); });
+$("tempSite").addEventListener("click", e=>{ const b=e.target.closest("[data-site]"); if(!b) return; tempSite = tempSite===b.dataset.site ? null : b.dataset.site; haptic("select"); paintMed(); });
+$("medUnit").addEventListener("click", e=>{ const b=e.target.closest("[data-mu]"); if(!b) return; medUnit=b.dataset.mu; haptic("select"); paintMed(); });
+$("medFor").addEventListener("click", e=>{ const b=e.target.closest("[data-mfor]"); if(!b) return; medFor = medFor===b.dataset.mfor ? null : b.dataset.mfor; haptic("select"); paintMed(); });
+$("medRecent").addEventListener("click", e=>{ const b=e.target.closest("[data-mname]"); if(!b) return; $("medName").value=b.dataset.mname;
+  const last=events.filter(x=>x.type==="med" && x.name===b.dataset.mname).sort((a,c)=>toDate(c.t)-toDate(a.t))[0];
+  if(last && last.dose){ $("medDose").value=last.dose; medUnit=last.unit||medUnit; } haptic("select"); paintMed(); });
+["tempIn","medName","medDose"].forEach(id=>$(id).addEventListener("input", paintMed));
+qsa("[data-tstep]").forEach(b => holdRepeat(b, first => { const v=nNum("tempIn")||(tempUnit==="C"?37:98.6); $("tempIn").value=(Math.round((v+ +b.dataset.tstep*0.1)*10)/10).toFixed(1); paintMed(); if(first) haptic("tick"); }));
+qsa("[data-dstep]").forEach(b => holdRepeat(b, first => { const st=medUnit==="mg"?5:medUnit==="drops"?1:0.1; const to=Math.max(0,Math.round((nNum("medDose")+ +b.dataset.dstep*st)*100)/100); $("medDose").value=to||""; paintMed(); if(first) haptic("tick"); }));
+$("medBtn").onclick = () => {
+  const t=Timestamp.fromDate(whenOf($("sheet-med")));
+  if(medTab==="temp"){
+    const v=nNum("tempIn"), f=tempUnit==="C"?v*9/5+32:v;
+    if(!v || f<90 || f>110){ showToast("That temperature looks off. Check it and try again"); return shakeField($("tempIn")); }
+    const data={ type:"temp", deg:Math.round(v*10)/10, unit:tempUnit, t }; if(tempSite) data.site=tempSite;
+    closeSheet(); addEvent(data, `${fmtTemp(data)}${f>=100.4?" (fever)":""}`); return;
+  }
+  const name=$("medName").value.trim(); if(!name) return shakeField($("medName"));
+  const data={ type:"med", name:name.slice(0,60), t }; const d=nNum("medDose"); if(d){ data.dose=Math.round(d*100)/100; data.unit=medUnit; } if(medFor) data.reason=medFor;
+  closeSheet(); addEvent(data, name);
 };
 
 /* ---------- diaper: one tap logs ---------- */
@@ -2434,6 +2767,8 @@ $("weightBtn").onclick = () => {
 // smart defaults each time a sheet opens
 function prepSheet(name){
   const sh=$("sheet-"+name); resetWhen(sh);
+  if(name==="solid") prepSolid();
+  if(name==="med") prepMed();
   if(name==="sleep"){
     slKindTouched=false; slMode = runningSleep() ? "run" : "now";
     const last=events.filter(e=>e.type==="sleep" && e.end).sort((a,b)=>toDate(b.end)-toDate(a.end))[0];
@@ -2457,6 +2792,8 @@ function prepSheet(name){
     if(nx){ const b=$("bfSides").querySelector(`[data-side="${nx}"]`); b.insertAdjacentHTML("beforeend","<em>start here</em>"); }
     if(lastBf && t==="breast") $("feedHint").textContent = `Last breastfeed: ${sideText(lastBf,"min")||"no side"}, ${ago(toDate(lastBf.t))}`;
     paintFor("feedFor"); updateFeedCta();
+    const bt=bftGet(); if(bt){ setFeedType("breast", false); if(bt.done){ bt.done=false; bftSet(bt); } }
+    paintBft();
   }
   if(name==="diaper") paintFor("diaperFor");
   if(name==="pump"){
@@ -2499,7 +2836,7 @@ function openEdit(id){
   }
   editing=ev;
   const who=whoName(ev.createdBy);
-  $("editTitle").textContent = ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : ev.type==="sleep" ? "Edit sleep" : "Edit measurement";
+  $("editTitle").textContent = ev.type==="solid" ? "Edit solids" : ev.type==="temp" ? "Edit temperature" : ev.type==="med" ? "Edit medicine" : ev.type==="feed" ? "Edit feed" : ev.type==="diaper" ? "Edit diaper" : ev.type==="pump" ? "Edit pumping" : ev.type==="sleep" ? "Edit sleep" : "Edit measurement";
   $("editHint").textContent = `${eventText(ev).what} · ${fmtTime(toDate(ev.t))}${who?` · logged by ${who==="You"?"you":who}`:""}`;
   $("editIcon").innerHTML = iconFor(ev);
   $("editFeed").classList.toggle("hidden", ev.type!=="feed");
@@ -2602,16 +2939,216 @@ function closePanel(instant){
   A(p, { opacity:0, x:24 }, { duration:.2 }).then(()=>{ p.hidden=true; p.style.transform=""; p.style.opacity=""; });
 }
 /* Health: one page with four tabs, each an existing panel */
-const HTABS=[["growth","Growth","growthPanel"],["trends","Trends","trendsPanel"],["ms","Milestones","milestonePanel"],["vax","Vaccines","vaxPanel"]];
+const HTABS=[["growth","Growth","growthPanel"],["trends","Trends","trendsPanel"],["foods","Foods","foodsPanel"],["fever","Fever","feverPanel"],["ms","Milestones","milestonePanel"],["vax","Vaccines","vaxPanel"]];
 let hTab="growth";
 try{ const v=localStorage.getItem("pokie.htab"); if(HTABS.some(t=>t[0]===v)) hTab=v; }catch(e){}
-function htabOn(k){ return k==="growth" ? trk("weight") : k==="trends" ? (trk("feed")||trk("pump")||trk("sleep")) : k==="ms" ? trk("ms") : trk("vax"); }
+function htabOn(k){ return k==="foods" ? trk("solid") : k==="fever" ? trk("med") : k==="growth" ? trk("weight") : k==="trends" ? (trk("feed")||trk("pump")||trk("sleep")) : k==="ms" ? trk("ms") : trk("vax"); }
 HTABS.forEach(([,,pid])=>{ $(pid).querySelector(".panel-top").insertAdjacentHTML("afterend", `<div class="htabs" role="tablist" aria-label="Health"></div>`); });
 function paintHTabs(){
   const vis=HTABS.filter(t=>htabOn(t[0]));
   qsa(".htabs").forEach(box=>{ box.style.setProperty("--n", vis.length); box.classList.toggle("hidden", vis.length<2);
     box.innerHTML=vis.map(([k,l])=>`<button role="tab" data-htab="${k}" aria-selected="${k===hTab}">${l}</button>`).join(""); });
 }
+
+/* ---------- Health → Foods ---------- */
+function renderFoods(){
+  const log=solidLog(), byFood=new Map();
+  log.forEach(x=>{ const k=x.e.food.trim().toLowerCase(); const o=byFood.get(k)||{ name:x.e.food.trim(), info:x.info, first:toDate(x.e.t), n:0, love:0, no:0 }; o.n++; if(x.e.rx==="love") o.love++; if(x.e.rx==="refused") o.no++; byFood.set(k,o); });
+  const foods=[...byFood.values()], fav=foods.filter(f=>f.love>=1 && f.love>=f.no).length;
+  const start=log.length ? toDate(log[0].e.t) : null, w=allergenWatch();
+  const fd=d=>d.toLocaleDateString([], { day:"numeric", month:"short" });
+  const al=ALLERGENS.map(([k,l])=>{ const f=foods.filter(x=>x.info.a.includes(k)).sort((a,b)=>a.first-b.first)[0];
+    const watching=w && foodInfo(w.food).a.includes(k);
+    return `<div class="${watching?"w":f?"ok":""}"><b>${l}</b><span>${watching?`watching · day ${w.day}`:f?`${esc(f.name.toLowerCase())} · ${fd(f.first)}`:"not yet"}</span></div>`; }).join("");
+  const cats=FOOD_CATS.map(([c,l])=>{ const fs=foods.filter(f=>f.info.c===c); if(!fs.length) return "";
+    return `<div class="fd-cat"><div class="h"><span>${l}</span><span>${fs.length}</span></div>${fs.map(f=>`<span class="food${f.love&&f.love>=f.no?" love":f.no>f.love?" no":""}">${f.love&&f.love>=f.no?"♥ ":""}${esc(f.name)}</span>`).join("")}</div>`; }).join("");
+  const her = household && household.babySex==="boys" ? "his" : "her";
+  $("foodsIn").innerHTML = `<section class="sec card"><div class="tr-sub" style="margin:0">${start?`Foods tried since ${fd(start)}`:"Foods tried"}</div>
+      <div class="fd-big">${foods.length}<small>food${foods.length===1?"":"s"}${fav?` · ${fav} favourite${fav>1?"s":""}`:""}</small></div>
+      <div class="fd-prog"><i style="width:${Math.min(100,foods.length/30*100)}%"></i></div>
+      <div class="fd-tip">${foods.length?"Variety helps: aim for many different foods over the first months of solids.":`Start around 6 months${(household&&household.gaWeeks<37)?" corrected age":""}, when ${her} paediatrician agrees. Tap + on the Solids tile to log ${her} first taste.`}</div></section>
+    <section class="sec card"><h3>Common allergens</h3><div class="fd-al">${al}</div><div class="fd-tip">Introduce one new allergen at a time, a few days apart, and watch for a reaction.</div></section>
+    ${cats?`<section class="sec card">${cats}</section>`:""}`;
+}
+/* ---------- Health → Fever ---------- */
+function feverData(days){
+  const from=Date.now()-days*864e5;
+  const temps=events.filter(e=>e.type==="temp" && +toDate(e.t)>=from).sort((a,b)=>toDate(a.t)-toDate(b.t));
+  const meds=events.filter(e=>e.type==="med" && +toDate(e.t)>=from).sort((a,b)=>toDate(a.t)-toDate(b.t));
+  return { temps, meds, from };
+}
+// temperature over time (°F), fever line at 100.4, medicine doses as marks on the time axis. Used on screen and in the PDF.
+function feverSVG(temps, meds, W, H, opt={}){
+  const pl=38, pr=12, pt=14, pb=36, col=opt.col||{ line:"var(--c-med)", grid:"var(--line)", text:"var(--text-2)", fever:"var(--c-med)", med:"var(--c-pump)", bg:"none" };
+  const all=[...temps.map(e=>+toDate(e.t)), ...meds.map(e=>+toDate(e.t))];
+  if(!all.length) return "";
+  let t0=Math.min(...all), t1=Math.max(...all); if(t1-t0<6*3600000){ const c=(t0+t1)/2; t0=c-3*3600000; t1=c+3*3600000; }
+  const pad=(t1-t0)*0.04; t0-=pad; t1+=pad;
+  const fs=temps.map(tempF), lo=Math.min(97, ...fs)-0.4, hi=Math.max(102, ...fs)+0.4;
+  const X=t=>pl+(t-t0)/(t1-t0)*(W-pl-pr), Y=f=>pt+(1-(f-lo)/(hi-lo))*(H-pt-pb);
+  let g="";
+  for(let f=Math.ceil(lo); f<=hi; f++){ g+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(f).toFixed(1)}" y2="${Y(f).toFixed(1)}" stroke="${col.grid}" stroke-width="1"/><text x="${pl-6}" y="${(Y(f)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="${col.text}">${f}</text>`; }
+  // day ticks
+  const d=day0(new Date(t0)); d.setDate(d.getDate()+1); const spanDays=(t1-t0)/864e5, every=spanDays>8?2:1;
+  for(let i=0; +d<=t1; i++, d.setDate(d.getDate()+1)){ if(i%every) continue; const x=X(+d); g+=`<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="${col.grid}" stroke-dasharray="2 4"/><text x="${x.toFixed(1)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="${col.text}">${d.toLocaleDateString([], { day:"numeric", month:"short" })}</text>`; }
+  const fy=Y(100.4); g+=`<line x1="${pl}" x2="${W-pr}" y1="${fy.toFixed(1)}" y2="${fy.toFixed(1)}" stroke="${col.fever}" stroke-width="1.2" stroke-dasharray="5 4" opacity=".8"/><text x="${W-pr}" y="${(fy-5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="${col.fever}">fever 100.4 °F</text>`;
+  const pts=temps.map(e=>[X(+toDate(e.t)), Y(tempF(e)), isFever(e)]);
+  if(pts.length>1) g+=`<polyline points="${pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ")}" fill="none" stroke="${col.line}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  pts.forEach(p=>{ g+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${p[2]?4:3.2}" fill="${p[2]?col.line:col.bgDot||"#fff"}" stroke="${col.line}" stroke-width="2"/>`; });
+  meds.forEach(e=>{ const x=X(+toDate(e.t)); g+=`<path d="M${x.toFixed(1)} ${H-pb-2} l-5 -9 h10z" fill="${col.med}"/>`; });
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">${col.bg!=="none"?`<rect width="${W}" height="${H}" fill="${col.bg}"/>`:""}${g}</svg>`;
+}
+function renderFever(){
+  const { temps, meds }=feverData(14);
+  const rows=[...temps, ...meds].sort((a,b)=>toDate(b.t)-toDate(a.t)).slice(0,30).map(e=>{ const x=eventText(e), d=toDate(e.t);
+    return `<div class="fv-row"><span>${e.type==="temp"?`<b>${esc(x.what)}</b>${isFever(e)?' <span class="tag hot">Fever</span>':""}`:`<b>${esc(x.what)}</b>`}<small>${esc(x.sub)}</small></span><span class="r">${d.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" })}<br>${fmtTime(d)}</span></div>`; }).join("");
+  const W=Math.max(280, ($("feverPanel").querySelector(".panel-in")||{}).clientWidth-40 || 320);
+  const hi=temps.reduce((m,e)=>!m||tempF(e)>tempF(m)?e:m,null), fevers=temps.filter(isFever).length;
+  $("feverIn").innerHTML = (temps.length||meds.length) ? `<section class="sec card"><h3>Temperature, last 14 days</h3>
+      <div class="tr-sub">${temps.length} reading${temps.length===1?"":"s"}${hi?` · highest ${fmtTemp(hi)}`:""}${fevers?` · ${fevers} with fever`:""}${meds.length?` · ${meds.length} medicine dose${meds.length>1?"s":""}`:""}</div>
+      ${feverSVG(temps, meds, W, 210, { col:{ line:"var(--c-med)", grid:"var(--line)", text:"var(--text-2)", fever:"var(--c-med)", med:"var(--c-pump)", bg:"none", bgDot:"var(--surface)" } }).replace("<svg ",'<svg class="fv-chart" ')}
+      <div class="pw-leg"><span><i style="background:var(--c-med)"></i>Temperature °F</span><span><i style="background:var(--c-pump)"></i>Medicine given</span></div></section>
+      <section class="sec card"><h3>Readings and doses</h3>${rows}</section>`
+    : `<section class="sec card"><h3>No fever logged</h3><div class="fd-tip">Log temperatures and medicine doses from the Fever &amp; medicine tile. They show here as a chart you can export for your paediatrician.</div></section>`;
+  $("feverPdf").classList.toggle("hidden", !(temps.length||meds.length)); $("feverPdfNote").classList.toggle("hidden", !(temps.length||meds.length));
+}
+
+/* ============================================================
+   PDF reports for the paediatrician: growth charts (WHO by age, corrected for preterm) and the fever log.
+   jsPDF loads on first use; charts are drawn as SVG and placed as images.
+   ============================================================ */
+function loadJsPDF(){
+  if(window.jspdf) return Promise.resolve();
+  return new Promise((ok,no)=>{ const sc=document.createElement("script"); sc.src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"; sc.onload=()=>ok(); sc.onerror=()=>no(new Error("load")); document.head.appendChild(sc); });
+}
+function svgPng(svg, w, h, scale=3){
+  return new Promise((ok,no)=>{ const img=new Image(); const url=URL.createObjectURL(new Blob([svg],{ type:"image/svg+xml" }));
+    img.onload=()=>{ const c=document.createElement("canvas"); c.width=w*scale; c.height=h*scale; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url); ok(c.toDataURL("image/png")); };
+    img.onerror=e=>{ URL.revokeObjectURL(url); no(e); }; img.src=url; });
+}
+const pdfSafe=t=>String(t).replace(/[–—]/g,"-").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/≈/g,"~").replace(/[^\x00-\xFF]/g,"");
+function babyFacts(){
+  const dob=babyDob(), sex=household&&household.babySex, gaW=household&&household.gaWeeks, gaD=(household&&household.gaDays)||0;
+  const preterm=gaW!=null && gaW<37, early=preterm ? 280-(gaW*7+gaD) : 0;
+  return { name:(household&&household.babyName)||"Baby", dob, sex, gaW, gaD, preterm, early, corr: dob && early ? new Date(dob.getTime()+early*864e5) : dob };
+}
+function pdfHead(doc, title, sub){
+  const f=babyFacts(), W=210;
+  doc.setFont("helvetica","bold"); doc.setFontSize(18); doc.setTextColor(30,25,40); doc.text(pdfSafe(title), 14, 18);
+  doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(90,85,100);
+  const bits=[`${f.name}`, f.dob?`born ${f.dob.toLocaleDateString([], { day:"numeric", month:"short", year:"numeric" })}`:"", f.sex==="girls"?"girl":f.sex==="boys"?"boy":"", f.gaW!=null?`${f.gaW}+${f.gaD} weeks at birth${f.preterm?" (preterm)":""}`:"", f.dob?`age ${ageText((Date.now()-f.dob)/864e5, f.dob)}${f.preterm&&Date.now()>f.corr?`, corrected ${ageText((Date.now()-f.corr)/864e5, f.corr)}`:""}`:""].filter(Boolean);
+  doc.text(pdfSafe(bits.join("  ·  ").replace(/·/g,"|")), 14, 25);
+  if(sub){ doc.text(pdfSafe(sub), 14, 31); }
+  doc.setDrawColor(220,215,228); doc.line(14, sub?35:29, W-14, sub?35:29);
+  return sub?41:35;
+}
+function pdfFoot(doc){
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(8); doc.setTextColor(140,135,150);
+    doc.text(pdfSafe(`Pokie Tracker · pokietracker.in · made ${new Date().toLocaleString([], { day:"numeric", month:"short", year:"numeric", hour:"numeric", minute:"2-digit" })} · page ${i} of ${n}`).replace(/·/g,"|"), 14, 290); }
+}
+async function pdfOut(doc, file, title){
+  const blob=doc.output("blob"), f=new File([blob], file, { type:"application/pdf" });
+  try{ if(navigator.canShare && navigator.canShare({ files:[f] })){ await navigator.share({ files:[f], title }); return; } }catch(e){ if(e && e.name==="AbortError") return; }
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=file; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
+}
+async function withPdf(btn, fn){
+  const was=btn.textContent; btn.disabled=true; btn.textContent="Preparing PDF…";
+  try{ await loadJsPDF(); await fn(); haptic("success"); }
+  catch(e){ console.warn(e); showToast("Couldn't make the PDF. Check your connection and try again"); }
+  finally{ btn.disabled=false; btn.textContent=was; }
+}
+// centile of a measure at a date: INTERGROWTH while preterm before 64 wk PMA, else WHO by (corrected) age
+function measPc(kind, val, t){
+  const g=GM[kind], f=babyFacts(), Gr=window.GROWTH||{}; if(!f.dob || !(f.sex==="boys"||f.sex==="girls") || !(val>0)) return null;
+  const act=(t-f.dob)/864e5; if(act<0) return null;
+  const pma=(f.gaW||40)+(f.gaD||0)/7+act/7, T=Gr[g.ig];
+  if(f.preterm && T && pma>=T.wkMin && pma<=T.wkMax){ try{ return pctFromZ(zFromAnchors(anchorRowAt(T,f.sex,pma),T.zCols,val)); }catch(e){ return null; } }
+  const x=(f.preterm ? act-f.early : act)/MO, tb=Gr[g.who]; if(!tb || x<0 || x>60) return null;
+  const p=lmsAt(tb,f.sex,x); return pctFromZ(zFromLMS(val,p.L,p.M,p.S));
+}
+// one growth chart: WHO 3rd/15th/50th/85th/97th centiles over (corrected) age in months, her points on top
+function growthSVG(kind, pts, W, H){
+  const g=GM[kind], f=babyFacts(), tb=(window.GROWTH||{})[g.who]; if(!tb || !tb[f.sex]) return "";
+  const maxX=Math.min(60, Math.max(3, Math.ceil(Math.max(0,...pts.map(p=>p.x))+1)));
+  const Z=[[-1.881,"3rd"],[-1.036,"15th"],[0,"50th"],[1.036,"85th"],[1.881,"97th"]];
+  const val=(x,z)=>{ const p=lmsAt(tb,f.sex,x); return p.L!==0 ? p.M*Math.pow(1+p.L*p.S*z,1/p.L) : p.M*Math.exp(p.S*z); };
+  const xs=[]; for(let x=0;x<=maxX+1e-9;x+=maxX/60) xs.push(x);
+  let lo=Math.min(...xs.map(x=>val(x,-1.881)), ...pts.map(p=>p.y)), hi=Math.max(...xs.map(x=>val(x,1.881)), ...pts.map(p=>p.y));
+  const pad=(hi-lo)*0.05; lo-=pad; hi+=pad;
+  const pl=40, pr=40, pt=10, pb=30, X=x=>pl+x/maxX*(W-pl-pr), Y=v=>pt+(1-(v-lo)/(hi-lo))*(H-pt-pb);
+  let s="";
+  const step=niceStep(hi-lo,6); for(let v=Math.ceil(lo/step)*step; v<=hi; v+=step){ s+=`<line x1="${pl}" x2="${W-pr}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}" stroke="#e6e2ec"/><text x="${pl-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="11" fill="#6d6880">${+v.toFixed(2)}</text>`; }
+  const xstep=maxX<=6?1:maxX<=12?2:maxX<=24?3:6; for(let m=0;m<=maxX;m+=xstep){ s+=`<line x1="${X(m).toFixed(1)}" x2="${X(m).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="#efecf3"/><text x="${X(m).toFixed(1)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="#6d6880">${m}</text>`; }
+  s+=`<path d="${xs.map((x,i)=>`${i?"L":"M"}${X(x).toFixed(1)} ${Y(val(x,1.881)).toFixed(1)}`).join("")}${[...xs].reverse().map(x=>`L${X(x).toFixed(1)} ${Y(val(x,-1.881)).toFixed(1)}`).join("")}Z" fill="#f3f0f7"/>`;
+  Z.forEach(([z,l])=>{ s+=`<polyline points="${xs.map(x=>X(x).toFixed(1)+","+Y(val(x,z)).toFixed(1)).join(" ")}" fill="none" stroke="${z===0?"#8f88a3":"#bdb7cc"}" stroke-width="${z===0?1.6:1}" ${z===0?"":'stroke-dasharray="4 3"'}/><text x="${W-pr+4}" y="${(Y(val(maxX,z))+4).toFixed(1)}" font-size="10" fill="#8f88a3">${l}</text>`; });
+  const sp=pts.filter(p=>p.x>=0 && p.x<=maxX).sort((a,b)=>a.x-b.x);
+  if(sp.length>1) s+=`<polyline points="${sp.map(p=>X(p.x).toFixed(1)+","+Y(p.y).toFixed(1)).join(" ")}" fill="none" stroke="#d9822b" stroke-width="2.2" stroke-linejoin="round"/>`;
+  sp.forEach(p=>{ s+=`<circle cx="${X(p.x).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="3.4" fill="#d9822b" stroke="#fff" stroke-width="1.2"/>`; });
+  s+=`<text x="${(pl+(W-pl-pr)/2).toFixed(1)}" y="${H-4}" text-anchor="middle" font-size="11" fill="#6d6880">${f.preterm?"Corrected age":"Age"} (months)</text><text x="12" y="${pt+(H-pt-pb)/2}" font-size="11" fill="#6d6880" transform="rotate(-90 12 ${pt+(H-pt-pb)/2})" text-anchor="middle">${g.unit}</text>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${s}</svg>`;
+}
+async function growthPdf(){
+  const f=babyFacts(); if(!f.dob || !(f.sex==="boys"||f.sex==="girls")){ showToast("Add birth date and sex in settings first"); return; }
+  const ms=events.filter(e=>e.type==="weight").sort((a,b)=>toDate(a.t)-toDate(b.t));
+  if(!ms.length){ showToast("No measurements yet"); return; }
+  const { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" });
+  let y=pdfHead(doc, "Growth chart", `WHO Child Growth Standards${f.preterm?", plotted by corrected age (INTERGROWTH-21st centiles before 64 weeks PMA in the table)":""}`);
+  const ageX=t=>((t-f.dob)/864e5 - (f.preterm?f.early:0))/MO;
+  for(const kind of ["kg","len","hc"]){
+    const g=GM[kind], pts=ms.filter(e=>e[g.key]>0).map(e=>({ x:ageX(toDate(e.t)), y:+e[g.key] }));
+    if(!pts.length) continue;
+    const svg=growthSVG(kind, pts, 720, 300); if(!svg) continue;
+    if(y+82>285){ doc.addPage(); y=16; }
+    doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40);
+    doc.text(pdfSafe(`${g.name==="Head"?"Head circumference":g.name}-for-age`), 14, y+4);
+    doc.addImage(await svgPng(svg,720,300), "PNG", 14, y+6, 182, 75.8); y+=86;
+  }
+  // table
+  if(y>200){ doc.addPage(); y=16; } else y+=4;
+  doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("Measurements", 14, y); y+=7;
+  const cols=[[14,"Date"],[40,"Age"],[66,f.preterm?"Corrected age":""],[96,"Weight"],[130,"Length"],[164,"Head"]];
+  const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
+  headRow();
+  const cell=(kind,e)=>{ const g=GM[kind], v=e[g.key]; if(!(v>0)) return "-"; const pc=measPc(kind,+v,toDate(e.t)); return `${(+v).toFixed(g.dec)} ${g.unit}${pc!=null?` (${pctText(pc)})`:""}`; };
+  ms.forEach(e=>{ const t=toDate(e.t), act=(t-f.dob)/864e5;
+    if(y>282){ doc.addPage(); y=16; headRow(); }
+    const corr = f.preterm ? (act<f.early ? `${Math.floor((f.gaW*7+f.gaD+act)/7)} wk PMA` : ageText(act-f.early, f.corr)) : "";
+    const row=[t.toLocaleDateString([], { day:"numeric", month:"short", year:"2-digit" }), ageText(act, f.dob), corr, cell("kg",e), cell("len",e), cell("hc",e)];
+    doc.setFontSize(9); row.forEach((v,i)=>doc.text(pdfSafe(v), cols[i][0], y)); y+=6; });
+  y+=4; doc.setFontSize(8); doc.setTextColor(120,115,130);
+  doc.text(doc.splitTextToSize(pdfSafe(`Centiles in brackets. ${f.preterm?"For a preterm baby, INTERGROWTH-21st postnatal standards are used up to 64 weeks postmenstrual age, then WHO by corrected age. ":""}Logged by the family in Pokie Tracker; check against clinic measurements.`), 182), 14, y);
+  pdfFoot(doc);
+  await pdfOut(doc, `growth-${f.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${ymd(new Date())}.pdf`, `${f.name}: growth chart`);
+}
+async function feverPdf(){
+  const { temps, meds }=feverData(14); if(!temps.length && !meds.length){ showToast("Nothing logged in the last 14 days"); return; }
+  const f=babyFacts(), { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" });
+  const hi=temps.reduce((m,e)=>!m||tempF(e)>tempF(m)?e:m,null);
+  let y=pdfHead(doc, "Fever and medicine log", `Last 14 days · ${temps.length} temperature reading${temps.length===1?"":"s"}${hi?`, highest ${fmtTemp(hi)}`:""} · ${meds.length} medicine dose${meds.length===1?"":"s"}`.replace(/·/g,"|"));
+  if(temps.length){
+    const svg=feverSVG(temps, meds, 720, 300, { col:{ line:"#d23c3c", grid:"#e6e2ec", text:"#6d6880", fever:"#d23c3c", med:"#7a5aa6", bg:"#ffffff", bgDot:"#ffffff" } });
+    doc.addImage(await svgPng(svg,720,300), "PNG", 14, y, 182, 75.8); y+=79;
+    doc.setFontSize(8); doc.setTextColor(120,115,130); doc.text("Temperature in deg F (dashed line: 100.4 F / 38 C). Purple triangles: medicine given.", 14, y); y+=8;
+  }
+  doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("Entries", 14, y); y+=7;
+  const cols=[[14,"Date"],[52,"Time"],[72,"Temperature"],[104,"Where"],[126,"Medicine / dose"],[176,"Logged by"]];
+  const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
+  headRow();
+  [...temps, ...meds].sort((a,b)=>toDate(a.t)-toDate(b.t)).forEach(e=>{
+    if(y>282){ doc.addPage(); y=16; headRow(); }
+    const t=toDate(e.t), who=(whoName(e.createdBy)||"").replace(/^You$/,(currentUser&&currentUser.displayName||"").split(" ")[0]||"");
+    const temp = e.type==="temp" ? `${(+e.deg).toFixed(1)} ${e.unit==="C"?"C":"F"}${isFever(e)?"  fever":""}` : "";
+    const med = e.type==="med" ? `${e.name}${e.dose?` ${fmtQty(e.dose)} ${e.unit||""}`:""}${e.reason?` (${MFOR_LABEL[e.reason]||e.reason})`:""}` : "";
+    doc.setFontSize(9); if(e.type==="temp" && isFever(e)) doc.setTextColor(200,50,50);
+    [t.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" }), fmtTime(t), temp, e.type==="temp"?(SITE_LABEL[e.site]||""):"", med, who].forEach((v,i)=>{ const txt=doc.splitTextToSize(pdfSafe(v), i===4?48:36)[0]||""; doc.text(txt, cols[i][0], y); });
+    doc.setTextColor(30,25,40); y+=6;
+  });
+  pdfFoot(doc);
+  await pdfOut(doc, `fever-${f.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${ymd(new Date())}.pdf`, `${f.name}: fever log`);
+}
+$("growthPdf").onclick=()=>withPdf($("growthPdf"), growthPdf);
+$("feverPdf").onclick=()=>withPdf($("feverPdf"), feverPdf);
 function openHealth(tab, quiet){
   if(tab && htabOn(tab)) hTab=tab;
   if(!htabOn(hTab)){ const f=HTABS.find(t=>htabOn(t[0])); if(!f) return; hTab=f[0]; }
@@ -2621,6 +3158,8 @@ function openHealth(tab, quiet){
   if(hTab==="vax"){ renderVax(); }
   if(hTab==="ms"){ msTab=null; renderMilestones(); }
   if(hTab==="trends") renderTrends();
+  if(hTab==="foods") renderFoods();
+  if(hTab==="fever") renderFever();
   openPanel(pid, quiet);
   if(hTab==="vax") requestAnimationFrame(()=>{ const c=$("vxList").querySelector(".vx-visit.cur"); if(c) c.scrollIntoView({block:"start"}); $("vxScroll").scrollTop=0; });
 }
@@ -3009,7 +3548,14 @@ $("days").addEventListener("scroll", () => {
 /* timeline: a connected line through each day — icon per entry, who logged it, long gaps between feeds.
    Home shows today and yesterday; the full history opens on its own page. Tap an entry to edit it. */
 function tlT(e){ return e.type==="sleep" ? (e.end ? toDate(e.end) : new Date()) : toDate(e.t); }
-const evKey=e=>e.type==="weight"?"meas":e.type;
+function evTags(e){
+  if(e.type==="temp") return isFever(e) ? '<span class="tag hot">Fever</span>' : "";
+  if(e.type!=="solid" || !e.food) return "";
+  const x=(solidFirsts||new Map()).get(e.id); if(!x) return "";
+  return '<span class="tag new">New</span>' + (foodInfo(e.food).a.length ? '<span class="tag al">Allergen</span>' : "");
+}
+let solidFirsts=null;   // event id → true for a food's first taste, rebuilt each render
+const evKey=e=>e.type==="weight"?"meas":e.type==="temp"?"med":e.type;
 function timelineHTML(items, gapOf){
   const groups={};
   items.forEach(it=>{ const k=dayKey(tlT(it)); (groups[k]=groups[k]||[]).push(it); });
@@ -3024,7 +3570,7 @@ function timelineHTML(items, gapOf){
       return `<button class="tl-item k-${evKey(it)}${jl?" just":""}${it.type==="pump"?" pump":""}" role="listitem" data-edit="${it.id}" aria-label="${esc(what)} at ${time}${who?`, by ${esc(who)}`:""}. Tap to edit"${jl?` style="animation-delay:-${now-justLogged.at}ms"`:""}>
         <span class="time num">${time}</span>
         <span class="node" aria-hidden="true">${iconFor(it)}</span>
-        <span class="what">${live?'<span class="live"></span>':""}${esc(what)}${sub?`<small>${esc(sub)}</small>`:""}</span>
+        <span class="what">${live?'<span class="live"></span>':""}${esc(what)}${evTags(it)}${sub?`<small>${esc(sub)}</small>`:""}</span>
         ${who?`<span class="who">${esc(who)}</span>`:"<span></span>"}
       </button>${gap}`;
     }).join("")}</div>`).join("");
@@ -3072,6 +3618,13 @@ function daysHTML(items, gapOf){
     if(trk("sleep")){ const sl=sleepDay(sleeps,k); m.push(`<div class="ds-m${sl.total?"":" none"}">${sq("sleep","Sleep")}<div><b>${sl.total?hm(sl.total):"—"}</b><span>Sleep${sl.naps?` · ${sl.naps} nap${sl.naps>1?"s":""}`:""}</span></div></div>`); }
     if(trk("weight")){ const lm=meas[0]; const txt = lm ? (lm.kg>0 ? `${(+lm.kg).toFixed(2)} kg` : lm.lengthCm>0 ? `${(+lm.lengthCm).toFixed(1)} cm` : lm.hcCm>0 ? `head ${(+lm.hcCm).toFixed(1)} cm` : "") : "";
       m.push(`<div class="ds-m${txt?"":" none"}">${sq("meas","Measure")}<div><b>${txt||"—"}</b><span>${txt?"Measured":"No measurement"}</span></div></div>`); }
+    if(trk("solid")){ const sl=list.filter(e=>e.type==="solid" && e.food); if(sl.length){
+      const fs=[...new Set(sl.map(e=>e.food))], firsts=sl.filter(e=>solidFirsts && solidFirsts.get(e.id)).length;
+      let meals=0, prev=0; [...sl].sort((a,b)=>toDate(a.t)-toDate(b.t)).forEach(e=>{ const t=+toDate(e.t); if(!meals||t-prev>45*60000) meals++; prev=t; });
+      m.unshift(`<div class="ds-m w2">${sq("solid","Solids")}<div><b>${meals} meal${meals>1?"s":""} · ${fs.length} food${fs.length>1?"s":""}</b><span>${esc(fs.slice(0,4).join(", "))}${fs.length>4?"…":""}${firsts?` · ${firsts} new`:""}</span></div></div>`); } }
+    if(trk("med")){ const tp=list.filter(e=>e.type==="temp"), md=list.filter(e=>e.type==="med"); if(tp.length||md.length){
+      const hi=tp.reduce((mx,e)=>!mx||tempF(e)>tempF(mx)?e:mx,null);
+      m.push(`<div class="ds-m w2">${sq("med","Fever")}<div><b>${hi?`High ${fmtTemp(hi)}${isFever(hi)?" · fever":""}`:"No temperature"}</b><span>${tp.length} reading${tp.length===1?"":"s"}${md.length?` · ${md.length} medicine dose${md.length>1?"s":""}: ${esc([...new Set(md.map(e=>e.name))].join(", "))}`:""}</span></div></div>`); } }
     const open=dsOpen.has(k);
     const date=d.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" });
     const name=isToday||k===new Date(Date.now()-864e5).toDateString() ? `${dayLabel(k)}<i>${date}</i>` : date;
@@ -3089,6 +3642,7 @@ $("timeline").addEventListener("click", e=>{
   if(e.target.closest("#dsMore")){ dsLimit+=14; renderTimeline(); }
 });
 function renderTimeline(){
+  solidFirsts=new Map(); solidLog().forEach(x=>{ if(x.first) solidFirsts.set(x.e.id,true); });
   const items=[...events].sort((a,b)=>tlT(b)-tlT(a));
   const feedsDesc=items.filter(e=>e.type==="feed"), gapOf=new Map();
   for(let i=0;i<feedsDesc.length-1;i++) gapOf.set(feedsDesc[i].id, toDate(feedsDesc[i].t)-toDate(feedsDesc[i+1].t));
@@ -3992,7 +4546,7 @@ function weightPc(kg, t){
 }
 /* tile layout: order + size per tile, saved on this phone. Long-press a tile to arrange:
    tap a tile to pick Small / Wide / Large, drag to move, Done to finish. */
-const TILE_KEYS=["feed","sleep","diaper","pump","meas"], TILE_SIZE_DEF={ feed:"w" };
+const TILE_KEYS=["feed","solid","sleep","diaper","pump","meas","med"], TILE_SIZE_DEF={ feed:"w" };
 let tileCfg=(()=>{ try{ const c=JSON.parse(localStorage.getItem("pokie.tiles")||"null"); return c && typeof c==="object" ? { order:Array.isArray(c.order)?c.order:[], size:c.size||{} } : { order:[], size:{} }; }catch(e){ return { order:[], size:{} }; } })();
 let tileEdit=false, tileSel=null;
 function saveTiles(){ try{ localStorage.setItem("pokie.tiles", JSON.stringify(tileCfg)); }catch(e){} }
@@ -4036,7 +4590,8 @@ function renderTiles(feeds, diapers, measures, wAll){
     T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
       ${ic("feed","Feed")}${last?`<span class="ago">${shortAgo(toDate(last.t))} ago</span>`:""}
       <div class="v num">${ml}<small>ml</small></div>${sub?`<div class="s">${sub}</div>`:""}${bar}
-      <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${plus("feed","Log a feed")}</div>`);
+      <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${(()=>{ const bt=bftGet(); if(!bt) return ""; const tot=bftMs(bt,"L")+bftMs(bt,"R");
+        return `<span class="watch bf"><i></i>${bt.side?`Breastfeeding · ${bt.side==="L"?"left":"right"}`:"Timer paused"} <b>${mmss(tot)}</b></span>`; })()}${plus("feed","Log a feed")}</div>`);
   }
   if(trk("sleep")){
     const run=runningSleep(), lastS=events.filter(e=>e.type==="sleep" && e.end).sort((a,b)=>toDate(b.end)-toDate(a.end))[0];
@@ -4090,6 +4645,27 @@ function renderTiles(feeds, diapers, measures, wAll){
       <div class="v num">${lw?(+lw.kg).toFixed(2):"—"}${lw?"<small>kg</small>":""}</div>
       <div class="s">${lw?[...lines, cm.join(" · ")].filter(Boolean).join("<br>"):"No weight logged yet"}</div>${foot(spark,"weight","Log a measurement")}</div>`);
   }
+  if(trk("solid")){
+    const log=solidLog(), today=log.filter(x=>isToday(x.e)), last=log[log.length-1], w=allergenWatch();
+    let meals=0, prev=0; today.forEach(x=>{ const t=+toDate(x.e.t); if(!meals || t-prev>45*60000) meals++; prev=t; });
+    const lastLine = last ? `Last: <b>${esc(last.e.food)}</b>${last.e.qty?` · ${fmtQty(last.e.qty)} ${last.e.unit||"tsp"}`:""}${last.e.rx?` · ${RX_LABEL[last.e.rx]}`:""}` : "Tap + after her first taste";
+    const foodsToday=[...new Set(today.map(x=>x.e.food))];
+    T.solid=(`<div class="tl-t" data-key="solid" style="--k:var(--c-solid)" data-topen="foods" role="button" tabindex="0" aria-label="Solids. Open foods">${ic("solid","Solids")}${last?`<span class="ago">${shortAgo(toDate(last.e.t))}</span>`:""}
+      <div class="v num">${meals}<small>${meals===1?"meal":"meals"}</small></div>
+      <div class="s pad">${lastLine}</div>
+      ${w?`<span class="watch" title="Watching for a reaction"><i></i>${esc(w.food)} · day ${w.day}/3</span>`:""}${foot("","solid","Log solids")}</div>`);
+  }
+  if(trk("med")){
+    const temps=events.filter(e=>e.type==="temp").sort((a,b)=>toDate(b.t)-toDate(a.t)), meds=events.filter(e=>e.type==="med").sort((a,b)=>toDate(b.t)-toDate(a.t));
+    const lt=temps[0], lm=meds[0], recent=lt && now-toDate(lt.t)<48*3600000;
+    const hiToday=temps.filter(isToday).reduce((m,e)=>!m||tempF(e)>tempF(m)?e:m, null);
+    const lines=[];
+    if(lt) lines.push(`${recent?"":"Last "}${fmtTime(toDate(lt.t))}${recent?"":" · "+agoCoarse(toDate(lt.t))+" ago"}${hiToday && hiToday!==lt?` · high ${fmtTemp(hiToday)}`:""}`);
+    if(lm) lines.push(`<b>${esc(lm.name)}</b>${lm.dose?` ${fmtQty(lm.dose)} ${lm.unit||""}`:""} · ${ago(toDate(lm.t))}`);
+    T.med=(`<div class="tl-t" data-key="med" style="--k:var(--c-med)" data-topen="fever" role="button" tabindex="0" aria-label="Fever and medicine. Open fever">${ic("med","Fever")}${lt&&recent&&isFever(lt)?`<span class="ago" style="color:var(--c-med)">fever</span>`:""}
+      <div class="v num${lt&&recent&&isFever(lt)?" hot":""}">${lt&&recent?`${(+lt.deg).toFixed(1)}<small>°${lt.unit==="C"?"C":"F"}</small>`:"—"}</div>
+      <div class="s">${lines.length?lines.join("<br>"):"Temperature or a medicine dose"}</div>${foot("","med","Log fever or medicine")}</div>`);
+  }
   if(tileEdit) return;    // don't rebuild under the finger while arranging
   $("tiles").innerHTML=tileOrder().filter(k=>T[k]).map(k=>T[k]).join("");
   applyTileSizes();
@@ -4103,6 +4679,7 @@ $("tiles").addEventListener("click", e=>{
   const t=e.target.closest("[data-topen]"); if(!t) return;
   const k=t.dataset.topen;
   if(k==="growth"){ if(htabOn("growth")) openHealth("growth"); return; }
+  if(k==="foods"||k==="fever"){ if(htabOn(k)) openHealth(k); return; }
   if(!htabOn("trends")) return;
   openHealth("trends");
   if(k==="sleep"||k==="pump") requestAnimationFrame(()=>{ const el=$(k==="pump"?"pumpWrap":"sleepWrap"); if(el) el.scrollIntoView({block:"start"}); });
@@ -4110,7 +4687,7 @@ $("tiles").addEventListener("click", e=>{
 
 /* arrange mode */
 let lpTimer=null, lpFired=false, lpStart=null, drag=null;
-const SIZE_NAMES={ s:"Small", w:"Wide", l:"Large" }, TILE_NAMES={ feed:"Feed", sleep:"Sleep", diaper:"Diaper", pump:"Pump", meas:"Measure" };
+const SIZE_NAMES={ s:"Small", w:"Wide", l:"Large" }, TILE_NAMES={ feed:"Feed", solid:"Solids", sleep:"Sleep", diaper:"Diaper", pump:"Pump", meas:"Measure", med:"Fever & medicine" };
 function enterTileEdit(key){
   tileEdit=true; $("tiles").classList.add("edit"); $("scroll").classList.add("tiledit"); $("tileDone").hidden=false;
   haptic("select"); A($("tileDone"), { opacity:[0,1], y:[12,0] }, { duration:.2 });

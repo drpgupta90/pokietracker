@@ -55,7 +55,8 @@ self.addEventListener("fetch", (e) => {
     url.origin === location.origin ||
     url.hostname === "www.gstatic.com" ||
     url.hostname === "fonts.googleapis.com" ||
-    url.hostname === "fonts.gstatic.com";
+    url.hostname === "fonts.gstatic.com" ||
+    url.hostname === "cdnjs.cloudflare.com";   // jsPDF for the PDF reports, kept for offline use
 
   if (!cacheable) return;
 

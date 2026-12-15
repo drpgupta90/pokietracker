@@ -724,6 +724,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .live{ background:var(--k); vertical-align:5px; }
 .tl-t .pad{ margin-right:50px; }
 #viewBtn svg{ width:23px; height:23px; }
+#viewBtn[hidden]{ display:none !important; }
 .tl-t{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
 .tl-t.fill{ grid-column:span 2; }
 .tl-t.big{ grid-row:span 2; }
@@ -813,7 +814,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <input id="babyName" class="name" aria-label="Baby's name (tap to edit)" placeholder="Baby" spellcheck="false" />
     <button class="icon-btn sw-btn" id="babySwitch" aria-label="Switch baby or add a baby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <button class="icon-btn hidden" id="getAppBtn" aria-label="Install Pokie on this phone"></button>
-    <button class="icon-btn" id="viewBtn" aria-label="Switch to tile home"></button>
+    <button class="icon-btn" id="viewBtn" aria-label="Switch to tile home" hidden></button>
     <button class="icon-btn" id="nightBtn" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     <button class="icon-btn" id="healthBtn" aria-label="Health: growth, trends, milestones, vaccines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1.2-2.2 1.8 4 1.2-1.8H16"/></svg></button>
     
@@ -3952,7 +3953,7 @@ $("msList").addEventListener("click", ev => {
 
 /* ---------- tile home: an alternate home layout, remembered per phone ----------
    Tiles for the five things you log (each with its own +), then the usual timeline. */
-let homeView = (()=>{ try{ return localStorage.getItem("pokie.view")==="tiles" ? "tiles" : "list"; }catch(e){ return "list"; } })();
+let homeView = "tiles";   // the tile home is the only home now; the list layout and its switch are retired
 function paintView(){
   const t=homeView==="tiles";
   $("app").classList.toggle("tilemode", t); $("tiles").classList.toggle("hidden", !t);

@@ -1,0 +1,55 @@
+# Deploys the server functions (functions/) — runs when functions/ changes on main, or by hand from the Actions tab.
+# Same keyless Google sign-in as deploy.yml.
+#
+# Email forwarding needs two GitHub repository secrets (Settings → Secrets and variables → Actions):
+#   RESEND_API_KEY         a Resend API key with Full access
+#   RESEND_WEBHOOK_SECRET  the signing secret of the Resend webhook (starts with whsec_)
+# When they are present, this copies them into Firebase's Secret Manager before deploying.
+name: Deploy functions
+
+on:
+  push:
+    branches: [main]
+    paths: ["functions/**", ".github/workflows/deploy-functions.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-functions
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  functions:
+    runs-on: ubuntu-latest
+    env:
+      RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+      RESEND_WEBHOOK_SECRET: ${{ secrets.RESEND_WEBHOOK_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: projects/249301475608/locations/global/workloadIdentityPools/github/providers/github-provider
+          service_account: github-deploy@pokie-tracker.iam.gserviceaccount.com
+      - name: Install function dependencies
+        run: npm ci --prefix functions
+      - name: Check the email secrets are in GitHub
+        run: |
+          if [ -z "$RESEND_API_KEY" ] || [ -z "$RESEND_WEBHOOK_SECRET" ]; then
+            echo "::error::Add RESEND_API_KEY and RESEND_WEBHOOK_SECRET under Settings → Secrets and variables → Actions, then re-run this workflow."
+            exit 1
+          fi
+      - name: Copy secrets into Firebase
+        run: |
+          printf %s "$RESEND_API_KEY" > /tmp/k1
+          printf %s "$RESEND_WEBHOOK_SECRET" > /tmp/k2
+          npx --yes firebase-tools@14 functions:secrets:set RESEND_API_KEY --data-file /tmp/k1 --project pokie-tracker --non-interactive --force
+          npx --yes firebase-tools@14 functions:secrets:set RESEND_WEBHOOK_SECRET --data-file /tmp/k2 --project pokie-tracker --non-interactive --force
+          rm -f /tmp/k1 /tmp/k2
+      - name: Deploy functions
+        run: npx --yes firebase-tools@14 deploy --only functions --project pokie-tracker --non-interactive --force

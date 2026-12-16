@@ -72,3 +72,6 @@ exports.purgeDeletedHouseholds = onSchedule(
     }
   }
 );
+
+// forwardInboundEmail: forwards mail sent to hello@pokietracker.in into the Pokie Gmail (see forward-email.js)
+exports.forwardInboundEmail = require("./forward-email").forwardInboundEmail;

@@ -820,6 +820,20 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .mc-icons button{ width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--bg); color:var(--text-2); }
 .mc-icons button svg{ width:22px; height:22px; }
 .mc-icons button[aria-pressed="true"]{ color:var(--m, var(--c-mom)); background:color-mix(in srgb,var(--c-mom) 20%,var(--surface)); box-shadow:inset 0 0 0 1.5px var(--c-mom); }
+
+/* ---------- motion: toggle squash, tab pill glide ---------- */
+.tg::after{ transition:transform .34s cubic-bezier(.34,1.5,.64,1), scale .16s ease; }
+.sw:active .tg::after, .trk:active .tg::after{ scale:1.16 .92; }
+.htabs, .sl-tabs{ position:relative; }
+.htabs button, .sl-tabs button{ position:relative; z-index:1; transition:color .25s; }
+.htabs button[aria-selected="true"], .sl-tabs button[aria-pressed="true"], .sheet .sl-tabs button[aria-pressed="true"]{ background:none !important; box-shadow:none !important; }
+.tpill{ position:absolute; left:0; top:0; z-index:0; border-radius:var(--r-pill); pointer-events:none; will-change:transform,width;
+  transition:transform .42s cubic-bezier(.32,.72,0,1), width .42s cubic-bezier(.32,.72,0,1), background-color .3s; }
+.tpill.now{ transition:none; }
+.htabs .tpill{ background:color-mix(in srgb, var(--tk, var(--accent)) 24%, var(--surface)); }
+.sl-tabs .tpill{ background:var(--surface); box-shadow:0 1px 3px rgba(0,0,0,.15); }
+.sheet .sl-tabs .tpill{ background:color-mix(in srgb, var(--k, var(--accent)) 22%, var(--surface)); box-shadow:none; }
+@media (prefers-reduced-motion: reduce){ .tpill{ transition:none; } .tg::after{ transition:transform .15s; } }
 /* breastfeeding timer */
 .bft{ margin-top:var(--s2); background:var(--bg); border-radius:var(--r-lg); padding:10px; }
 .bft-sides{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -2743,6 +2757,43 @@ qsa("[data-mstep]").forEach(b => holdRepeat(b, first => { const to=Math.max(0,Ma
 qsa("[data-m2]").forEach(b => holdRepeat(b, first => { const id=b.dataset.m2==="L"?"bfMinsL":"bfMinsR"; const to=Math.max(0,Math.min(120,nInt(id)+ +b.dataset.d)); $(id).value= to||""; bfTotal(); updateFeedCta(); if(first) haptic("tick"); }));
 ["bfMins","bfMinsL","bfMinsR"].forEach(id=>$(id).addEventListener("input", ()=>{ syncMinChips(); bfTotal(); updateFeedCta(); }));
 
+
+/* ---------- tab pill glide: one pill per tab bar slides to the selected tab ---------- */
+let pillLast=null;   // where the last pill sat, so moving between Health pages still glides
+function placePill(box, tries=0){
+  const sel=box.querySelector('[aria-selected="true"],[aria-pressed="true"]');
+  let pill=box.querySelector(":scope > .tpill");
+  if(!sel){ if(pill) pill.style.opacity="0"; return; }
+  if(!sel.offsetWidth){ if(tries<12) requestAnimationFrame(()=>placePill(box, tries+1)); return; }
+  const fresh=!pill;
+  if(fresh){ pill=document.createElement("span"); pill.className="tpill now"; pill.setAttribute("aria-hidden","true"); box.prepend(pill);
+    const from = box.classList.contains("htabs") && pillLast ? pillLast : { x:sel.offsetLeft, w:sel.offsetWidth };
+    pill.style.transform=`translate(${from.x}px, ${sel.offsetTop}px)`; pill.style.width=from.w+"px"; pill.style.height=sel.offsetHeight+"px"; void pill.offsetWidth; pill.classList.remove("now"); }
+  pill.style.opacity="1";
+  const tk=getComputedStyle(sel).getPropertyValue("--tk"); if(tk) pill.style.setProperty("--tk", tk.trim());
+  pill.style.transform=`translate(${sel.offsetLeft}px, ${sel.offsetTop}px)`; pill.style.width=sel.offsetWidth+"px"; pill.style.height=sel.offsetHeight+"px";
+  if(box.classList.contains("htabs")) pillLast={ x:sel.offsetLeft, w:sel.offsetWidth };
+}
+const pillObs=new MutationObserver(ms=>{ const boxes=new Set(); ms.forEach(m=>{ const b=(m.target.closest&&m.target.closest(".htabs,.sl-tabs"))||(m.target.matches&&m.target.matches(".htabs,.sl-tabs")&&m.target); if(b) boxes.add(b); }); boxes.forEach(b=>placePill(b)); });
+setTimeout(()=>qsa(".htabs,.sl-tabs").forEach(b=>{ pillObs.observe(b, { subtree:true, childList:true, attributes:true, attributeFilter:["aria-selected","aria-pressed"] }); placePill(b); }), 0);   // after the Health tab bars are built
+addEventListener("resize", ()=>qsa(".htabs,.sl-tabs").forEach(b=>placePill(b)));
+
+/* ---------- toggle squash: the knob stretches as it slides, then settles ---------- */
+function switchKey(el){ if(el.id) return "#"+CSS.escape(el.id); for(const a of el.attributes){ if(a.name.startsWith("data-")) return `[${a.name}="${CSS.escape(a.value)}"]`; } return null; }
+document.addEventListener("click", e=>{
+  const sw=e.target.closest('[role="switch"]'); if(!sw || !sw.querySelector(".tg")) return;
+  const key=switchKey(sw), wasOn=sw.getAttribute("aria-checked")==="true";
+  requestAnimationFrame(()=>{ const el=(key && document.querySelector(key)) || sw, tg=el.querySelector(".tg"); if(!tg || !tg.animate) return;
+    const nowOn=el.getAttribute("aria-checked")==="true"; if(nowOn===wasOn) return;
+    const m=getComputedStyle(tg,"::after").transform, to=(m && m!=="none") ? new DOMMatrix(m).m41 : 0;
+    const travel=tg.offsetWidth-tg.offsetHeight, from = nowOn ? 0 : travel, end = nowOn ? (to||travel) : 0;
+    try{ tg.animate([
+      { transform:`translateX(${from}px)`, scale:"1 1" },
+      { transform:`translateX(${from+(end-from)*.55}px)`, scale:"1.42 .8", offset:.4 },
+      { transform:`translateX(${end+(nowOn?2:-2)}px)`, scale:".94 1.06", offset:.75 },
+      { transform:`translateX(${end}px)`, scale:"1 1" } ], { duration:380, easing:"cubic-bezier(.3,.7,.3,1)", pseudoElement:"::after" }); }catch(x){}
+  });
+}, true);
 /* ---------- breastfeeding timer ----------
    Kept on this phone (survives closing the app). Tap a side to run it, the other side to switch, the same side to pause.
    Done fills side and minutes into the form, with the time set to when the feed started; it clears once logged. */
@@ -3411,7 +3462,23 @@ $("growthBtn").onclick = () => openHealth("growth");
 // day-card lines open their trend
 $("days").addEventListener("click", e=>{ const l=e.target.closest("[data-trend]"); if(l){ openHealth("trends"); requestAnimationFrame(()=>{ const w=$(l.dataset.trend==="pump"?"pumpWrap":"sleepWrap"); if(w) w.scrollIntoView({block:"start"}); }); } });
 // menu
-function menuOpen(on){ $("menuPop").hidden=!on; $("menuBtn").setAttribute("aria-expanded", on); if(on){ haptic("open"); A($("menuPop"), { opacity:[0,1], y:[-6,0] }, { duration:.18 }); } }
+// the menu grows out of the button that opened it, and shrinks back into it
+function menuOrigin(){ const pop=$("menuPop"), b=$("menuBtn").getBoundingClientRect(), r=pop.getBoundingClientRect();
+  pop.style.transformOrigin=`${Math.round(b.left+b.width/2-r.left)}px ${Math.round(b.top+b.height/2-r.top)}px`; }
+let menuAnim=null;
+function menuOpen(on){
+  const pop=$("menuPop"); $("menuBtn").setAttribute("aria-expanded", on);
+  if(menuAnim){ menuAnim.cancel(); menuAnim=null; }
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(on){ pop.hidden=false; haptic("open"); menuOrigin();
+    if(!still && pop.animate){ menuAnim=pop.animate([{ opacity:0, transform:"scale(.6)" },{ opacity:1, transform:"scale(1.02)", offset:.7 },{ opacity:1, transform:"scale(1)" }], { duration:260, easing:"cubic-bezier(.2,.8,.2,1)" });
+      qsa("#menuPop > *").forEach((el,i)=>el.animate([{ opacity:0, transform:"translateY(-4px)" },{ opacity:1, transform:"none" }], { duration:200, delay:40+i*22, easing:"ease-out", fill:"backwards" })); }
+    return; }
+  if(pop.hidden) return;
+  if(still || !pop.animate){ pop.hidden=true; return; }
+  menuOrigin(); menuAnim=pop.animate([{ opacity:1, transform:"scale(1)" },{ opacity:0, transform:"scale(.6)" }], { duration:160, easing:"cubic-bezier(.4,0,1,1)" });
+  menuAnim.onfinish=()=>{ pop.hidden=true; menuAnim=null; };
+}
 $("menuBtn").onclick = e => { e.stopPropagation(); menuOpen($("menuPop").hidden); };
 document.addEventListener("click", e=>{ if(!$("menuPop").hidden && !e.target.closest("#menuPop")) menuOpen(false); });
 $("menuPop").addEventListener("click", e=>{

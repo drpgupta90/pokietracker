@@ -744,6 +744,25 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .sheet .when-v b{ color:var(--k, var(--accent)); }
 .sheet .when-ch, .sheet .when-reset{ color:var(--k, var(--accent)); }
 :root.light .sheet .when-v b{ filter:brightness(.85); }
+
+/* Health and settings pick up the activity colours */
+:root{ --c-ms:#f2d36b; --c-vax:#7ec3f0; } :root.light{ --c-ms:#9a7400; --c-vax:#1f74ad; } :root.night{ --c-ms:#d2b56c; --c-vax:#a9b2d8; }
+#growthPanel{ --accent:var(--c-meas); } #trendsPanel{ --accent:var(--c-feed); } #foodsPanel{ --accent:var(--c-solid); } #feverPanel{ --accent:var(--c-med); }
+#milestonePanel{ --accent:var(--c-ms); } #vaxPanel{ --accent:var(--c-vax); }
+#growthPanel, #trendsPanel, #foodsPanel, #feverPanel, #milestonePanel, #vaxPanel{ --on-accent:var(--k-on); }
+#sleepWrap{ --accent:var(--c-sleep); } #pumpWrap{ --accent:var(--c-pump); }
+.htabs button{ display:inline-flex; align-items:center; justify-content:center; gap:6px; }
+.htabs button::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--tk, var(--accent)); flex:none; }
+.htabs [data-htab="growth"]{ --tk:var(--c-meas); } .htabs [data-htab="trends"]{ --tk:var(--c-feed); } .htabs [data-htab="foods"]{ --tk:var(--c-solid); }
+.htabs [data-htab="fever"]{ --tk:var(--c-med); } .htabs [data-htab="ms"]{ --tk:var(--c-ms); } .htabs [data-htab="vax"]{ --tk:var(--c-vax); }
+.htabs button[aria-selected="true"]{ background:color-mix(in srgb, var(--tk, var(--accent)) 24%, var(--surface)); }
+/* settings: each tracked section and each card heading in its colour */
+.trk[data-trk="feed"]{ --k:var(--c-feed); } .trk[data-trk="diaper"]{ --k:var(--c-diaper); } .trk[data-trk="pump"]{ --k:var(--c-pump); } .trk[data-trk="weight"]{ --k:var(--c-meas); }
+.trk[data-trk="sleep"]{ --k:var(--c-sleep); } .trk[data-trk="ms"]{ --k:var(--c-ms); } .trk[data-trk="vax"]{ --k:var(--c-vax); } .trk[data-trk="solid"]{ --k:var(--c-solid); } .trk[data-trk="med"]{ --k:var(--c-med); }
+.trk .ic{ background:color-mix(in srgb, var(--k, var(--accent)) 18%, var(--surface)); color:var(--k, var(--text)); }
+.trk[aria-checked="true"] .tg{ background:var(--k, var(--accent)); }
+.sec-ic{ display:inline-grid; place-items:center; width:30px; height:30px; border-radius:10px; margin-right:10px; vertical-align:-8px; color:var(--k); background:color-mix(in srgb, var(--k) 18%, var(--surface)); }
+.sec-ic svg{ width:17px; height:17px; }
 /* breastfeeding timer */
 .bft{ margin-top:var(--s2); background:var(--bg); border-radius:var(--r-lg); padding:10px; }
 .bft-sides{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -2960,11 +2979,19 @@ const HTABS=[["growth","Growth","growthPanel"],["trends","Trends","trendsPanel"]
 let hTab="growth";
 try{ const v=localStorage.getItem("pokie.htab"); if(HTABS.some(t=>t[0]===v)) hTab=v; }catch(e){}
 function htabOn(k){ return k==="foods" ? trk("solid") : k==="fever" ? trk("med") : k==="growth" ? trk("weight") : k==="trends" ? (trk("feed")||trk("pump")||trk("sleep")) : k==="ms" ? trk("ms") : trk("vax"); }
+
+// settings cards get a coloured icon by their heading
+(()=>{ const map={ "What you track":["Tiles","var(--c-feed)"], "Your families":["Family","var(--c-pump)"], "People & sharing":["Family","var(--c-diaper)"],
+  "Appearance":["Theme","var(--c-sleep)"], "Account":["Settings","var(--c-vax)"], "Your privacy":["Privacy","var(--c-solid)"], "Your data":["Export","var(--c-ms)"] };
+  if(!PK_ICONS.Tiles) PK_ICONS.Tiles={ s:'<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2"/>', f:'<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/>', d:[16.75,16.75,1.5] };
+  qsa("#settingsPanel .sec > h3:first-child").forEach(h=>{ const t=h.textContent.trim(), m=map[t] || (h.id==="babyDetailsTitle" ? ["Measure","var(--c-meas)"] : null); if(!m || !PK_ICONS[m[0]]) return;
+    h.insertAdjacentHTML("afterbegin", `<span class="sec-ic" style="--k:${m[1]}" aria-hidden="true">${pk(m[0])}</span>`); }); })();
 HTABS.forEach(([,,pid])=>{ $(pid).querySelector(".panel-top").insertAdjacentHTML("afterend", `<div class="htabs" role="tablist" aria-label="Health"></div>`); });
 function paintHTabs(){
   const vis=HTABS.filter(t=>htabOn(t[0]));
   qsa(".htabs").forEach(box=>{ box.style.setProperty("--n", vis.length); box.classList.toggle("hidden", vis.length<2);
-    box.innerHTML=vis.map(([k,l])=>`<button role="tab" data-htab="${k}" aria-selected="${k===hTab}">${l}</button>`).join(""); });
+    box.innerHTML=vis.map(([k,l])=>`<button role="tab" data-htab="${k}" aria-selected="${k===hTab}">${l}</button>`).join("");
+    const on=box.querySelector('[aria-selected="true"]'); if(on) requestAnimationFrame(()=>{ box.scrollLeft=Math.max(0, on.offsetLeft-(box.clientWidth-on.offsetWidth)/2); }); });
 }
 
 /* ---------- Health → Foods ---------- */
@@ -3243,7 +3270,7 @@ qsa("#sexSeg button").forEach(b => b.onclick = () => {
 function syncBabyDetails(){
   if(!household) return;
   const many=babyList().length>1;
-  $("babyDetailsTitle").textContent = many ? `Baby details · ${household.babyName||"Baby"}` : "Baby details";
+  { const h=$("babyDetailsTitle"), ic=h.querySelector(".sec-ic"); h.textContent = many ? `Baby details · ${household.babyName||"Baby"}` : "Baby details"; if(ic) h.prepend(ic); }
   $("removeBaby").classList.toggle("hidden", activeBaby==="main" || !amAdmin());
   $("privName").textContent = many ? "your babies'" : `${(household.babyName||"").trim() || "your baby"}'s`;
   renderPeople();

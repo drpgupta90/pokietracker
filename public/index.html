@@ -764,6 +764,62 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .trk[aria-checked="true"] .tg{ background:var(--k, var(--accent)); }
 .sec-ic{ display:inline-grid; place-items:center; width:30px; height:30px; border-radius:10px; margin-right:10px; vertical-align:-8px; color:var(--k); background:color-mix(in srgb, var(--k) 18%, var(--surface)); }
 .sec-ic svg{ width:17px; height:17px; }
+
+/* ---------- Mommy zone ---------- */
+:root{ --c-mom:#f29cc0; } :root.light{ --c-mom:#c2417a; } :root.night{ --c-mom:#e0a0b4; }
+.mom{ --m:var(--c-mom); margin-top:var(--s3); }
+.mom.hidden{ display:none; }
+.mom-h{ display:flex; align-items:center; justify-content:space-between; margin:0 4px 8px; font-weight:600; font-size:var(--t-15, 15px); }
+.mom-h span{ display:flex; align-items:center; gap:8px; } .mom-h small{ font-weight:500; color:var(--text-2); font-size:12.5px; }
+.mom-h svg{ width:18px; height:18px; color:var(--m); }
+.mom-stack{ position:relative; padding-bottom:12px; }
+.mom-card{ position:relative; z-index:2; border-radius:22px; padding:16px; background:color-mix(in srgb, var(--m) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--m) 30%, transparent); }
+.mom-back{ position:absolute; left:14px; right:14px; bottom:4px; height:24px; border-radius:0 0 20px 20px; background:color-mix(in srgb, var(--m) 10%, var(--surface)); z-index:1; }
+.mom-back.b2{ left:28px; right:28px; bottom:-4px; opacity:.6; }
+.mom-top{ display:flex; gap:12px; align-items:flex-start; }
+.mom-ic{ width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none; color:var(--m); background:color-mix(in srgb, var(--m) 22%, var(--surface)); }
+.mom-ic svg{ width:22px; height:22px; }
+.mom-t{ min-width:0; } .mom-t b{ display:block; font-size:16px; font-weight:700; margin-bottom:4px; }
+.mom-t p{ font-size:13.5px; line-height:1.45; color:var(--text-2); margin:0; overflow-wrap:anywhere; }
+.mom-t p strong{ color:var(--text); font-weight:600; }
+.mom-src{ font-size:11px; color:var(--text-2); margin-top:8px; opacity:.8; }
+.mom-f{ display:flex; align-items:center; justify-content:space-between; margin-top:14px; gap:10px; }
+.mom-dots{ display:flex; gap:5px; } .mom-dots i{ width:7px; height:7px; border-radius:4px; background:color-mix(in srgb, var(--m) 30%, var(--surface)); } .mom-dots i.on{ background:var(--m); width:18px; }
+.mom-btn{ padding:10px 18px; border-radius:var(--r-pill); background:var(--m); color:#2a0f1c; font-weight:700; font-size:var(--t-14); }
+:root.light .mom-btn{ color:#fff; }
+.mom-btn:active{ transform:scale(.96); }
+.mom-done{ border-radius:22px; padding:14px 16px; background:color-mix(in srgb, var(--m) 12%, var(--surface)); display:flex; gap:12px; align-items:center; font-size:var(--t-14); }
+.mom-done b{ display:block; } .mom-done span span{ color:var(--text-2); font-size:var(--t-13); }
+.mom-card.out{ transition:transform .28s cubic-bezier(.4,0,.2,1), opacity .28s; transform:translateX(110%) rotate(4deg); opacity:0; }
+@media (prefers-reduced-motion: reduce){ .mom-card.out{ transition:opacity .15s; transform:none; } }
+/* settings */
+.mz{ --m:var(--c-mom); }
+.mz-head{ display:flex; align-items:center; gap:12px; width:100%; text-align:left; color:var(--text); }
+.mz-head .ic{ width:34px; height:34px; border-radius:10px; display:grid; place-items:center; color:var(--m); background:color-mix(in srgb,var(--m) 20%,var(--surface)); flex:none; }
+.mz-head .ic svg{ width:19px; height:19px; }
+.mz-head .tx{ flex:1; min-width:0; } .mz-head .tx b{ display:block; font-size:var(--t-16); font-weight:700; } .mz-head .tx small{ color:var(--text-2); font-size:13px; }
+.mz .tg{ display:block; } .mz .sw{ background:none; border:0; display:block; }
+.mz .tg.on{ background:var(--m); } .mz .tg.on::after{ transform:translateX(18px); }
+.mz .tg.sm{ width:40px; height:24px; } .mz .tg.sm::after{ width:18px; height:18px; } .mz .tg.sm.on::after{ transform:translateX(16px); }
+.mz-chev{ color:var(--text-2); width:32px; height:32px; display:grid; place-items:center; flex:none; } .mz-chev svg{ width:18px; height:18px; transition:transform .2s; }
+.mz.open .mz-chev svg{ transform:rotate(180deg); }
+.mz-body{ display:none; } .mz.open .mz-body{ display:block; }
+.mz-sub{ font-size:12.5px; font-weight:600; color:var(--text-2); margin:18px 0 6px; display:flex; justify-content:space-between; }
+.mz-row{ display:flex; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); }
+.mz-row .ci{ width:30px; height:30px; border-radius:9px; display:grid; place-items:center; color:var(--m); background:color-mix(in srgb,var(--m) 16%,var(--surface)); flex:none; }
+.mz-row .ci svg{ width:17px; height:17px; }
+.mz-row .t{ flex:1; min-width:0; } .mz-row .t b{ display:block; font-size:var(--t-15, 15px); font-weight:600; } .mz-row .t small{ display:block; font-size:12.5px; color:var(--text-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.mz-row .lock{ font-size:11px; font-weight:700; color:var(--text-2); background:var(--chip); padding:3px 8px; border-radius:var(--r-pill); flex:none; }
+.mz-row .ed{ color:var(--text-2); width:34px; height:34px; display:grid; place-items:center; flex:none; } .mz-row .ed svg{ width:18px; height:18px; }
+.mz-row .sw{ padding:6px 0; flex:none; }
+.mz-add{ margin-top:12px; width:100%; height:46px; border-radius:14px; border:1.5px dashed color-mix(in srgb,var(--m) 55%,transparent); color:var(--m); font-weight:700; background:none; }
+.mz-note{ font-size:12.5px; color:var(--text-2); margin-top:10px; line-height:1.45; }
+#sheet-momcard{ --k:var(--c-mom); }
+#sheet-momcard textarea.field{ min-height:84px; padding-top:12px; resize:none; font:inherit; }
+.mc-icons{ display:flex; flex-wrap:wrap; gap:8px; }
+.mc-icons button{ width:44px; height:44px; border-radius:13px; display:grid; place-items:center; background:var(--bg); color:var(--text-2); }
+.mc-icons button svg{ width:22px; height:22px; }
+.mc-icons button[aria-pressed="true"]{ color:var(--m, var(--c-mom)); background:color-mix(in srgb,var(--c-mom) 20%,var(--surface)); box-shadow:inset 0 0 0 1.5px var(--c-mom); }
 /* breastfeeding timer */
 .bft{ margin-top:var(--s2); background:var(--bg); border-radius:var(--r-lg); padding:10px; }
 .bft-sides{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
@@ -981,6 +1037,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
     <div class="days reveal" id="days" aria-label="Daily summary, swipe for earlier days"></div>
 
+    <section class="mom hidden" id="momZone" aria-label="For you, mama"></section>
     <div class="hx-head" id="hxHead"><h2>History</h2><button class="hx-tog" id="hxTog" type="button"></button></div>
     <div id="timeline"></div>
     <button class="btn btn-secondary btn-block hidden" id="historyBtn" style="margin-top:var(--s2)">Show full history</button>
@@ -1097,6 +1154,23 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="medTime" class="when-in" type="datetime-local" aria-label="Time" /></label>
   <button class="cta" id="medBtn">Log temperature</button>
   <div class="sheet-note">For advice on doses, ask your paediatrician.</div>
+</section>
+
+<!-- MOMMY ZONE CARD SHEET -->
+<section class="sheet" id="sheet-momcard" role="dialog" aria-modal="true" aria-labelledby="mcTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="mcTitle">Add a card</h3>
+  <div class="hint">Shows in Mommy zone once a day, after the default cards.</div>
+  <div class="lbl">Icon</div>
+  <div class="mc-icons" id="mcIcons" role="group" aria-label="Icon"></div>
+  <div class="lbl">Title</div>
+  <input id="mcT" class="field" type="text" maxlength="40" placeholder="e.g. A short walk" />
+  <div class="lbl">Message</div>
+  <textarea id="mcM" class="field" rows="3" maxlength="220" placeholder="e.g. Ten minutes outside, with or without the pram."></textarea>
+  <div class="lbl">Button <span class="opt">optional</span></div>
+  <input id="mcB" class="field" type="text" maxlength="20" placeholder="Done" />
+  <button class="cta" id="mcSave">Add card</button>
+  <button class="btn btn-danger btn-block hidden" id="mcDel" type="button" style="margin-top:var(--s1)">Delete this card</button>
 </section>
 
 <!-- DIAPER SHEET -->
@@ -1426,6 +1500,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <div class="panel" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
   <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="settingsTitle">Settings</h2></div>
   <div class="panel-in">
+    <section class="sec card mz" id="mzCard"></section>
     <section class="sec card" id="trackCard">
       <h3>What you track</h3>
       <div id="trackList"></div>
@@ -1926,9 +2001,111 @@ function watchUser(uid){
     if(!currentUser || currentUser.uid!==uid) return;
     udata = s.exists() ? s.data() : {};
     if(householdId && !leaving && !droppedFams.has(householdId) && !(Array.isArray(udata.households) && udata.households.includes(householdId))) userWrite({ households: arrayUnion(householdId) });
-    paintFams();
+    paintFams(); paintMom(); paintMz();
   }, ()=>{});
 }
+
+/* ============================================================
+   Mommy zone: daily cards for the mother, below the tiles. Saved on her own account (users/{uid}.mom),
+   so it shows only where she turned it on. Four default cards (ICMR-NIN 2020), up to six of her own.
+   Tapping a card's button moves to the next; they all come back the next morning at 8.
+   ============================================================ */
+const MOM_SVG={
+  heart:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.3s-7.8-4.6-7.8-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.8 2.5c0 5.6-7.8 10.2-7.8 10.2z"/></svg>',
+  egg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3.6 0 6.5 5.2 6.5 9.6A6.5 6.5 0 0 1 5.5 12.6C5.5 8.2 8.4 3 12 3z" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="13.5" r="2.6"/></svg>',
+  pill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3.2" y="8.6" width="17.6" height="6.8" rx="3.4" transform="rotate(-40 12 12)" fill="currentColor" fill-opacity=".2"/><path d="m9.4 9.4 5.2 5.2"/></svg>',
+  drop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2c3 3.6 6 7 6 10.4a6 6 0 0 1-12 0c0-3.4 3-6.8 6-10.4z" fill="currentColor" fill-opacity=".2"/><path d="M9.4 14.6a2.6 2.6 0 0 0 2.6 2.6"/></svg>',
+  bowl:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 11.6h16.8a8.4 8.4 0 0 1-16.8 0z" fill="currentColor" fill-opacity=".2"/><path d="M9 20h6"/><path d="M8.4 8.6c0-1.4 1-1.6 1-3M12 8.6c0-1.4 1-1.6 1-3M15.6 8.6c0-1.4 1-1.6 1-3"/></svg>',
+  walk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.6" r="1.8" fill="currentColor"/><path d="m9 21 2.4-6.2 2.6 2.4V21M7.4 11.4l3-3.2 3.4.6 2.2 3.2"/><path d="m11.4 14.8 1-5.6"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor" fill-opacity=".2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.4 6.4 0 0 0 10.5 10.5z" fill="currentColor" fill-opacity=".2"/></svg>',
+  glass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h12l-1.6 16.2a1.6 1.6 0 0 1-1.6 1.3H9.2a1.6 1.6 0 0 1-1.6-1.3z"/><path d="M6.7 10h10.6l-.9 9.7a1.6 1.6 0 0 1-1.6 1.3H9.2a1.6 1.6 0 0 1-1.6-1.3z" fill="currentColor" fill-opacity=".2" stroke="none"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor" fill-opacity=".2"/></svg>',
+};
+const MOM_PICK=["walk","sun","moon","drop","glass","heart","bowl","spark","pill","egg"];
+const PEN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+function momDefaults(){
+  const name=(household && household.babyName) || "your baby", dob=babyDob();
+  const late = dob && (Date.now()-dob)/864e5 > 6*30.4375;   // breastfeeding past 6 months: ICMR's 7–12 month figures
+  return [
+    { id:"protein", name:"Protein", icon:"egg", title:"Protein, mama?", msg:`While you're breastfeeding, your body needs about <strong>${late?13:17} g more protein a day</strong> than before. A katori of dal, curd, paneer, an egg or a glass of milk with each meal gets you there.`, btn:"Yes, I'm on it", src:`ICMR-NIN 2020: +${late?"13.2":"16.9"} g a day ${late?"from 7 to 12 months":"for the first 6 months"}`, sum:`~${late?13:17} g more protein a day while breastfeeding` },
+    { id:"calcium", name:"Calcium", icon:"pill", title:"Your calcium today", msg:`If your doctor has started you on calcium, this is your gentle nudge to take it. You're giving ${esc(name)} a lot of yours right now.`, btn:"Taken", sum:"A nudge to take calcium, if your doctor advised it" },
+    { id:"iron", name:"Iron", icon:"drop", title:"And your iron", msg:"If iron tablets are part of your plan, take today's dose too. Keep it apart from tea and your calcium, and a little lemon or amla with it helps.", btn:"Taken", sum:"A nudge to take iron, if your doctor advised it" },
+    { id:"calories", name:"Eat a little more", icon:"bowl", title:"Eat a little more, for you", msg:`Feeding ${esc(name)} takes about <strong>${late?520:600} extra calories a day</strong>${late?" at this stage":" in the first 6 months"}. Regular meals, a few healthy snacks and plenty of water keep you going.`, btn:"Will do", src:`ICMR-NIN 2020: +600 kcal a day for 0–6 months, +520 for 7–12 months`, sum:`~${late?520:600} extra calories a day while breastfeeding` },
+  ];
+}
+function momCfg(){ const m=(udata && udata.mom) || {}; return { on:m.on!==false, off:Array.isArray(m.off)?m.off:[], custom:Array.isArray(m.custom)?m.custom.slice(0,6):[] }; }
+function momSave(c){ udata=Object.assign({}, udata||{}, { mom:c }); userWrite({ mom:c }); paintMom(); paintMz(); }
+function momCards(){ const c=momCfg(); return [...momDefaults(), ...c.custom.map(x=>Object.assign({ custom:true }, x))].filter(x=>!c.off.includes(x.id)); }
+// the day turns over at 8 in the morning
+function momDay(){ const d=new Date(Date.now()-8*3600000); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+function momDone(){ try{ const o=JSON.parse(localStorage.getItem("pokie.momdone")||"null"); return o && o.day===momDay() ? o.ids : []; }catch(e){ return []; } }
+function momMark(id){ const ids=[...new Set([...momDone(), id])]; try{ localStorage.setItem("pokie.momdone", JSON.stringify({ day:momDay(), ids })); }catch(e){} }
+function paintMom(){
+  const el=$("momZone"); if(!el) return;
+  const c=momCfg(), cards=momCards();
+  if(!c.on || !cards.length || !household){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  const done=momDone(), left=cards.filter(x=>!done.includes(x.id)), idx=cards.length-left.length, cur=left[0];
+  el.classList.remove("hidden");
+  let body;
+  if(!cur) body=`<div class="mom-done"><span class="mom-ic">${MOM_SVG.heart}</span><span><b>All done for today</b><span>See you tomorrow morning. Look after yourself too.</span></span></div>`;
+  else body=`<div class="mom-stack"><div class="mom-card" id="momCard"><div class="mom-top"><span class="mom-ic">${MOM_SVG[cur.icon]||MOM_SVG.heart}</span><div class="mom-t"><b>${cur.custom?esc(cur.title):cur.title}</b><p>${cur.custom?esc(cur.msg):cur.msg}</p>${cur.src?`<div class="mom-src">${cur.src}</div>`:""}</div></div>
+      <div class="mom-f"><span class="mom-dots" aria-hidden="true">${cards.map((x,i)=>`<i class="${i===idx?"on":""}"></i>`).join("")}</span><button class="mom-btn" type="button" data-momok="${esc(cur.id)}">${esc(cur.btn||"Done")}</button></div></div>
+      ${left.length>1?'<div class="mom-back"></div>':""}${left.length>2?'<div class="mom-back b2"></div>':""}</div>`;
+  el.innerHTML=`<div class="mom-h"><span>${MOM_SVG.heart}For you, mama</span><small>${cur?`${idx+1} of ${cards.length} today`:""}</small></div>${body}`;
+}
+$("momZone").addEventListener("click", e=>{
+  const b=e.target.closest("[data-momok]"); if(!b) return;
+  haptic("success"); momMark(b.dataset.momok);
+  const card=$("momCard"); if(card){ card.classList.add("out"); setTimeout(paintMom, 260); } else paintMom();
+});
+// a new morning brings the cards back without a reload
+setInterval(()=>{ const d=momDay(); if(paintMom.day!==d){ paintMom.day=d; paintMom(); } }, 60000); paintMom.day=momDay();
+
+/* settings section */
+let mzOpen=false;
+function paintMz(){
+  const box=$("mzCard"); if(!box) return; const c=momCfg(), all=momCards().length, tot=momDefaults().length+c.custom.length;
+  box.classList.toggle("open", mzOpen && c.on);
+  const row=(x,def)=>{ const on=!c.off.includes(x.id);
+    return `<div class="mz-row"><span class="ci">${MOM_SVG[x.icon]||MOM_SVG.heart}</span><span class="t"><b>${def?x.name:esc(x.title)}</b><small>${def?x.sum:esc(x.msg)}</small></span>
+      ${def?'<span class="lock">Default</span>':`<button class="ed" type="button" data-mzedit="${esc(x.id)}" aria-label="Edit ${esc(x.title)}">${PEN_SVG}</button>`}
+      <button class="sw" type="button" role="switch" aria-checked="${on}" data-mzcard="${esc(x.id)}" aria-label="${esc(def?x.sum:x.title)}"><span class="tg sm ${on?"on":""}"></span></button></div>`; };
+  box.innerHTML=`<div class="mz-head"><span class="ic">${MOM_SVG.heart}</span><span class="tx"><b>Mommy zone</b><small>${c.on?`On · ${all} of ${tot} cards each day`:"Off · daily cards for the mother"}</small></span>
+      <button class="sw" type="button" role="switch" aria-checked="${c.on}" id="mzOn" aria-label="Mommy zone"><span class="tg ${c.on?"on":""}"></span></button>
+      ${c.on?`<button class="mz-chev" type="button" id="mzChev" aria-expanded="${mzOpen}" aria-label="${mzOpen?"Hide":"Show"} cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>`:""}</div>
+    <div class="mz-body"><div class="mz-sub"><span>Default cards</span></div>${momDefaults().map(x=>row(x,true)).join("")}
+      <div class="mz-sub" style="margin-top:20px"><span>Your cards</span><span>${c.custom.length} of 6</span></div>${c.custom.map(x=>row(x,false)).join("")}
+      ${c.custom.length<6?'<button class="mz-add" type="button" id="mzAdd">+ Add a card</button>':""}
+      <div class="mz-note">Turn off a card to stop seeing it. The default cards follow ICMR-NIN 2020 and can't be edited. Tap a card's button on the home screen to move on; they come back each morning at 8. Saved to your account, so it shows only where you're signed in.</div></div>`;
+}
+$("mzCard").addEventListener("click", e=>{
+  if(e.target.closest("#mzOn")){ const c=momCfg(); c.on=!c.on; if(c.on) mzOpen=true; haptic("select"); momSave(c); return; }
+  if(e.target.closest("#mzChev")){ mzOpen=!mzOpen; paintMz(); return; }
+  const sw=e.target.closest("[data-mzcard]"); if(sw){ const c=momCfg(), id=sw.dataset.mzcard; c.off = c.off.includes(id) ? c.off.filter(x=>x!==id) : [...c.off, id]; haptic("select"); momSave(c); return; }
+  const ed=e.target.closest("[data-mzedit]"); if(ed){ openMomCard(ed.dataset.mzedit); return; }
+  if(e.target.closest("#mzAdd")) openMomCard(null);
+});
+let mcEditing=null, mcIcon="walk";
+function openMomCard(id){
+  const x = id ? momCfg().custom.find(c=>c.id===id) : null; mcEditing = x ? id : null;
+  mcIcon = x ? x.icon : "walk";
+  $("mcTitle").textContent = x ? "Edit card" : "Add a card"; $("mcSave").textContent = x ? "Save card" : "Add card";
+  $("mcT").value = x ? x.title : ""; $("mcM").value = x ? x.msg : ""; $("mcB").value = x ? (x.btn||"") : "";
+  $("mcDel").classList.toggle("hidden", !x);
+  paintMcIcons(); openSheet("momcard");
+}
+function paintMcIcons(){ $("mcIcons").innerHTML=MOM_PICK.map(k=>`<button type="button" data-mci="${k}" aria-pressed="${k===mcIcon}" aria-label="${k}">${MOM_SVG[k]}</button>`).join(""); }
+$("mcIcons").addEventListener("click", e=>{ const b=e.target.closest("[data-mci]"); if(!b) return; mcIcon=b.dataset.mci; haptic("select"); paintMcIcons(); });
+$("mcSave").onclick=()=>{
+  const t=$("mcT").value.trim(), m=$("mcM").value.trim(), bt=$("mcB").value.trim();
+  if(!t) return shakeField($("mcT")); if(!m) return shakeField($("mcM"));
+  const c=momCfg();
+  if(mcEditing) c.custom=c.custom.map(x=>x.id===mcEditing ? { id:x.id, icon:mcIcon, title:t, msg:m, btn:bt||"Done" } : x);
+  else { if(c.custom.length>=6) return; c.custom.push({ id:"c"+Date.now().toString(36), icon:mcIcon, title:t, msg:m, btn:bt||"Done" }); }
+  closeSheet(); momSave(c); showToast(mcEditing?"Card saved":"Card added to Mommy zone");
+};
+$("mcDel").onclick=()=>{ if(!mcEditing) return; const c=momCfg(); c.custom=c.custom.filter(x=>x.id!==mcEditing); c.off=c.off.filter(x=>x!==mcEditing); closeSheet(); momSave(c); showToast("Card deleted"); };
 function userWrite(o){ return setDoc(doc(db,"users",currentUser.uid), o, { merge:true }).catch(()=>{}); }
 function famIds(){
   const L=(udata && Array.isArray(udata.households)) ? [...udata.households] : [];
@@ -4833,6 +5010,7 @@ function render(){
   const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
   buildDayCards(feeds, diapers, wAll);
   renderTiles(feeds, diapers, measures, wAll);
+  paintMom();
   renderTimeline();
   renderWeight(weights);
   renderWeightChart(weights);

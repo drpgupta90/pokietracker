@@ -2034,6 +2034,9 @@ function momDefaults(){
     { id:"calories", name:"Eat a little more", icon:"bowl", title:"Eat a little more, for you", msg:`Feeding ${esc(name)} takes about <strong>${late?520:600} extra calories a day</strong>${late?" at this stage":" in the first 6 months"}. Regular meals, a few healthy snacks and plenty of water keep you going.`, btn:"Will do", src:`ICMR-NIN 2020: +600 kcal a day for 0–6 months, +520 for 7–12 months`, sum:`~${late?520:600} extra calories a day while breastfeeding` },
   ];
 }
+// an admin picks who in the family sees Mommy zone (household.momFor); each of them can still turn it off for themselves
+function momFor(){ return (householdRaw && Array.isArray(householdRaw.momFor)) ? householdRaw.momFor : []; }
+function momMine(){ return !!(currentUser && momFor().includes(currentUser.uid)); }
 function momCfg(){ const m=(udata && udata.mom) || {}; return { on:m.on!==false, off:Array.isArray(m.off)?m.off:[], custom:Array.isArray(m.custom)?m.custom.slice(0,6):[] }; }
 function momSave(c){ udata=Object.assign({}, udata||{}, { mom:c }); userWrite({ mom:c }); paintMom(); paintMz(); }
 function momCards(){ const c=momCfg(); return [...momDefaults(), ...c.custom.map(x=>Object.assign({ custom:true }, x))].filter(x=>!c.off.includes(x.id)); }
@@ -2044,7 +2047,7 @@ function momMark(id){ const ids=[...new Set([...momDone(), id])]; try{ localStor
 function paintMom(){
   const el=$("momZone"); if(!el) return;
   const c=momCfg(), cards=momCards();
-  if(!c.on || !cards.length || !household){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  if(!momMine() || !c.on || !cards.length || !household){ el.classList.add("hidden"); el.innerHTML=""; return; }
   const done=momDone(), left=cards.filter(x=>!done.includes(x.id)), idx=cards.length-left.length, cur=left[0];
   el.classList.remove("hidden");
   let body;
@@ -2066,15 +2069,29 @@ setInterval(()=>{ const d=momDay(); if(paintMom.day!==d){ paintMom.day=d; paintM
 let mzOpen=false;
 function paintMz(){
   const box=$("mzCard"); if(!box) return; const c=momCfg(), all=momCards().length, tot=momDefaults().length+c.custom.length;
-  box.classList.toggle("open", mzOpen && c.on);
+  const admin=amAdmin(), mine=momMine();
+  box.classList.toggle("hidden", !household || (!admin && !mine));
+  if(!household) return;
+  box.classList.toggle("open", mzOpen && (admin || (mine && c.on)));
+  const members=(householdRaw.members||[]), names=householdRaw.names||{}, pickedN=momFor().filter(u=>members.includes(u)).length;
+  const who = admin ? `<div class="mz-sub"><span>Who sees it</span><span>${pickedN?`${pickedN} picked`:"No one yet"}</span></div>
+      ${members.map(u=>{ const on=momFor().includes(u), nm=(names[u]||"Member")+(currentUser&&u===currentUser.uid?" (you)":"");
+        return `<div class="mz-row"><span class="ci">${MOM_SVG.heart}</span><span class="t"><b>${esc(nm)}</b><small>${on?"Sees Mommy zone":"Doesn't see it"}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" data-mzwho="${esc(u)}" aria-label="Mommy zone for ${esc(nm)}"><span class="tg sm ${on?"on":""}"></span></button></div>`; }).join("")}
+      <div class="mz-note" style="margin-top:6px">Only admins can change this. Usually it's just the mother.</div>` : "";
+  if(!mine){
+    box.innerHTML=`<div class="mz-head"><span class="ic">${MOM_SVG.heart}</span><span class="tx"><b>Mommy zone</b><small>${pickedN?`On for ${pickedN} ${pickedN===1?"person":"people"} in this family`:"Daily cards for the mother. Pick who sees them"}</small></span>
+      <button class="mz-chev" type="button" id="mzChev" aria-expanded="${mzOpen}" aria-label="${mzOpen?"Hide":"Show"} who sees it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+      <div class="mz-body">${who}</div>`;
+    return;
+  }
   const row=(x,def)=>{ const on=!c.off.includes(x.id);
     return `<div class="mz-row"><span class="ci">${MOM_SVG[x.icon]||MOM_SVG.heart}</span><span class="t"><b>${def?x.name:esc(x.title)}</b><small>${def?x.sum:esc(x.msg)}</small></span>
       ${def?'<span class="lock">Default</span>':`<button class="ed" type="button" data-mzedit="${esc(x.id)}" aria-label="Edit ${esc(x.title)}">${PEN_SVG}</button>`}
       <button class="sw" type="button" role="switch" aria-checked="${on}" data-mzcard="${esc(x.id)}" aria-label="${esc(def?x.sum:x.title)}"><span class="tg sm ${on?"on":""}"></span></button></div>`; };
   box.innerHTML=`<div class="mz-head"><span class="ic">${MOM_SVG.heart}</span><span class="tx"><b>Mommy zone</b><small>${c.on?`On · ${all} of ${tot} cards each day`:"Off · daily cards for the mother"}</small></span>
       <button class="sw" type="button" role="switch" aria-checked="${c.on}" id="mzOn" aria-label="Mommy zone"><span class="tg ${c.on?"on":""}"></span></button>
-      ${c.on?`<button class="mz-chev" type="button" id="mzChev" aria-expanded="${mzOpen}" aria-label="${mzOpen?"Hide":"Show"} cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>`:""}</div>
-    <div class="mz-body"><div class="mz-sub"><span>Default cards</span></div>${momDefaults().map(x=>row(x,true)).join("")}
+      ${(c.on||admin)?`<button class="mz-chev" type="button" id="mzChev" aria-expanded="${mzOpen}" aria-label="${mzOpen?"Hide":"Show"} cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>`:""}</div>
+    <div class="mz-body">${who}<div class="mz-sub"${admin?' style="margin-top:20px"':""}><span>Default cards</span></div>${momDefaults().map(x=>row(x,true)).join("")}
       <div class="mz-sub" style="margin-top:20px"><span>Your cards</span><span>${c.custom.length} of 6</span></div>${c.custom.map(x=>row(x,false)).join("")}
       ${c.custom.length<6?'<button class="mz-add" type="button" id="mzAdd">+ Add a card</button>':""}
       <div class="mz-note">Turn off a card to stop seeing it. The default cards follow ICMR-NIN 2020 and can't be edited. Tap a card's button on the home screen to move on; they come back each morning at 8. Saved to your account, so it shows only where you're signed in.</div></div>`;
@@ -2082,6 +2099,9 @@ function paintMz(){
 $("mzCard").addEventListener("click", e=>{
   if(e.target.closest("#mzOn")){ const c=momCfg(); c.on=!c.on; if(c.on) mzOpen=true; haptic("select"); momSave(c); return; }
   if(e.target.closest("#mzChev")){ mzOpen=!mzOpen; paintMz(); return; }
+  const wh=e.target.closest("[data-mzwho]"); if(wh){ if(!amAdmin()) return; const u=wh.dataset.mzwho, cur=momFor(), next=cur.includes(u)?cur.filter(x=>x!==u):[...cur,u];
+    householdRaw.momFor=next; haptic("select"); paintMz(); paintMom();
+    updateDoc(doc(db,"households",householdId), { momFor:next }).catch(()=>{ showToast("Only an admin can change this"); }); return; }
   const sw=e.target.closest("[data-mzcard]"); if(sw){ const c=momCfg(), id=sw.dataset.mzcard; c.off = c.off.includes(id) ? c.off.filter(x=>x!==id) : [...c.off, id]; haptic("select"); momSave(c); return; }
   const ed=e.target.closest("[data-mzedit]"); if(ed){ openMomCard(ed.dataset.mzedit); return; }
   if(e.target.closest("#mzAdd")) openMomCard(null);
@@ -5010,7 +5030,7 @@ function render(){
   const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
   buildDayCards(feeds, diapers, wAll);
   renderTiles(feeds, diapers, measures, wAll);
-  paintMom();
+  paintMom(); paintMz();
   renderTimeline();
   renderWeight(weights);
   renderWeightChart(weights);

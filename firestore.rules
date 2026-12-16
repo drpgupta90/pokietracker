@@ -100,7 +100,7 @@ service cloud.firestore {
       }
       // admin-only fields
       function adminFieldsOk() {
-        return !changed().hasAny(['inviteCode', 'track']) || amAdmin();
+        return !changed().hasAny(['inviteCode', 'track', 'momFor']) || amAdmin();
       }
       // legacy households: the first open writes admins = members
       function migrationOk() {

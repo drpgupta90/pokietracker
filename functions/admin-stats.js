@@ -25,7 +25,7 @@ exports.adminStats = onCall({ region: "asia-south1", memory: "512MiB", timeoutSe
   const tok = req.auth && req.auth.token;
   if (!tok || !tok.email_verified || canon(tok.email) !== canon(OWNER)) throw new HttpsError("not-found", "Not found");
 
-  try { return await compute(); }
+  try { return await compute(req.auth.uid, !!(req.data && req.data.excludeMine)); }
   catch (e) {
     console.error("adminStats failed", e);
     // owner only reaches here, so it's safe to say what went wrong
@@ -33,10 +33,20 @@ exports.adminStats = onCall({ region: "asia-south1", memory: "512MiB", timeoutSe
   }
 });
 
-async function compute() {
+async function compute(me, excludeMine) {
   const db = getFirestore();
   const now = Date.now(), weekAgo = now - 7 * DAY;
 
+  // families and babies; entries from the last 14 days for activity
+  let homes;
+  try { homes = await db.collection("households").get(); }
+  catch (e) { e.message = "reading families (Firestore): " + e.message; throw e; }
+  // "exclude my family": drop every family the owner belongs to, and everyone in those families
+  const skipHome = new Set(), skipUser = new Set();
+  if (excludeMine) for (const h of homes.docs) {
+    const d = h.data(), mem = [...(d.members || []), ...(d.admins || []), ...Object.keys(d.names || {})];
+    if (mem.includes(me)) { skipHome.add(h.id); mem.forEach((u) => skipUser.add(u)); }
+  }
   // users: every Google account that has signed in
   let users = 0, usersWeek = 0, pageToken;
   do {
@@ -44,16 +54,13 @@ async function compute() {
     try { r = await getAuth().listUsers(1000, pageToken); }
     catch (e) { e.message = "listing sign-ins (Firebase Auth): " + e.message; throw e; }
     for (const u of r.users) {
+      if (skipUser.has(u.uid)) continue;
       users++;
       if (Date.parse(u.metadata.creationTime) >= weekAgo) usersWeek++;
     }
     pageToken = r.pageToken;
   } while (pageToken);
 
-  // families and babies; entries from the last 14 days for activity
-  let homes;
-  try { homes = await db.collection("households").get(); }
-  catch (e) { e.message = "reading families (Firestore): " + e.message; throw e; }
   let families = 0, familiesWeek = 0, babies = 0, multi = 0;
   const lastBy = new Map();                  // uid → latest entry time (ms)
   const perDay = new Map();                  // IST day → Set(uid)
@@ -62,6 +69,7 @@ async function compute() {
   const since = Timestamp.fromMillis(now - 14 * DAY);
 
   await Promise.all(homes.docs.map(async (h) => {
+    if (skipHome.has(h.id)) return;
     const d = h.data();
     if (d.deletion && d.deletion.deleteAt && d.deletion.deleteAt.toMillis() < now) return;
     families++;
@@ -73,7 +81,7 @@ async function compute() {
     for (const e of ev.docs) {
       const x = e.data(), t = x.t && x.t.toMillis ? x.t.toMillis() : 0;
       if (!t || t > now + H) continue;
-      const who = x.createdBy;
+      const who = skipUser.has(x.createdBy) ? null : x.createdBy;
       if (who && (!lastBy.has(who) || lastBy.get(who) < t)) lastBy.set(who, t);
       if (who) { const k = istDay(t); if (!perDay.has(k)) perDay.set(k, new Set()); perDay.get(k).add(who); }
       if (t >= now - DAY) e24++; else if (t >= now - 2 * DAY) ePrev24++;
@@ -87,5 +95,5 @@ async function compute() {
   const today = istDay(now), days = [];
   for (let k = today - 13; k <= today; k++) days.push({ day: k * DAY - IST, users: perDay.has(k) ? perDay.get(k).size : 0 });
 
-  return { at: now, users, usersWeek, active, families, familiesWeek, babies, multi, e24, ePrev24, types7, days };
+  return { at: now, excluded: excludeMine ? skipHome.size : 0, users, usersWeek, active, families, familiesWeek, babies, multi, e24, ePrev24, types7, days };
 }

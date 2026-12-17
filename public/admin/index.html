@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Page Not Found</title>
+<script>
+  /* same theme as the app (saved per phone), applied before first paint */
+  try{ var t=localStorage.getItem("pokie.theme")||(localStorage.getItem("pokie.night")==="1"?"night":"auto");
+       if(t==="auto") t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";
+       if(t!=="dark") document.documentElement.classList.add(t); }catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{ --bg:#15121b; --surface:#221e2a; --text:#f2edf7; --text-2:#aca4ba; --line:#332e3d; --accent:#f4c07a;
+  --c-feed:#f4c07a; --c-sleep:#a7b2ff; --c-diaper:#6fd3c1; --c-pump:#c9a7f0; --c-meas:#f59aa8; --c-solid:#c8dc6a; --c-med:#f07c7c; --c-vax:#7ec3f0; --c-mom:#f29cc0;
+  --f-display:"Fraunces", Georgia, serif; --f-body:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+:root.light{ --bg:#f3f6fa; --surface:#ffffff; --text:#1b2433; --text-2:#5d6879; --line:#e2e8f0; --accent:#56708c;
+  --c-feed:#b7791f; --c-sleep:#4f5fd6; --c-diaper:#178f7c; --c-pump:#7a5aa6; --c-meas:#c2415d; --c-solid:#6b8a12; --c-med:#c93636; --c-vax:#1f74ad; --c-mom:#c2417a; }
+:root.night{ --bg:#0c0807; --surface:#1a1110; --text:#ecc9b4; --text-2:#b08876; --line:#2a1c19; --accent:#e0915e;
+  --c-feed:#e0915e; --c-sleep:#b49a8c; --c-diaper:#b8a06e; --c-pump:#d6a3b8; --c-meas:#9cb8c8; --c-solid:#a7c46d; --c-med:#e08a7a; --c-vax:#a9b2d8; --c-mom:#e0a0b4; }
+*{ box-sizing:border-box; margin:0; }
+html,body{ min-height:100%; }
+body{ background:var(--bg); color:var(--text); font-family:var(--f-body); font-size:16px; line-height:1.45; -webkit-tap-highlight-color:transparent; }
+.hidden{ display:none !important; }
+
+/* the plain 404 everyone else sees — identical to the site's own 404 page */
+body.nf{ background:#ECEFF1; color:rgba(0,0,0,0.87); font-family:Roboto, Helvetica, Arial, sans-serif; }
+#nf{ background:white; max-width:360px; margin:100px auto 16px; padding:32px 24px 16px; border-radius:3px; box-shadow:0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+#nf h3{ color:#888; font-weight:normal; font-size:16px; margin:16px 0 12px; }
+#nf h2{ color:#ffa100; font-weight:bold; font-size:16px; margin:0 0 8px; }
+#nf h1{ font-size:22px; font-weight:300; color:rgba(0,0,0,0.6); margin:0 0 16px; }
+#nf p{ line-height:140%; margin:16px 0 24px; font-size:14px; }
+#nf a{ display:block; text-align:center; background:#039be5; text-transform:uppercase; text-decoration:none; color:white; padding:16px; border-radius:4px; box-shadow:0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24); }
+@media (max-width:600px){ body.nf, body.nf #nf{ margin-top:0; background:white; box-shadow:none; } body.nf{ border-top:16px solid #ffa100; } }
+
+/* admin */
+.wrap{ max-width:560px; margin:0 auto; padding:0 16px calc(28px + env(safe-area-inset-bottom)); }
+.top{ display:flex; align-items:center; justify-content:space-between; padding:14px 16px 12px; margin:0 -16px 14px; border-bottom:1px solid var(--line); padding-top:calc(14px + env(safe-area-inset-top)); }
+.logo{ font:700 22px var(--f-display); } .logo i{ color:var(--accent); font-style:normal; } .logo small{ font:600 15px var(--f-body); color:var(--text-2); margin-left:6px; }
+.who{ font-size:12px; color:var(--text-2); text-align:right; line-height:1.3; }
+.upd{ display:flex; justify-content:space-between; align-items:center; color:var(--text-2); font-size:13px; margin-bottom:10px; min-height:36px; }
+.upd button{ font:600 14px var(--f-body); color:var(--c-vax); background:none; border:0; padding:8px 4px; cursor:pointer; }
+.upd button[disabled]{ opacity:.5; }
+.hero{ border-radius:22px; padding:16px; background:color-mix(in srgb, var(--c-diaper) 15%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-diaper) 30%, transparent); }
+.hero small{ color:var(--text-2); font-size:13px; display:block; }
+.hero .n{ font:700 48px/1.05 var(--f-display); margin:6px 0 4px; font-variant-numeric:tabular-nums lining-nums; }
+.hero .n em{ font:600 16px var(--f-body); color:var(--text-2); font-style:normal; margin-left:8px; }
+.dot{ display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--c-diaper); margin-right:8px; vertical-align:1px; box-shadow:0 0 0 4px color-mix(in srgb, var(--c-diaper) 25%, transparent); }
+.grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.st{ background:var(--surface); border-radius:18px; padding:12px 14px; box-shadow:0 0 0 1px var(--line); }
+.st small{ color:var(--text-2); font-size:12.5px; display:flex; align-items:center; gap:6px; }
+.st small i{ width:8px; height:8px; border-radius:3px; background:var(--k); flex:none; }
+.st .n{ font:700 30px var(--f-display); margin-top:2px; font-variant-numeric:tabular-nums lining-nums; }
+.st .d{ font-size:12.5px; color:var(--text-2); } .st .d.up{ color:var(--c-diaper); } .st .d.dn{ color:var(--c-meas); }
+h3{ font-size:14px; margin:20px 2px 8px; color:var(--text-2); font-weight:600; }
+.card{ background:var(--surface); border-radius:18px; padding:12px 14px; box-shadow:0 0 0 1px var(--line); }
+.bars{ display:flex; align-items:flex-end; gap:5px; height:110px; }
+.bars div{ flex:1; position:relative; border-radius:6px 6px 3px 3px; min-height:3px; background:color-mix(in srgb, var(--c-diaper) 55%, transparent); }
+.bars div.today{ background:var(--c-diaper); }
+.bars div b{ position:absolute; left:50%; bottom:100%; transform:translate(-50%,-2px); font-size:10.5px; font-weight:600; color:var(--text-2); }
+.xl{ display:flex; justify-content:space-between; font-size:11.5px; color:var(--text-2); margin-top:6px; }
+.mx{ display:flex; align-items:center; gap:10px; margin:8px 0; font-size:14px; }
+.mx b{ width:72px; font-weight:500; flex:none; } .mx .tr{ flex:1; height:8px; border-radius:4px; background:color-mix(in srgb, var(--text) 8%, transparent); overflow:hidden; }
+.mx .tr i{ display:block; height:100%; background:var(--k); border-radius:4px; } .mx span{ width:52px; text-align:right; color:var(--text-2); font-variant-numeric:tabular-nums; }
+.note{ font-size:12.5px; color:var(--text-2); margin:16px 2px 0; }
+.err{ color:var(--c-med); font-size:14px; margin-top:12px; }
+.sk{ opacity:.35; }
+</style>
+</head>
+<body>
+<!-- nothing shows until we know who is looking: the owner gets stats, everyone else the 404 -->
+<div id="nf" class="hidden">
+  <h2>404</h2>
+  <h1>Page Not Found</h1>
+  <p>The specified file was not found on this website. Please check the URL for mistakes and try again.</p>
+  <h3>Why am I seeing this?</h3>
+  <p>This page was generated by the Firebase Command-Line Interface. To modify it, edit the <code>404.html</code> file in your project's configured <code>public</code> directory.</p>
+</div>
+
+<div id="adm" class="wrap hidden">
+  <header class="top"><div class="logo">Pokie<i>.</i><small>admin</small></div><div class="who" id="who"></div></header>
+  <div class="upd"><span id="upd">Loading…</span><button id="refresh" type="button">↻ Refresh</button></div>
+  <div class="hero"><small><span class="dot"></span>Active users · last 48 hours</small>
+    <div class="n"><span id="active">–</span><em id="ofUsers"></em></div>
+    <small>Anyone whose latest entry, of any kind, is within the last 48 hours</small></div>
+  <div class="grid">
+    <div class="st" style="--k:var(--c-vax)"><small><i></i>Users</small><div class="n" id="users">–</div><div class="d up" id="usersD"></div></div>
+    <div class="st" style="--k:var(--c-feed)"><small><i></i>Families</small><div class="n" id="families">–</div><div class="d up" id="familiesD"></div></div>
+    <div class="st" style="--k:var(--c-pump)"><small><i></i>Babies</small><div class="n" id="babies">–</div><div class="d" id="babiesD"></div></div>
+    <div class="st" style="--k:var(--c-sleep)"><small><i></i>Entries · 24 h</small><div class="n" id="e24">–</div><div class="d" id="e24D"></div></div>
+  </div>
+  <h3>Active users per day · last 14 days</h3>
+  <div class="card"><div class="bars" id="bars"></div><div class="xl"><span id="x0"></span><span id="x1"></span><span>Today</span></div></div>
+  <h3>What people log · last 7 days</h3>
+  <div class="card" id="mix"></div>
+  <div class="err" id="err"></div>
+  <p class="note">Counts only — never names, emails or baby details. Worked out on the server; this page holds no data.</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyDwKXk0EDJ3t3BJkr7wiASOkqwo9ijvFLk",
+  authDomain: "pokie-tracker.firebaseapp.com",
+  projectId: "pokie-tracker",
+  storageBucket: "pokie-tracker.firebasestorage.app",
+  messagingSenderId: "249301475608",
+  appId: "1:249301475608:web:fa642bcc487573bf0cfe6d"
+});
+const auth = getAuth(app);
+const stats = httpsCallable(getFunctions(app, "asia-south1"), "adminStats");
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => Number(n || 0).toLocaleString("en-IN");
+
+function notFound(){
+  document.title = "Page Not Found";
+  document.documentElement.className = ""; document.body.className = "nf";
+  $("adm").classList.add("hidden"); $("nf").classList.remove("hidden");
+}
+
+const TYPES = [["feed","Feeds","--c-feed"],["diaper","Diapers","--c-diaper"],["sleep","Sleep","--c-sleep"],["pump","Pump","--c-pump"],
+               ["solid","Solids","--c-solid"],["meas","Measure","--c-meas"],["med","Fever/med","--c-med"]];
+
+function paint(s){
+  $("active").textContent = fmt(s.active); $("ofUsers").textContent = `of ${fmt(s.users)} users`;
+  $("users").textContent = fmt(s.users); $("usersD").textContent = `+${fmt(s.usersWeek)} this week`;
+  $("families").textContent = fmt(s.families); $("familiesD").textContent = `+${fmt(s.familiesWeek)} this week`;
+  $("babies").textContent = fmt(s.babies); $("babiesD").textContent = s.multi ? `${s.multi} ${s.multi===1?"family":"families"} with 2+` : "one per family";
+  $("e24").textContent = fmt(s.e24);
+  const pct = s.ePrev24 ? Math.round((s.e24 - s.ePrev24) / s.ePrev24 * 100) : null;
+  $("e24D").textContent = pct===null ? "none the day before" : `${pct>=0?"+":"−"}${Math.abs(pct)}% vs day before`;
+  $("e24D").className = "d " + (pct===null ? "" : pct>=0 ? "up" : "dn");
+
+  const max = Math.max(1, ...s.days.map(d=>d.users));
+  $("bars").innerHTML = s.days.map((d,i)=>`<div class="${i===s.days.length-1?"today":""}" style="height:${Math.max(3, d.users/max*100)}%" title="${d.users}">${d.users?`<b>${d.users}</b>`:""}</div>`).join("");
+  const dl = (ms)=> new Date(ms).toLocaleDateString("en-IN",{ day:"numeric", month:"short", timeZone:"Asia/Kolkata" });
+  $("x0").textContent = dl(s.days[0].day); $("x1").textContent = dl(s.days[7].day);
+
+  const tmax = Math.max(1, ...TYPES.map(([k])=>s.types7[k]||0));
+  $("mix").innerHTML = TYPES.filter(([k])=>s.types7[k]).map(([k,l,c])=>
+    `<div class="mx" style="--k:var(${c})"><b>${l}</b><div class="tr"><i style="width:${(s.types7[k]/tmax*100).toFixed(1)}%"></i></div><span>${fmt(s.types7[k])}</span></div>`).join("")
+    || `<div class="mx" style="color:var(--text-2)">No entries in the last 7 days</div>`;
+  $("upd").textContent = "Updated " + new Date(s.at).toLocaleTimeString("en-IN",{ hour:"numeric", minute:"2-digit", timeZone:"Asia/Kolkata" });
+}
+
+async function load(){
+  $("refresh").disabled = true; $("err").textContent = ""; $("adm").classList.add("sk");
+  try{ paint((await stats()).data); }
+  catch(e){
+    if(e && (e.code==="functions/not-found" || e.code==="functions/unauthenticated" || e.code==="functions/permission-denied")) return notFound();
+    $("err").textContent = "Couldn't load the numbers: " + (e && (e.message || e.code) || "unknown error");
+  }
+  finally{ $("refresh").disabled = false; $("adm").classList.remove("sk"); }
+}
+$("refresh").onclick = load;
+
+// The server is the real gate; this check only avoids flashing the admin layout at other accounts.
+const OWNER = "drpgupta90@gmail.com";
+const canon = (m)=>{ let [u,d]=String(m||"").toLowerCase().split("@"); if(!u||!d) return ""; if(d==="gmail.com"||d==="googlemail.com"){ u=u.split("+")[0].replace(/\./g,""); d="gmail.com"; } return u+"@"+d; };
+let started=false;
+onAuthStateChanged(auth, (u) => {
+  if(!u || canon(u.email)!==canon(OWNER)) return notFound();
+  if(started) return; started=true;
+  document.title = "Pokie admin";
+  $("who").innerHTML = `${(u.displayName||"You").split(" ")[0]}<br>signed in`;
+  $("adm").classList.remove("hidden");
+  load();
+});
+</script>
+</body>
+</html>

@@ -62,6 +62,7 @@ async function compute(me, excludeMine) {
   } while (pageToken);
 
   let families = 0, familiesWeek = 0, babies = 0, multi = 0;
+  const fam = [];                            // anonymous per-family detail (no names, ids or baby details)
   const lastBy = new Map();                  // uid → latest entry time (ms)
   const perDay = new Map();                  // IST day → Set(uid)
   const types7 = {};
@@ -78,6 +79,11 @@ async function compute(me, excludeMine) {
     babies += n; if (n > 1) multi++;
 
     const ev = await h.ref.collection("events").where("t", ">=", since).select("t", "type", "createdBy").get();
+    // caregivers: admins first, then the rest, in the order they joined
+    const mem = [...new Set([...(d.admins || []), ...(d.members || [])])];
+    const cg = new Map(mem.map((u) => [u, { admin: (d.admins || []).includes(u), n14: 0, last: 0, types: {}, days: {} }]));
+    const famDays = {};
+    let famLast = 0;
     for (const e of ev.docs) {
       const x = e.data(), t = x.t && x.t.toMillis ? x.t.toMillis() : 0;
       if (!t || t > now + H) continue;
@@ -85,9 +91,49 @@ async function compute(me, excludeMine) {
       if (who && (!lastBy.has(who) || lastBy.get(who) < t)) lastBy.set(who, t);
       if (who) { const k = istDay(t); if (!perDay.has(k)) perDay.set(k, new Set()); perDay.get(k).add(who); }
       if (t >= now - DAY) e24++; else if (t >= now - 2 * DAY) ePrev24++;
-      if (t >= weekAgo) { const ty = x.type === "weight" ? "meas" : x.type === "temp" || x.type === "med" ? "med" : x.type || "other"; types7[ty] = (types7[ty] || 0) + 1; }
+      const ty = x.type === "weight" ? "meas" : x.type === "temp" || x.type === "med" ? "med" : x.type || "other";
+      if (t >= weekAgo) types7[ty] = (types7[ty] || 0) + 1;
+      const dk = istDay(t); famDays[dk] = (famDays[dk] || 0) + 1; if (t > famLast) famLast = t;
+      if (!x.createdBy) continue;
+      if (!cg.has(x.createdBy)) cg.set(x.createdBy, { admin: false, left: true, n14: 0, last: 0, types: {}, days: {} });
+      const c = cg.get(x.createdBy); c.n14++; if (t > c.last) c.last = t; c.types[ty] = (c.types[ty] || 0) + 1; c.days[dk] = (c.days[dk] || 0) + 1;
     }
+    // all-time totals: aggregation counts, cheap (no documents downloaded)
+    let total = 0;
+    try { total = (await h.ref.collection("events").count().get()).data().count; } catch (e) { total = ev.size; }
+    const people = await Promise.all([...cg.values()].map(async (c, i) => {
+      const uid = [...cg.keys()][i];
+      let all = c.n14;
+      try { all = (await h.ref.collection("events").where("createdBy", "==", uid).count().get()).data().count; } catch (e) {}
+      const today = istDay(now), activeDays = Object.keys(c.days).length;
+      return { admin: c.admin, left: !!c.left || !mem.includes(uid), n14: c.n14, all, last: c.last || null,
+               perDay: +(c.n14 / 14).toFixed(1), today: c.days[today] || 0, activeDays, types: c.types };
+    }));
+    people.sort((a, b) => (b.admin - a.admin) || (b.n14 - a.n14));
+    const created = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : null;
+    fam.push({ created, babies: n, caregivers: mem.length, total, n14: ev.size, last: famLast || null,
+               days: Array.from({ length: 14 }, (_, j) => famDays[istDay(now) - 13 + j] || 0), people });
   }));
+
+  // label families by age (Family 1 = the oldest), then list the busiest first
+  fam.sort((a, b) => (a.created || 0) - (b.created || 0)).forEach((f, i) => { f.label = "Family " + (i + 1); });
+  fam.sort((a, b) => (b.last || 0) - (a.last || 0));
+
+  // phones: what each person's last sign-in recorded (users/{uid}.dev = { os, app })
+  const os = { android: 0, ios: 0, desktop: 0, other: 0, unknown: 0 }, inApp = { app: 0, browser: 0 };
+  try {
+    const us = await db.collection("users").select("dev").get();
+    const seen = new Set();
+    for (const u of us.docs) {
+      if (skipUser.has(u.id)) continue;
+      seen.add(u.id);
+      const v = u.data().dev;
+      if (!v || !v.os) { os.unknown++; continue; }
+      os[os[v.os] !== undefined ? v.os : "other"]++;
+      inApp[v.app ? "app" : "browser"]++;
+    }
+    os.unknown += Math.max(0, users - seen.size);
+  } catch (e) { os.unknown = users; }
 
   let active = 0;
   for (const t of lastBy.values()) if (t >= now - 2 * DAY) active++;
@@ -95,5 +141,5 @@ async function compute(me, excludeMine) {
   const today = istDay(now), days = [];
   for (let k = today - 13; k <= today; k++) days.push({ day: k * DAY - IST, users: perDay.has(k) ? perDay.get(k).size : 0 });
 
-  return { at: now, excluded: excludeMine ? skipHome.size : 0, users, usersWeek, active, families, familiesWeek, babies, multi, e24, ePrev24, types7, days };
+  return { at: now, excluded: excludeMine ? skipHome.size : 0, users, usersWeek, active, families, familiesWeek, babies, multi, e24, ePrev24, types7, days, fam, os, inApp };
 }

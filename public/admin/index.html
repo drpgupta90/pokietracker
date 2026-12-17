@@ -74,6 +74,30 @@ h3{ font-size:14px; margin:20px 2px 8px; color:var(--text-2); font-weight:600; }
 .excl input:checked + .box::after{ content:""; width:6px; height:11px; border:solid var(--bg); border-width:0 2.5px 2.5px 0; transform:translate(0,-1px) rotate(45deg); }
 .excl input:focus-visible + .box{ outline:2px solid var(--c-vax); outline-offset:2px; }
 .excl b{ display:block; font-size:15px; font-weight:600; } .excl small{ display:block; font-size:12.5px; color:var(--text-2); }
+.ph{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+.ph div{ text-align:center; padding:6px 0; } .ph .n{ font:700 26px var(--f-display); } .ph small{ display:block; color:var(--text-2); font-size:12.5px; }
+.phs{ color:var(--text-2); font-size:12.5px; text-align:center; border-top:1px solid var(--line); margin-top:8px; padding-top:8px; }
+.users{ margin-top:20px; background:var(--surface); border-radius:18px; box-shadow:0 0 0 1px var(--line); }
+.users summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; padding:14px; cursor:pointer; }
+.users summary::-webkit-details-marker{ display:none; }
+.users summary b{ display:block; font-size:16px; } .users summary small{ display:block; color:var(--text-2); font-size:12.5px; }
+.users summary i{ font-style:normal; font-size:24px; color:var(--text-2); transition:transform .25s; }
+.users[open] summary i{ transform:rotate(90deg); }
+.uhint{ color:var(--text-2); font-size:12.5px; padding:0 14px 8px; }
+.fam{ border-top:1px solid var(--line); }
+.fam > button{ all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:10px; padding:12px 14px; cursor:pointer; }
+.fam .fl{ flex:1; min-width:0; } .fam .fl b{ font-size:15px; } .fam .fl small{ display:block; color:var(--text-2); font-size:12.5px; }
+.fam .spark{ display:flex; align-items:flex-end; gap:2px; height:26px; width:70px; flex:none; }
+.fam .spark span{ flex:1; background:color-mix(in srgb, var(--c-diaper) 60%, transparent); border-radius:2px; min-height:2px; }
+.fam .rt{ text-align:right; flex:none; } .fam .rt b{ font:700 18px var(--f-display); display:block; } .fam .rt small{ color:var(--text-2); font-size:11.5px; }
+.fam .live{ width:8px; height:8px; border-radius:50%; background:var(--text-2); opacity:.4; flex:none; } .fam .live.on{ background:var(--c-diaper); opacity:1; }
+.fd{ padding:0 14px 12px; display:none; } .fam.open .fd{ display:block; }
+.fmeta{ display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; } .fmeta span{ font-size:12px; padding:4px 9px; border-radius:10px; background:color-mix(in srgb, var(--text) 7%, transparent); color:var(--text-2); }
+.cg{ background:var(--bg); border-radius:14px; padding:10px 12px; margin-top:6px; }
+.cg .h{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; } .cg .h b{ font-size:14.5px; } .cg .h small{ color:var(--text-2); font-size:12px; }
+.cg .nums{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0 6px; text-align:center; }
+.cg .nums b{ display:block; font:700 18px var(--f-display); } .cg .nums small{ color:var(--text-2); font-size:11px; }
+.cg .ty{ display:flex; flex-wrap:wrap; gap:5px; } .cg .ty span{ font-size:11.5px; padding:3px 8px; border-radius:8px; background:color-mix(in srgb, var(--k) 18%, transparent); color:var(--text); }
 .err{ color:var(--c-med); font-size:14px; margin-top:12px; }
 .sk{ opacity:.35; }
 </style>
@@ -105,8 +129,15 @@ h3{ font-size:14px; margin:20px 2px 8px; color:var(--text-2); font-weight:600; }
   <div class="card"><div class="bars" id="bars"></div><div class="xl"><span id="x0"></span><span id="x1"></span><span>Today</span></div></div>
   <h3>What people log · last 7 days</h3>
   <div class="card" id="mix"></div>
+  <h3>Phones</h3>
+  <div class="card"><div class="ph" id="phones"></div><div class="phs" id="phApp"></div></div>
+  <details class="users" id="usersBox">
+    <summary><span><b>Users</b><small id="usersSum"></small></span><i aria-hidden="true">›</i></summary>
+    <p class="uhint">Each family and caregiver is shown only by a label. No names, emails or baby details.</p>
+    <div id="famList"></div>
+  </details>
   <div class="err" id="err"></div>
-  <p class="note">Counts only — never names, emails or baby details. Worked out on the server; this page holds no data.</p>
+  <p class="note">Counts only — never names, emails, baby details or what an entry says. Worked out on the server; this page holds no data.</p>
 </div>
 
 <script type="module">
@@ -155,9 +186,36 @@ function paint(s){
   $("mix").innerHTML = TYPES.filter(([k])=>s.types7[k]).map(([k,l,c])=>
     `<div class="mx" style="--k:var(${c})"><b>${l}</b><div class="tr"><i style="width:${(s.types7[k]/tmax*100).toFixed(1)}%"></i></div><span>${fmt(s.types7[k])}</span></div>`).join("")
     || `<div class="mx" style="color:var(--text-2)">No entries in the last 7 days</div>`;
+  paintPhones(s); paintFams(s);
   $("upd").textContent = "Updated " + new Date(s.at).toLocaleTimeString("en-IN",{ hour:"numeric", minute:"2-digit", timeZone:"Asia/Kolkata" });
 }
 
+const ago=(ms)=>{ if(!ms) return "not in 14 days"; const m=Math.round((Date.now()-ms)/6e4); return m<60?`${Math.max(1,m)} min ago`:m<1440?`${Math.round(m/60)} h ago`:`${Math.round(m/1440)} d ago`; };
+const TCOL=Object.fromEntries(TYPES.map(([k,l,c])=>[k,[l,c]]));
+function paintPhones(s){
+  const o=s.os||{}, known=(o.android||0)+(o.ios||0)+(o.desktop||0)+(o.other||0);
+  $("phones").innerHTML=[["Android",o.android],["iPhone",o.ios],["Computer",(o.desktop||0)+(o.other||0)]]
+    .map(([l,n])=>`<div><div class="n">${fmt(n)}</div><small>${l}</small></div>`).join("");
+  const a=s.inApp||{};
+  $("phApp").textContent = known ? `${fmt(a.app)} use the installed app · ${fmt(a.browser)} a browser`+(o.unknown?` · ${fmt(o.unknown)} not seen since this was added`:"")
+                                 : "Counting starts as people open Pokie after this update";
+}
+function paintFams(s){
+  const F=s.fam||[], act=F.filter(f=>f.last && Date.now()-f.last<2*864e5).length;
+  $("usersSum").textContent = `${F.length} ${F.length===1?"family":"families"} · ${act} active in 48 h`;
+  $("famList").innerHTML = F.map((f,i)=>{
+    const mx=Math.max(1,...f.days), on=f.last && Date.now()-f.last<2*864e5;
+    const people=f.people.map((p,j)=>`<div class="cg"><div class="h"><b>Caregiver ${String.fromCharCode(65+j)}</b><small>${p.left?"left the family":p.admin?"admin":"caretaker"} · ${ago(p.last)}</small></div>
+      <div class="nums"><div><b>${p.perDay}</b><small>a day (14 d)</small></div><div><b>${fmt(p.today)}</b><small>today</small></div><div><b>${fmt(p.all)}</b><small>all time</small></div></div>
+      <div class="ty">${Object.entries(p.types).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span style="--k:var(${(TCOL[k]||["",'--text-2'])[1]})">${(TCOL[k]||[k])[0]} ${n}</span>`).join("")||'<span style="--k:var(--text-2)">nothing in 14 days</span>'}</div></div>`).join("");
+    return `<div class="fam" data-i="${i}"><button type="button" aria-expanded="false"><span class="live ${on?"on":""}"></span>
+      <span class="fl"><b>${f.label}</b><small>${f.caregivers} ${f.caregivers===1?"caregiver":"caregivers"} · ${f.babies} ${f.babies===1?"baby":"babies"} · ${ago(f.last)}</small></span>
+      <span class="spark">${f.days.map(n=>`<span style="height:${Math.max(6,n/mx*100)}%"></span>`).join("")}</span>
+      <span class="rt"><b>${(f.n14/14).toFixed(1)}</b><small>a day</small></span></button>
+      <div class="fd"><div class="fmeta"><span>${fmt(f.total)} entries all time</span><span>${fmt(f.n14)} in 14 days</span>${f.created?`<span>joined ${new Date(f.created).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</span>`:""}</div>${people}</div></div>`;
+  }).join("") || `<p class="uhint">No families yet.</p>`;
+}
+$("famList").addEventListener("click",(e)=>{ const b=e.target.closest(".fam > button"); if(!b) return; const f=b.parentElement; f.classList.toggle("open"); b.setAttribute("aria-expanded", f.classList.contains("open")); });
 async function load(){
   $("refresh").disabled = true; $("err").textContent = ""; $("adm").classList.add("sk");
   try{ const d=(await stats({ excludeMine:$("excl").checked })).data; paint(d);

@@ -2015,6 +2015,20 @@ getRedirectResult(auth).catch((e)=>{ $("gateErr").textContent = authErrMsg(e); }
 $("onbSignOut").onclick = () => signOut(auth);
 $("signOutBtn").onclick = () => { closePanel(true); signOut(auth); };
 
+/* Which kind of phone each person uses (Android / iPhone / computer) and whether they run the installed app,
+   so the owner can count them in /admin. Only these two values are kept; written at most once a day. */
+function noteDevice(uid){
+  try{
+    const ua=navigator.userAgent||"";
+    const os=/Android/i.test(ua) ? "android" : (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1)) ? "ios"
+      : /Windows|Macintosh|Linux|CrOS/i.test(ua) ? "desktop" : "other";
+    const app=matchMedia("(display-mode: standalone)").matches || navigator.standalone===true;
+    const k="pokie.dev", v=os+(app?"+app":""), last=JSON.parse(localStorage.getItem(k)||"null");
+    if(last && last.v===v && last.uid===uid && Date.now()-last.at<864e5) return;
+    setDoc(doc(db,"users",uid), { dev:{ os, app, at:Timestamp.now() } }, { merge:true })
+      .then(()=>{ try{ localStorage.setItem(k, JSON.stringify({ v, uid, at:Date.now() })); }catch(e){} }).catch(()=>{});
+  }catch(e){}
+}
 const SESSION_KEY = "pokie.session";
 function readSession(){ try{ return JSON.parse(localStorage.getItem(SESSION_KEY)||"null"); }catch(e){ return null; } }
 function saveSession(uid, hid, name){ try{ const o=readSession(); localStorage.setItem(SESSION_KEY, JSON.stringify({ uid, hid, name: name || (o && o.hid===hid && o.name) || "" })); }catch(e){} }
@@ -2040,6 +2054,7 @@ onAuthStateChanged(auth, async (user) => {
   if(!user){ clearSession(); showScreen("gate"); return; }
   hide("gate");
   watchUser(user.uid);
+  noteDevice(user.uid);
 
   const sess = readSession();
   if(sess && sess.uid===user.uid && sess.hid){

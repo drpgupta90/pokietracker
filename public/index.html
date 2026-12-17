@@ -918,6 +918,12 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
 ::view-transition-old(root),::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
 ::view-transition-old(root){ z-index:1; } ::view-transition-new(root){ z-index:2; }
+/* Health tabs: icons only, so every section fits on one row however many are switched on */
+.htabs{ overflow:hidden; }
+.htabs button{ flex:1 1 0; min-width:0; padding:8px 0; color:var(--tk, var(--accent)); }
+.htabs button::before{ display:none; }
+.htabs button svg{ width:24px; height:24px; opacity:.72; transition:opacity .25s, transform .3s cubic-bezier(.34,1.5,.64,1); }
+.htabs button[aria-selected="true"] svg{ opacity:1; transform:scale(1.12); }
 </style>
 </head>
 <body>
@@ -3238,10 +3244,11 @@ function htabOn(k){ return k==="foods" ? trk("solid") : k==="fever" ? trk("med")
   qsa("#settingsPanel .sec > h3:first-child").forEach(h=>{ const t=h.textContent.trim(), m=map[t] || (h.id==="babyDetailsTitle" ? ["Measure","var(--c-meas)"] : null); if(!m || !PK_ICONS[m[0]]) return;
     h.insertAdjacentHTML("afterbegin", `<span class="sec-ic" style="--k:${m[1]}" aria-hidden="true">${pk(m[0])}</span>`); }); })();
 HTABS.forEach(([,,pid])=>{ $(pid).querySelector(".panel-top").insertAdjacentHTML("afterend", `<div class="htabs" role="tablist" aria-label="Health"></div>`); });
+const HTAB_IC={ growth:"Growth", trends:"Trends", foods:"Solids", fever:"Fever", ms:"Milestones", vax:"Vaccines" };
 function paintHTabs(){
   const vis=HTABS.filter(t=>htabOn(t[0]));
   qsa(".htabs").forEach(box=>{ box.style.setProperty("--n", vis.length); box.classList.toggle("hidden", vis.length<2);
-    box.innerHTML=vis.map(([k,l])=>`<button role="tab" data-htab="${k}" aria-selected="${k===hTab}">${l}</button>`).join("");
+    box.innerHTML=vis.map(([k,l])=>`<button role="tab" data-htab="${k}" aria-selected="${k===hTab}" aria-label="${l}" title="${l}">${pk(HTAB_IC[k])}</button>`).join("");
     const on=box.querySelector('[aria-selected="true"]'); if(on) requestAnimationFrame(()=>{ box.scrollLeft=Math.max(0, on.offsetLeft-(box.clientWidth-on.offsetWidth)/2); }); });
 }
 

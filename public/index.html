@@ -932,6 +932,18 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .inapp .inapp-or{ margin:12px 0 6px; font-size:13px; }
 .inapp-copy{ font:inherit; font-size:14px; font-weight:600; background:none; border:0; color:var(--text); text-decoration:underline; padding:6px; }
 .inapp:not(.hidden) ~ #signInBtn{ opacity:.55; }
+/* install bar: just under the top bar while Pokie is open in a browser */
+.getapp{ --ga:#3fa9f5; display:flex; align-items:center; gap:4px; margin:0 16px -8px; border-radius:18px; padding:4px 4px 4px 0;
+  background:color-mix(in srgb, var(--ga) 20%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ga) 45%, transparent); }
+.getapp.hidden{ display:none; }
+.getapp-go{ flex:1; min-width:0; display:flex; align-items:center; gap:12px; border:0; background:none; font:inherit; color:var(--text); text-align:left; padding:8px 4px 8px 10px; cursor:pointer; }
+.getapp-ic{ flex:none; width:36px; height:36px; border-radius:12px; display:grid; place-items:center; color:var(--ga); background:color-mix(in srgb, var(--ga) 28%, var(--surface)); }
+.getapp-ic svg{ width:21px; height:21px; }
+.getapp-tx{ min-width:0; } .getapp-tx b{ display:block; font-size:14.5px; line-height:1.3; } .getapp-tx small{ display:block; color:var(--text-2); font-size:12.5px; margin-top:1px; }
+.getapp-x{ flex:none; width:36px; height:36px; border:0; background:none; color:var(--text-2); font-size:22px; line-height:1; border-radius:12px; cursor:pointer; }
+.inst-ok{ width:64px; height:64px; border-radius:22px; margin:8px auto 12px; display:grid; place-items:center; color:var(--c-diaper); background:color-mix(in srgb, var(--c-diaper) 22%, var(--surface)); }
+.inst-ok svg{ width:34px; height:34px; }
+#sheet-installed h3, #sheet-installed .hint{ text-align:center; }
 </style>
 </head>
 <body>
@@ -1004,7 +1016,6 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <header class="top reveal">
     <input id="babyName" class="name" aria-label="Baby's name (tap to edit)" placeholder="Baby" spellcheck="false" />
     <button class="icon-btn sw-btn" id="babySwitch" aria-label="Switch baby or add a baby"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <button class="icon-btn hidden" id="getAppBtn" aria-label="Install Pokie on this phone"></button>
     <button class="icon-btn" id="viewBtn" aria-label="Switch to tile home" hidden></button>
     <button class="icon-btn" id="nightBtn" aria-label="Night mode" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
     <button class="icon-btn" id="healthBtn" aria-label="Health: growth, trends, milestones, vaccines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 12h2l1.2-2.2 1.8 4 1.2-1.8H16"/></svg></button>
@@ -1012,11 +1023,19 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     
     <button class="icon-btn" id="menuBtn" aria-label="Menu" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </header>
+  <div class="getapp hidden" id="getApp">
+    <button class="getapp-go" id="getAppBtn" aria-label="Install Pokie on this phone">
+      <span class="getapp-ic" id="getAppIc"></span>
+      <span class="getapp-tx"><b>Pokie works best as an app on your phone</b><small>Tap here to install · free, no app store</small></span>
+    </button>
+    <button class="getapp-x" id="getAppX" aria-label="Hide for now">×</button>
+  </div>
   <div hidden><button class="icon-btn" style="display:none" id="growthBtn" aria-label="Growth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M5 15l4-4 3 3 6-7"/></svg></button><button class="icon-btn" style="display:none" id="milestoneBtn" aria-label="Milestones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6-5.3-3-5.3 3 1.2-6L3.4 9.3l6-.7z"/></svg></button><button class="icon-btn" style="display:none" id="vaxBtn" aria-label="Vaccinations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2l4 4"/><path d="M17 7l3-3"/><path d="M19 9l-9.5 9.5a2.1 2.1 0 0 1-3 0l-1-1a2.1 2.1 0 0 1 0-3L15 5"/><path d="M9 11l4 4"/><path d="M5 19l-3 3"/><path d="M14 4l6 6"/></svg></button><button class="icon-btn" style="display:none" id="settingsBtn" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
   <div class="menu-pop" id="menuPop" role="menu" hidden>
     <button role="menuitem" data-menu="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
     <button role="menuitem" data-menu="family"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>Babies &amp; families</button>
     <button role="menuitem" data-menu="csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download CSV</button>
+    <button role="menuitem" data-menu="install" id="menuInstall" hidden><span id="menuInstallIc"></span>Install as app</button>
     <hr />
     <a role="menuitem" href="/privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Privacy policy</a>
   </div>
@@ -1345,6 +1364,15 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   </ol>
   <div class="hint" id="iosNotSafari" hidden>On iPhone this works from <b>Safari</b>. Open pokietracker.in in Safari first.</div>
   <button class="cta" id="iosOk">Got it</button>
+</section>
+
+<!-- INSTALLED: shown once the browser confirms Pokie was added to the phone -->
+<section class="sheet" id="sheet-installed" role="dialog" aria-modal="true" aria-labelledby="instTitle" hidden>
+  <div class="grab"></div>
+  <div class="inst-ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h3 id="instTitle">Pokie is installed</h3>
+  <div class="hint">You can now open Pokie from your home screen or app screen. Look for the Pokie icon.</div>
+  <button class="cta" id="instOk">Got it</button>
 </section>
 
 <!-- APPOINTMENT SHEET: a custom date for the next vaccines -->
@@ -3528,6 +3556,7 @@ $("menuPop").addEventListener("click", e=>{
   if(b.dataset.menu==="settings") openPanel("settingsPanel");
   if(b.dataset.menu==="family") $("babySwitch").click();
   if(b.dataset.menu==="csv") $("csvBtn").click();
+  if(b.dataset.menu==="install") $("getAppBtn").click();
 });
 $("vaxBtn").onclick = () => openHealth("vax");
 const _oldVax = () => { renderVax(); openPanel("vaxPanel"); requestAnimationFrame(()=>{ const c=$("vxList").querySelector(".vx-visit.cur"); if(c) c.scrollIntoView({block:"start"}); $("vxScroll").scrollTop=0; }); };
@@ -5192,11 +5221,14 @@ let deferredPrompt = null;
 const inStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
 function installedFlag(){ try{ return localStorage.getItem("pokie.installed")==="1"; }catch(e){ return false; } }
+// × on the bar dismisses it for good; installing stays one tap away under ☰ → Install as app
+function getAppHidden(){ try{ return localStorage.getItem("pokie.getappHide")==="1"; }catch(e){ return false; } }
 function paintGetApp(){
-  const show = !inStandalone() && !installedFlag() && (!!deferredPrompt || isIOS);
-  $("getAppBtn").classList.toggle("hidden", !show);
+  const can = !inStandalone() && !installedFlag() && (!!deferredPrompt || isIOS);
+  $("getApp").classList.toggle("hidden", !can || getAppHidden());
+  $("menuInstall").hidden = !can;
 }
-$("getAppBtn").innerHTML = pk("Install");
+$("getAppIc").innerHTML = pk("Install"); $("menuInstallIc").outerHTML = pk("Install");
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; try{ localStorage.removeItem("pokie.installed"); }catch(err){} paintGetApp(); });
 $("getAppBtn").onclick = async () => {
   haptic("tap");
@@ -5208,8 +5240,16 @@ $("getAppBtn").onclick = async () => {
   }
   if(isIOS){ $("iosNotSafari").hidden = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent); openSheet("ios"); }
 };
+$("getAppX").onclick = () => {
+  try{ localStorage.setItem("pokie.getappHide","1"); }catch(e){} haptic("tap");
+  const el=$("getApp"); A(el, { opacity:[1,0], scale:[1,.96] }, { duration:.2 }); setTimeout(()=>{ paintGetApp(); showToast("Hidden · you can still install from ☰ menu"); }, 200);
+};
 $("iosOk").onclick = () => closeSheet();
-window.addEventListener("appinstalled", () => { try{ localStorage.setItem("pokie.installed","1"); }catch(e){} deferredPrompt=null; paintGetApp(); showToast("Pokie is installed · open it from your home screen"); });
+$("instOk").onclick = () => closeSheet();
+window.addEventListener("appinstalled", () => {
+  try{ localStorage.setItem("pokie.installed","1"); }catch(e){} deferredPrompt=null; paintGetApp();
+  haptic("success"); openSheet("installed");
+});
 matchMedia("(display-mode: standalone)").addEventListener?.("change", paintGetApp);
 paintGetApp();
 // The splash stays up until Firebase restores the saved session, so the sign-in screen never flashes.

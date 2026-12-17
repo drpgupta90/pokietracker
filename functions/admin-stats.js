@@ -49,11 +49,13 @@ async function compute(me, excludeMine) {
   }
   // users: every Google account that has signed in
   let users = 0, usersWeek = 0, pageToken;
+  const joinedAt = new Map();                // uid → when the account was first created
   do {
     let r;
     try { r = await getAuth().listUsers(1000, pageToken); }
     catch (e) { e.message = "listing sign-ins (Firebase Auth): " + e.message; throw e; }
     for (const u of r.users) {
+      joinedAt.set(u.uid, Date.parse(u.metadata.creationTime) || 0);
       if (skipUser.has(u.uid)) continue;
       users++;
       if (Date.parse(u.metadata.creationTime) >= weekAgo) usersWeek++;
@@ -106,12 +108,17 @@ async function compute(me, excludeMine) {
       let all = c.n14;
       try { all = (await h.ref.collection("events").where("createdBy", "==", uid).count().get()).data().count; } catch (e) {}
       const today = istDay(now), activeDays = Object.keys(c.days).length;
-      return { admin: c.admin, left: !!c.left || !mem.includes(uid), n14: c.n14, all, last: c.last || null,
-               perDay: +(c.n14 / 14).toFixed(1), today: c.days[today] || 0, activeDays, types: c.types };
+      // per day since this person joined the family: the later of their sign-up and the family's start
+      const famStart = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : 0;
+      const joined = Math.max(joinedAt.get(uid) || 0, famStart) || null;
+      const daysIn = joined ? Math.max(1, (now - joined) / DAY) : 14;
+      return { admin: c.admin, left: !!c.left || !mem.includes(uid), n14: c.n14, all, last: c.last || null, joined,
+               perDay: +(all / daysIn).toFixed(1), today: c.days[today] || 0, activeDays, types: c.types };
     }));
     people.sort((a, b) => (b.admin - a.admin) || (b.n14 - a.n14));
     const created = d.createdAt && d.createdAt.toMillis ? d.createdAt.toMillis() : null;
-    fam.push({ created, babies: n, caregivers: mem.length, total, n14: ev.size, last: famLast || null,
+    const famDaysIn = created ? Math.max(1, (now - created) / DAY) : 14;
+    fam.push({ created, babies: n, caregivers: mem.length, total, n14: ev.size, perDay: +(total / famDaysIn).toFixed(1), last: famLast || null,
                days: Array.from({ length: 14 }, (_, j) => famDays[istDay(now) - 13 + j] || 0), people });
   }));
 

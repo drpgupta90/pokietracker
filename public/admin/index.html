@@ -205,13 +205,13 @@ function paintFams(s){
   $("usersSum").textContent = `${F.length} ${F.length===1?"family":"families"} · ${act} active in 48 h`;
   $("famList").innerHTML = F.map((f,i)=>{
     const mx=Math.max(1,...f.days), on=f.last && Date.now()-f.last<2*864e5;
-    const people=f.people.map((p,j)=>`<div class="cg"><div class="h"><b>Caregiver ${String.fromCharCode(65+j)}</b><small>${p.left?"left the family":p.admin?"admin":"caretaker"} · ${ago(p.last)}</small></div>
-      <div class="nums"><div><b>${p.perDay}</b><small>a day (14 d)</small></div><div><b>${fmt(p.today)}</b><small>today</small></div><div><b>${fmt(p.all)}</b><small>all time</small></div></div>
+    const people=f.people.map((p,j)=>`<div class="cg"><div class="h"><b>Caregiver ${String.fromCharCode(65+j)}</b><small>${p.left?"left the family":p.admin?"admin":"caretaker"}${p.joined?` · joined ${new Date(p.joined).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}`:""} · ${ago(p.last)}</small></div>
+      <div class="nums"><div><b>${p.perDay}</b><small>a day since joining</small></div><div><b>${fmt(p.today)}</b><small>today</small></div><div><b>${fmt(p.all)}</b><small>all time</small></div></div>
       <div class="ty">${Object.entries(p.types).sort((a,b)=>b[1]-a[1]).map(([k,n])=>`<span style="--k:var(${(TCOL[k]||["",'--text-2'])[1]})">${(TCOL[k]||[k])[0]} ${n}</span>`).join("")||'<span style="--k:var(--text-2)">nothing in 14 days</span>'}</div></div>`).join("");
     return `<div class="fam" data-i="${i}"><button type="button" aria-expanded="false"><span class="live ${on?"on":""}"></span>
       <span class="fl"><b>${f.label}</b><small>${f.caregivers} ${f.caregivers===1?"caregiver":"caregivers"} · ${f.babies} ${f.babies===1?"baby":"babies"} · ${ago(f.last)}</small></span>
       <span class="spark">${f.days.map(n=>`<span style="height:${Math.max(6,n/mx*100)}%"></span>`).join("")}</span>
-      <span class="rt"><b>${(f.n14/14).toFixed(1)}</b><small>a day</small></span></button>
+      <span class="rt"><b>${f.perDay!=null?f.perDay:(f.n14/14).toFixed(1)}</b><small>a day</small></span></button>
       <div class="fd"><div class="fmeta"><span>${fmt(f.total)} entries all time</span><span>${fmt(f.n14)} in 14 days</span>${f.created?`<span>joined ${new Date(f.created).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</span>`:""}</div>${people}</div></div>`;
   }).join("") || `<p class="uhint">No families yet.</p>`;
 }

@@ -916,6 +916,8 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tile-done{ position:fixed; z-index:40; left:0; right:0; margin:0 auto; bottom:calc(18px + env(safe-area-inset-bottom)); width:min(calc(100% - 32px), 528px); display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface); border-radius:16px; padding:10px 10px 10px 16px; box-shadow:0 10px 30px rgba(0,0,0,.35), 0 0 0 1px var(--line); font-size:var(--t-13); color:var(--text-2); }
 .tile-done .btn{ background:var(--accent); color:var(--on-accent); min-height:40px; padding:0 20px; border-radius:var(--r-pill); font-weight:700; }
 
+::view-transition-old(root),::view-transition-new(root){ animation:none; mix-blend-mode:normal; }
+::view-transition-old(root){ z-index:1; } ::view-transition-new(root){ z-index:2; }
 </style>
 </head>
 <body>
@@ -3562,7 +3564,31 @@ const SUN_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const MOON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
 function themePref(){ try{ return localStorage.getItem("pokie.theme") || (localStorage.getItem("pokie.night")==="1"?"night":"auto"); }catch(e){ return "auto"; } }
 function themeNow(p){ return p==="auto" ? (lightMQ.matches?"light":"dark") : p; }
-function applyTheme(p, save, animateIt){
+/* ink wipe: the new theme flows out from the tapped button like ink spreading on paper —
+   an uneven blob with a few runs that reach ahead, then fills the screen */
+function inkShape(x, y, rad, t, seed){
+  const pts=[], N=56;
+  for(let i=0;i<N;i++){
+    const a=i/N*Math.PI*2;
+    const wob = .10*Math.sin(a*3+seed) + .07*Math.sin(a*5+seed*2.3) + .05*Math.sin(a*8+seed*.7)
+              + .16*Math.max(0, Math.sin(a*2+seed*1.7))**6;          // a couple of runs ahead of the edge
+    const k = 1 + wob*(1-t*.75);                                      // edge settles as it fills
+    pts.push(`${(x+Math.cos(a)*rad*k).toFixed(1)}px ${(y+Math.sin(a)*rad*k).toFixed(1)}px`);
+  }
+  return `polygon(${pts.join(",")})`;
+}
+function inkWipe(from, change){
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!document.startViewTransition || reduce || !from || document.hidden){ change(); return; }
+  const b=from.getBoundingClientRect(), x=b.left+b.width/2, y=b.top+b.height/2;
+  const far=Math.hypot(Math.max(x,innerWidth-x), Math.max(y,innerHeight-y))*1.45;
+  const seed=Math.random()*6.28, F=[];
+  for(let i=0;i<=14;i++){ const t=i/14, e=t<.5?4*t*t*t:1-(-2*t+2)**3/2; F.push({clipPath:inkShape(x,y,Math.max(2,far*e),t,seed+t*1.2)}); }
+  const vt=document.startViewTransition(change);
+  vt.ready.then(()=>document.documentElement.animate(F,{duration:950, easing:"linear", pseudoElement:"::view-transition-new(root)"})).catch(()=>{});
+}
+function applyTheme(p, save, animateIt, from){
+  if(animateIt && from){ const was=themeNow(themePref()); if(themeNow(p)!==was){ inkWipe(from, ()=>applyTheme(p, save, false)); return; } }
   const c=themeNow(p), r=document.documentElement;
   r.classList.toggle("night", c==="night"); r.classList.toggle("light", c==="light");
   document.querySelector('meta[name="theme-color"]').content = THEME_BAR[c];
@@ -3575,8 +3601,8 @@ function applyTheme(p, save, animateIt){
 applyTheme(themePref());
 try{ lightMQ.addEventListener("change", ()=>{ if(themePref()==="auto") applyTheme("auto"); }); }catch(e){}
 $("nightBtn").removeAttribute("aria-pressed");
-$("nightBtn").onclick = () => { applyTheme(themeNow(themePref())==="light" ? "dark" : "light", true, true); haptic("select"); };
-qsa("#themeSeg button").forEach(b => b.onclick = () => { applyTheme(b.dataset.theme, true, true); haptic("select"); });
+$("nightBtn").onclick = () => { applyTheme(themeNow(themePref())==="light" ? "dark" : "light", true, true, $("nightBtn")); haptic("select"); };
+qsa("#themeSeg button").forEach(b => b.onclick = () => { applyTheme(b.dataset.theme, true, true, b); haptic("select"); });
 
 /* ============================================================
    Reminders were removed. On every phone, switch off anything left

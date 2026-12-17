@@ -944,6 +944,22 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .inst-ok{ width:64px; height:64px; border-radius:22px; margin:8px auto 12px; display:grid; place-items:center; color:var(--c-diaper); background:color-mix(in srgb, var(--c-diaper) 22%, var(--surface)); }
 .inst-ok svg{ width:34px; height:34px; }
 #sheet-installed h3, #sheet-installed .hint{ text-align:center; }
+/* while you were away */
+.away{ position:fixed; inset:0; z-index:90; display:grid; place-items:center; padding:20px; background:color-mix(in srgb, var(--bg) 45%, transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.1); backdrop-filter:blur(14px) saturate(1.1); }
+.away.hidden{ display:none; }
+.away-card{ width:100%; max-width:400px; background:var(--surface); border-radius:26px; padding:18px 16px 14px; position:relative; overflow:hidden;
+  box-shadow:0 20px 60px #0007, 0 0 0 1px var(--line); }
+.away-h{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:10px; }
+.away-h b{ display:block; font:700 21px var(--f-display); } .away-h small{ display:block; color:var(--text-2); font-size:13.5px; margin-top:2px; }
+.away-x{ flex:none; width:36px; height:36px; margin:-6px -6px 0 0; border:0; background:none; color:var(--text-2); font-size:24px; line-height:1; border-radius:12px; cursor:pointer; }
+.aw{ display:flex; gap:12px; align-items:flex-start; padding:10px 0; border-top:1px solid var(--line); }
+.aw .ic{ flex:none; width:38px; height:38px; border-radius:12px; display:grid; place-items:center; color:var(--k); background:color-mix(in srgb, var(--k) 20%, var(--surface)); }
+.aw .ic svg{ width:21px; height:21px; }
+.aw b{ display:block; font-size:15.5px; } .aw small{ display:block; color:var(--text-2); font-size:13px; line-height:1.4; margin-top:1px; }
+.away-ok{ width:100%; height:48px; margin-top:12px; border:0; border-radius:16px; font:600 16px var(--f-body); background:var(--accent); color:var(--on-accent, #1b1622); cursor:pointer; }
+.away-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:color-mix(in srgb, var(--text) 8%, transparent); }
+.away-bar i{ display:block; height:100%; width:100%; background:var(--accent); transform-origin:left; }
 </style>
 </head>
 <body>
@@ -2594,6 +2610,68 @@ function enterHousehold(hid){
   }, () => {});
 }
 
+
+/* ---------- while you were away ----------
+   This phone remembers when Pokie was last on screen (per login and family). Coming back after 30+ minutes,
+   if someone else logged anything in between, a short summary shows over a blurred app; it closes by itself
+   after 5 seconds (touching the card pauses that), or with Got it / × / a tap outside. */
+const AWAY_MIN=30*60e3, AWAY_SHOW=5000;
+let awayPending=null, awayTimer=null, awayAnim=null;
+function seenKey(){ return currentUser && householdId ? `pokie.seen.${currentUser.uid}.${householdId}` : null; }
+function markSeen(){ const k=seenKey(); if(!k || document.hidden) return; try{ localStorage.setItem(k, String(Date.now())); }catch(e){} }
+function lastSeen(){ const k=seenKey(); try{ return k ? +(localStorage.getItem(k)||0) : 0; }catch(e){ return 0; } }
+function armAway(){ const t=lastSeen(); if(t && Date.now()-t>=AWAY_MIN) awayPending={ since:t, hid:householdId }; else { awayPending=null; markSeen(); } }
+setInterval(markSeen, 60e3);
+document.addEventListener("visibilitychange", ()=>{
+  if(document.hidden){ const k=seenKey(); try{ if(k) localStorage.setItem(k, String(Date.now())); }catch(e){} return; }
+  armAway(); setTimeout(checkAway, 1800);       // give the live listener a moment to bring in what changed
+});
+addEventListener("pagehide", ()=>{ const k=seenKey(); try{ if(k && !document.hidden) localStorage.setItem(k, String(Date.now())); }catch(e){} });
+
+const AWAY_ORDER=["feed","diaper","sleep","pump","solid","meas","med"];
+const AWAY_NOUN={ feed:["feed","feeds"], diaper:["diaper","diapers"], sleep:["sleep","sleeps"], pump:["pumping","pumpings"], solid:["solids meal","solids meals"], meas:["measurement","measurements"], med:["fever / medicine entry","fever / medicine entries"] };
+function checkAway(){
+  const p=awayPending; if(!p || !currentUser || p.hid!==householdId || !household) return;
+  awayPending=null;
+  const now=Date.now(), me=currentUser.uid;
+  const got=events.filter(e=>e.createdBy && e.createdBy!==me && toDate(e.t)>p.since && toDate(e.t)<=now+60e3);
+  markSeen();
+  if(!got.length) return;
+  if(!TRACK_ICON.feed) trackIcons();
+  const groups={}; got.forEach(e=>{ const k=evKey(e); (groups[k]=groups[k]||[]).push(e); });
+  const keys=Object.keys(groups).sort((a,b)=>(AWAY_ORDER.indexOf(a)+99)%99-(AWAY_ORDER.indexOf(b)+99)%99);
+  const ICON_K={ meas:"weight" }, COL={ feed:"--c-feed", diaper:"--c-diaper", sleep:"--c-sleep", pump:"--c-pump", solid:"--c-solid", meas:"--c-meas", med:"--c-med" };
+  $("awayRows").innerHTML=keys.map(k=>{
+    const L=groups[k].sort((a,b)=>toDate(a.t)-toDate(b.t)), n=L.length, noun=(AWAY_NOUN[k]||["entry","entries"])[n===1?0:1];
+    let title=`${n} ${noun}`;
+    if(k==="feed"){ const ml=L.reduce((a,e)=>a+(+e.ml||0),0); if(ml) title+=` · ${ml} ml`; }
+    if(k==="pump"){ const ml=L.reduce((a,e)=>a+(+e.ml||0),0); title=`Pumped ${ml} ml`+(n>1?` · ${n} times`:""); }
+    if(k==="diaper"){ const w=L.filter(e=>e.kind!=="dirty").length, d=L.filter(e=>e.kind!=="wet").length; title+=` · ${[w?`${w} wet`:"", d?`${d} dirty`:""].filter(Boolean).join(", ")}`; }
+    const items=L.slice(-3).map(e=>{ const t=eventText(e), who=whoName(e.createdBy); return `${lc1(t.what)} at ${fmtTime(toDate(e.t))}${who?` by ${who}`:""}`; });
+    const more=n>3?` · +${n-3} earlier`:"";
+    return `<div class="aw" style="--k:var(${COL[k]||"--accent"})"><span class="ic" aria-hidden="true">${TRACK_ICON[ICON_K[k]||k]||""}</span><span><b>${esc(title)}</b><small>${items.map(esc).join("<br>")}${more?`<br>${esc(more.replace(" · ",""))}`:""}</small></span></div>`;
+  }).join("");
+  const away=now-p.since, who=[...new Set(got.map(e=>whoName(e.createdBy)).filter(Boolean))];
+  $("awaySub").textContent=`Last opened ${dur(away)} ago · ${who.length?who.join(" & ")+" logged":"logged"} ${got.length} ${got.length===1?"entry":"entries"}`;
+  showAway();
+}
+function showAway(){
+  const ov=$("away"); ov.classList.remove("hidden"); haptic("open");
+  A(ov, { opacity:[0,1] }, { duration:.25 }); A($("awayCard"), { scale:[.92,1], opacity:[0,1] }, { type:"spring", bounce:.25, duration:.5 });
+  try{ awayAnim && awayAnim.cancel(); }catch(e){}
+  awayAnim=$("awayBar").animate([{ transform:"scaleX(1)" },{ transform:"scaleX(0)" }], { duration:AWAY_SHOW, easing:"linear", fill:"forwards" });
+  awayAnim.onfinish=()=>hideAway();
+}
+function hideAway(){
+  const ov=$("away"); if(ov.classList.contains("hidden")) return;
+  try{ awayAnim && awayAnim.cancel(); }catch(e){} awayAnim=null;
+  A(ov, { opacity:[1,0] }, { duration:.2 }); setTimeout(()=>ov.classList.add("hidden"), 200);
+}
+$("awayOk").onclick=hideAway; $("awayX").onclick=hideAway;
+$("away").addEventListener("click", e=>{ if(e.target.id==="away") hideAway(); });
+// touching the card holds it open; letting go resumes the countdown
+$("awayCard").addEventListener("pointerdown", ()=>{ try{ awayAnim && awayAnim.pause(); }catch(e){} });
+["pointerup","pointercancel","pointerleave"].forEach(t=>$("awayCard").addEventListener(t, ()=>{ try{ awayAnim && awayAnim.playState==="paused" && awayAnim.play(); }catch(e){} }));
 /* ---------- opening: placeholders until both the baby and the entries are in, then count up ---------- */
 let loadState=null;
 function startLoading(){
@@ -2607,6 +2685,7 @@ function maybeReveal(){
   $("app").classList.remove("loading");
   firstPaintDone=false; render();
   countUpHero();
+  armAway(); setTimeout(checkAway, 1500);
 }
 // the top card's numbers (last feed amount, time since) run up from 0 with the day card's
 function countUpHero(){
@@ -5270,5 +5349,15 @@ paintGetApp();
 // The splash stays up until Firebase restores the saved session, so the sign-in screen never flashes.
 
 </script>
+<!-- WHILE YOU WERE AWAY: summary of what others logged since this phone last had Pokie open -->
+<div class="away hidden" id="away" role="dialog" aria-modal="true" aria-labelledby="awayT">
+  <div class="away-card" id="awayCard">
+    <div class="away-h"><div><b id="awayT">While you were away</b><small id="awaySub"></small></div>
+      <button class="away-x" id="awayX" aria-label="Dismiss">×</button></div>
+    <div id="awayRows"></div>
+    <button class="away-ok" id="awayOk">Got it</button>
+    <div class="away-bar" aria-hidden="true"><i id="awayBar"></i></div>
+  </div>
+</div>
 </body>
 </html>

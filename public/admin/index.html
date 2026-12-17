@@ -155,7 +155,7 @@ async function load(){
   try{ paint((await stats()).data); }
   catch(e){
     if(e && (e.code==="functions/not-found" || e.code==="functions/unauthenticated" || e.code==="functions/permission-denied")) return notFound();
-    $("err").textContent = "Couldn't load the numbers: " + (e && (e.message || e.code) || "unknown error");
+    $("err").textContent = "Couldn't load the numbers — " + (e && (e.message || e.code) || "unknown error");
   }
   finally{ $("refresh").disabled = false; $("adm").classList.remove("sk"); }
 }

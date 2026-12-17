@@ -25,13 +25,24 @@ exports.adminStats = onCall({ region: "asia-south1", memory: "512MiB", timeoutSe
   const tok = req.auth && req.auth.token;
   if (!tok || !tok.email_verified || canon(tok.email) !== canon(OWNER)) throw new HttpsError("not-found", "Not found");
 
+  try { return await compute(); }
+  catch (e) {
+    console.error("adminStats failed", e);
+    // owner only reaches here, so it's safe to say what went wrong
+    throw new HttpsError("internal", `${e.code || "error"}: ${e.message || e}`.slice(0, 400));
+  }
+});
+
+async function compute() {
   const db = getFirestore();
   const now = Date.now(), weekAgo = now - 7 * DAY;
 
   // users: every Google account that has signed in
   let users = 0, usersWeek = 0, pageToken;
   do {
-    const r = await getAuth().listUsers(1000, pageToken);
+    let r;
+    try { r = await getAuth().listUsers(1000, pageToken); }
+    catch (e) { e.message = "listing sign-ins (Firebase Auth): " + e.message; throw e; }
     for (const u of r.users) {
       users++;
       if (Date.parse(u.metadata.creationTime) >= weekAgo) usersWeek++;
@@ -40,7 +51,9 @@ exports.adminStats = onCall({ region: "asia-south1", memory: "512MiB", timeoutSe
   } while (pageToken);
 
   // families and babies; entries from the last 14 days for activity
-  const homes = await db.collection("households").get();
+  let homes;
+  try { homes = await db.collection("households").get(); }
+  catch (e) { e.message = "reading families (Firestore): " + e.message; throw e; }
   let families = 0, familiesWeek = 0, babies = 0, multi = 0;
   const lastBy = new Map();                  // uid → latest entry time (ms)
   const perDay = new Map();                  // IST day → Set(uid)
@@ -75,4 +88,4 @@ exports.adminStats = onCall({ region: "asia-south1", memory: "512MiB", timeoutSe
   for (let k = today - 13; k <= today; k++) days.push({ day: k * DAY - IST, users: perDay.has(k) ? perDay.get(k).size : 0 });
 
   return { at: now, users, usersWeek, active, families, familiesWeek, babies, multi, e24, ePrev24, types7, days };
-});
+}

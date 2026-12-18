@@ -1,7 +1,7 @@
 // Pokie Tracker service worker
 // Bump CACHE when you change the app so phones pick up the new version.
 
-const CACHE = "pokie-v69";
+const CACHE = "pokie-v70";
 const SHELL = [
   "/", "/index.html", "/manifest.webmanifest", "/growth.js", "/ig-postnatal.js", "/feed-target.js", "/milestones.js", "/vaccines.js", "/motion.js",
   "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png"

@@ -960,6 +960,44 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .away-ok{ width:100%; height:48px; margin-top:12px; border:0; border-radius:16px; font:600 16px var(--f-body); background:var(--accent); color:var(--on-accent, #1b1622); cursor:pointer; }
 .away-bar{ position:absolute; left:0; right:0; bottom:0; height:4px; background:color-mix(in srgb, var(--text) 8%, transparent); }
 .away-bar i{ display:block; height:100%; width:100%; background:var(--accent); transform-origin:left; }
+/* diaper: optional weight (wet only) and stool colour (dirty / both) */
+#sheet-diaper .big3 button[aria-pressed="true"]{ background:color-mix(in srgb, var(--k) 26%, var(--surface)); box-shadow:0 0 0 2px var(--k); color:var(--text); }
+.dp-add{ all:unset; box-sizing:border-box; width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:var(--s2); padding:12px 14px; border-radius:14px; background:color-mix(in srgb, var(--text) 5%, transparent); color:var(--k); font-weight:600; font-size:14.5px; cursor:pointer; }
+.dp-add i{ font-style:normal; font-weight:400; color:var(--text-2); font-size:13px; }
+#dpWBox .stepper{ margin-top:var(--s2); }
+.dp-calc{ text-align:center; font-size:14px; color:var(--text-2); margin-top:6px; min-height:20px; } .dp-calc b{ color:var(--k); font-size:16px; }
+.dp-note{ font-size:12.5px; color:var(--text-2); background:color-mix(in srgb, var(--text) 5%, transparent); border-radius:12px; padding:10px 12px; margin-top:8px; line-height:1.5; }
+.dp-note b{ color:var(--text); font-weight:600; }
+.dp-link{ all:unset; color:var(--k); font-weight:600; cursor:pointer; padding:2px 4px; }
+.dp-dry{ display:flex; gap:8px; margin-top:8px; } .dp-dry .btn{ flex:none; padding:0 16px; min-height:44px; }
+.dp-in{ flex:1; display:flex; align-items:center; gap:6px; background:var(--surface); border-radius:12px; padding:0 12px; min-height:44px; box-shadow:0 0 0 1px var(--line); }
+.dp-in input{ all:unset; flex:1; min-width:0; font:700 18px var(--f-display); color:var(--text); } .dp-in span{ color:var(--text-2); font-size:13px; }
+.dp-in.wide{ background:color-mix(in srgb, var(--text) 5%, transparent); box-shadow:none; }
+.lbl .opt{ font-weight:400; color:var(--text-2); opacity:.8; margin-left:6px; font-size:12px; }
+.stool{ display:grid; grid-template-columns:repeat(5,1fr); gap:6px; }
+.stool button{ all:unset; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:5px; padding:8px 2px; border-radius:14px; font-size:11px; line-height:1.2; color:var(--text-2); text-align:center; cursor:pointer; }
+.stool .sw{ width:32px; height:32px; border-radius:50%; background:var(--c); box-shadow:inset 0 -3px 0 #0003, 0 0 0 1.5px color-mix(in srgb, var(--text) 14%, transparent); position:relative; }
+.stool button[data-c="other"] .sw{ background:conic-gradient(#d9a91f,#a8ae2a,#4d7d2e,#d6772a,#c4302b,#d9a91f); }
+.stool button.flag .sw::after{ content:"!"; position:absolute; right:-4px; top:-4px; width:15px; height:15px; border-radius:50%; background:#f5b85a; color:#2a1a00; font:800 10px/15px var(--f-body); text-align:center; }
+.stool button[aria-pressed="true"]{ background:color-mix(in srgb, var(--c, var(--k)) 18%, transparent); color:var(--text); box-shadow:0 0 0 2px var(--c, var(--k)); }
+.stool button[data-c="other"][aria-pressed="true"]{ --c:var(--k); }
+.dp-text{ width:100%; margin-top:8px; font:inherit; font-size:15px; color:var(--text); background:color-mix(in srgb, var(--text) 5%, transparent); border:0; border-radius:12px; padding:12px 14px; }
+.stool-alert{ margin-top:8px; border-radius:12px; padding:10px 12px; font-size:13px; line-height:1.45; background:color-mix(in srgb, #f5b85a 14%, var(--surface)); border:1px solid color-mix(in srgb, #f5b85a 45%, transparent); }
+.stool-alert b{ display:block; color:#e0a040; }
+#dpSave{ margin-top:var(--s2); }
+#dpSave[disabled]{ opacity:.5; }
+/* PDF options sheet */
+.pdf-it{ display:flex; align-items:center; gap:12px; padding:10px 2px; border-bottom:1px solid var(--line); cursor:pointer; }
+.pdf-it .t{ flex:1; min-width:0; } .pdf-it b{ display:block; font-size:15.5px; font-weight:600; } .pdf-it small{ display:block; color:var(--text-2); font-size:12.5px; }
+.pdf-it .sw{ background:none; border:0; flex:none; padding:6px 0; } .pdf-it .tg{ display:block; }
+.pdf-it .tg.on{ background:var(--k); } .pdf-it .tg.on::after{ transform:translateX(18px); }
+.pdf-rng{ display:flex; flex-wrap:wrap; gap:6px; }
+.pdf-rng button{ padding:9px 13px; border-radius:12px; background:color-mix(in srgb, var(--text) 6%, transparent); color:var(--text-2); font-size:14px; font-weight:600; }
+.pdf-rng button[aria-pressed="true"]{ background:color-mix(in srgb, var(--k) 24%, var(--surface)); color:var(--text); box-shadow:0 0 0 1.5px var(--k); }
+.pdf-dates{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.pdf-sum{ margin-top:var(--s2); font-size:13.5px; color:var(--text-2); background:color-mix(in srgb, var(--text) 5%, transparent); border-radius:12px; padding:10px 12px; }
+.pdf-sum b{ color:var(--text); }
+#pdfGo[disabled]{ opacity:.5; }
 </style>
 </head>
 <body>
@@ -1249,11 +1287,31 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <section class="sheet" id="sheet-diaper" role="dialog" aria-modal="true" aria-labelledby="diaperTitle" hidden>
   <div class="grab"></div>
   <h3 id="diaperTitle">Log a diaper</h3>
-  <div class="hint">One tap logs it. Change the time first if it was earlier.</div>
+  <div class="hint">Pick wet, dirty or both. Weight and colour are optional.</div>
   <div class="for-row hidden" id="diaperFor" role="group" aria-label="For which baby"></div>
-  <div class="big3"><button data-kind="wet">Wet<small>urine</small></button><button data-kind="dirty">Dirty<small>stool</small></button><button data-kind="both">Both<small>wet + dirty</small></button></div>
+  <div class="big3"><button data-kind="wet" aria-pressed="false">Wet<small>urine</small></button><button data-kind="dirty" aria-pressed="false">Dirty<small>stool</small></button><button data-kind="both" aria-pressed="false">Both<small>wet + dirty</small></button></div>
+  <div id="dpWetBox" class="hidden">
+    <button class="dp-add" id="dpAddW" type="button"><span>＋ Add diaper weight</span><i>for urine in ml</i></button>
+    <div id="dpWBox" class="hidden">
+      <div class="stepper">
+        <button class="step" data-dwstep="-1" type="button" aria-label="1 gram less">−</button>
+        <label class="vol"><input id="dpWetG" type="number" inputmode="numeric" min="0" max="999" placeholder="—" aria-label="Wet diaper weight in grams" /><div class="u">g wet diaper</div></label>
+        <button class="step" data-dwstep="1" type="button" aria-label="1 gram more">+</button>
+      </div>
+      <div class="dp-calc" id="dpCalc"></div>
+      <div class="dp-note">Dry diaper counted as <b id="dpDryV">20 g</b> <button type="button" class="dp-link" id="dpDryEdit">Change</button><br>20 g is a rough figure for a newborn diaper; brands and sizes differ and it goes up with each size. <b>For accurate numbers, weigh a clean diaper from your pack</b> and enter it here.
+        <div class="dp-dry hidden" id="dpDryBox"><label class="dp-in"><input id="dpDryG" type="number" inputmode="numeric" min="1" max="150" aria-label="Dry diaper weight in grams" /><span>g dry</span></label><button type="button" class="btn btn-secondary" id="dpDrySave">Save</button></div></div>
+    </div>
+  </div>
+  <div id="dpDirtyBox" class="hidden">
+    <div class="lbl">Stool colour <small class="opt">optional</small></div>
+    <div class="stool" id="dpCols" role="group" aria-label="Stool colour"></div>
+    <input id="dpColNote" class="dp-text hidden" maxlength="80" placeholder="Describe it, e.g. streaks of blood" aria-label="Describe the stool" />
+    <div class="stool-alert hidden" id="dpAlert" role="note"></div>
+  </div>
   <div class="lbl when-h">Time<button class="when-reset hidden" type="button">Use now</button></div>
   <label class="when-btn"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="when-v"></span><span class="when-ch">Change</span><input id="diaperTime" class="when-in" type="datetime-local" aria-label="Diaper time" /></label>
+  <button class="cta" id="dpSave" type="button" disabled>Pick wet, dirty or both</button>
 </section>
 
 <!-- SLEEP SHEET: start now / log a past sleep / wake up -->
@@ -1382,6 +1440,23 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <button class="cta" id="iosOk">Got it</button>
 </section>
 
+<!-- PDF OPTIONS: what goes into a report, and for which period -->
+<section class="sheet" id="sheet-pdf" role="dialog" aria-modal="true" aria-labelledby="pdfTitle" hidden>
+  <div class="grab"></div>
+  <h3 id="pdfTitle">Report</h3>
+  <div class="hint">Share only what the doctor asked for.</div>
+  <div class="lbl">Include</div>
+  <div id="pdfItems"></div>
+  <div class="lbl">Period</div>
+  <div class="pdf-rng" id="pdfRng" role="group" aria-label="Period"></div>
+  <div class="pdf-dates hidden" id="pdfDates">
+    <label class="sl-t"><small>From</small><input id="pdfFrom" type="date" aria-label="From" /></label>
+    <label class="sl-t"><small>To</small><input id="pdfTo" type="date" aria-label="To" /></label>
+  </div>
+  <div class="pdf-sum" id="pdfSum"></div>
+  <button class="cta" id="pdfGo" type="button">Make PDF</button>
+</section>
+
 <!-- INSTALLED: shown once the browser confirms Pokie was added to the phone -->
 <section class="sheet" id="sheet-installed" role="dialog" aria-modal="true" aria-labelledby="instTitle" hidden>
   <div class="grab"></div>
@@ -1432,6 +1507,17 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <div id="editDiaper">
     <div class="seg" id="editKindSeg" role="group" aria-label="Diaper"><span class="thumb"></span>
       <button data-ekind="wet" aria-pressed="false">Wet</button><button data-ekind="dirty" aria-pressed="false">Dirty</button><button data-ekind="both" aria-pressed="false">Both</button>
+    </div>
+    <div id="edDpWet" class="hidden">
+      <div class="lbl">Diaper weight <small class="opt">optional</small></div>
+      <label class="dp-in wide"><input id="edWetG" type="number" inputmode="numeric" min="0" max="999" placeholder="—" aria-label="Wet diaper weight in grams" /><span>g wet diaper</span></label>
+      <div class="dp-calc" id="edDpCalc"></div>
+    </div>
+    <div id="edDpDirty" class="hidden">
+      <div class="lbl">Stool colour <small class="opt">optional</small></div>
+      <div class="stool" id="edCols" role="group" aria-label="Stool colour"></div>
+      <input id="edColNote" class="dp-text hidden" maxlength="80" placeholder="Describe it, e.g. streaks of blood" aria-label="Describe the stool" />
+      <div class="stool-alert hidden" id="edAlert" role="note"></div>
     </div>
   </div>
   <div id="editSleep" class="hidden">
@@ -1558,7 +1644,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="feverTitle">Health</h2></div>
   <div class="panel-in"><div id="feverIn"></div>
     <button class="btn btn-secondary btn-block" id="feverPdf" type="button" style="margin-top:var(--s2)">Export fever report (PDF)</button>
-    <div class="tr-sub" id="feverPdfNote" style="margin-top:var(--s1);text-align:center">Temperatures and medicines from the last 14 days, to share with your paediatrician.</div></div>
+    <div class="tr-sub" id="feverPdfNote" style="margin-top:var(--s1);text-align:center">Choose temperatures, medicines and the period, to share with your paediatrician.</div></div>
 </div>
 <div class="panel" id="trendsPanel" role="dialog" aria-modal="true" aria-labelledby="trendsTitle" hidden>
   <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="trendsTitle">Health</h2></div>
@@ -1573,6 +1659,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="tr-sub" id="feedSum"></div>
       <div class="bars" id="chart"></div>
     </section>
+    <button class="btn btn-secondary btn-block hidden" id="diaperPdf" type="button" style="margin-top:var(--s2)">Export diaper report (PDF)</button>
     <section class="sec card hidden" id="trendsEmpty"><p class="ms-hs" style="margin:0">Nothing to chart yet. Feeds, pumping and sleep you log appear here.</p></section>
   </div>
 </div>
@@ -1845,7 +1932,7 @@ function eventText(e){
     if(e.ml) return { what:`${e.ml} ml ${t}`.trim(), sub: bf || "feed" };
     return e.feedType==="breast" || !e.feedType ? { what:"Breastfeed", sub: bf || "not measured" } : { what:`${t} feed`, sub:"" };
   }
-  if(e.type==="diaper") return { what:(e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty")+" diaper", sub:"" };
+  if(e.type==="diaper") return { what:(e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty")+" diaper", sub:[e.urineMl>0?`≈ ${e.urineMl} ml urine`:"", stoolText(e)].filter(Boolean).join(" · ") };
   if(e.type==="weight"){
     const parts=[]; if(e.kg>0) parts.push(`${(+e.kg).toFixed(2)} kg`); if(e.lengthCm>0) parts.push(`length ${(+e.lengthCm).toFixed(1)} cm`); if(e.hcCm>0) parts.push(`head ${(+e.hcCm).toFixed(1)} cm`);
     const what=parts.join(" · ")||"Measurement";
@@ -3130,12 +3217,62 @@ $("medBtn").onclick = () => {
   closeSheet(); addEvent(data, name);
 };
 
-/* ---------- diaper: one tap logs ---------- */
-qsa("[data-kind]").forEach(b => b.onclick = () => {
-  const k=b.dataset.kind, when=whenOf($("sheet-diaper")), forIds=forPicked("diaperFor");
+/* ---------- diaper: pick wet / dirty / both, optional weight (wet only) and stool colour ---------- */
+// Stool colours a parent may see. Red and pale are flagged; black is normal only in the first days (meconium).
+const STOOL=[["mustard","Mustard yellow","#d9a91f"],["greenyellow","Greenish yellow","#a8ae2a"],["green","Green","#4d7d2e"],["brown","Brown","#8a5a2b"],
+  ["orange","Orange","#d6772a"],["black","Black / tarry","#2a2522"],["red","Red / blood","#c4302b",1],["pale","Pale / white","#e9e2c8",1],["other","Other…",""]];
+const STOOL_BY=Object.fromEntries(STOOL.map(c=>[c[0],c]));
+const STOOL_ALERT={
+  pale:["Pale, white or clay-coloured stool","Show your baby's doctor soon, especially in the first weeks of life. If your hospital gave you a stool colour card, compare with it."],
+  red:["Red stool or blood","Tell your baby's doctor. Note how much and when, and keep the diaper if you can."],
+  black:["Black stool","Normal in the first 2–3 days (meconium). After that, tell your baby's doctor."]
+};
+function stoolText(e){ if(!e || !e.color) return ""; return e.color==="other" ? (e.colorNote||"other colour") : (STOOL_BY[e.color]||["",e.color])[1].toLowerCase(); }
+const DRY_DEFAULT=20;
+function dryG(){ const v=householdRaw && +householdRaw.diaperDryG; return v>0 ? v : DRY_DEFAULT; }
+function paintStool(box, picked){
+  box.innerHTML=STOOL.map(([k,l,c,f])=>`<button type="button" data-c="${k}" class="${f?"flag":""}" style="${c?`--c:${c}`:""}" aria-pressed="${k===picked}"><span class="sw"></span>${l}</button>`).join("");
+}
+function stoolAlert(el, c){ const a=STOOL_ALERT[c]; el.classList.toggle("hidden", !a); if(a) el.innerHTML=`<b>${a[0]}</b>${a[1]}`; }
+let dpKind=null, dpColor=null;
+function paintDiaper(){
+  qsa("#sheet-diaper [data-kind]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.kind===dpKind));
+  $("dpWetBox").classList.toggle("hidden", dpKind!=="wet");
+  $("dpDirtyBox").classList.toggle("hidden", !(dpKind==="dirty"||dpKind==="both"));
+  qsa("#dpCols button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===dpColor));
+  $("dpColNote").classList.toggle("hidden", dpColor!=="other"); stoolAlert($("dpAlert"), dpColor);
+  $("dpDryV").textContent=`${dryG()} g`;
+  const w=nInt("dpWetG"), ml=w>0 ? Math.max(0, w-dryG()) : 0;
+  $("dpCalc").innerHTML = w>0 ? (w>dryG() ? `${w} g − ${dryG()} g dry = <b>≈ ${ml} ml urine</b>` : `Lighter than a dry diaper (${dryG()} g). Check the number.`) : "";
+  const b=$("dpSave"); b.disabled=!dpKind;
+  b.textContent = !dpKind ? "Pick wet, dirty or both" : `Save ${dpKind==="both"?"wet + dirty":dpKind} diaper`;
+}
+function prepDiaper(){
+  dpKind=null; dpColor=null; $("dpWetG").value=""; $("dpColNote").value="";
+  $("dpWBox").classList.add("hidden"); $("dpAddW").classList.remove("hidden"); $("dpDryBox").classList.add("hidden");
+  paintStool($("dpCols"), null); paintDiaper();
+}
+qsa("#sheet-diaper [data-kind]").forEach(b => b.onclick = () => { dpKind=b.dataset.kind; haptic("select"); paintDiaper(); });
+$("dpAddW").onclick=()=>{ $("dpAddW").classList.add("hidden"); $("dpWBox").classList.remove("hidden"); haptic("tap"); setTimeout(()=>$("dpWetG").focus(), 50); };
+$("dpWetG").addEventListener("input", paintDiaper);
+qsa("[data-dwstep]").forEach(b => holdRepeat(b, first => { const v=Math.max(0,Math.min(999,(nInt("dpWetG")||dryG()+20) + (nInt("dpWetG")? +b.dataset.dwstep : 0))); $("dpWetG").value=v||""; paintDiaper(); if(first) haptic("tick"); }));
+$("dpCols").addEventListener("click", e=>{ const b=e.target.closest("button[data-c]"); if(!b) return; dpColor = dpColor===b.dataset.c ? null : b.dataset.c; haptic("select"); paintDiaper(); if(dpColor==="other") setTimeout(()=>$("dpColNote").focus(),50); });
+$("dpDryEdit").onclick=()=>{ $("dpDryBox").classList.toggle("hidden"); $("dpDryG").value=dryG(); };
+$("dpDrySave").onclick=async ()=>{
+  const v=nInt("dpDryG"); if(!(v>0 && v<=150)) return shakeField($("dpDryG"));
+  try{ await updateDoc(doc(db,"households",householdId), { diaperDryG:v }); if(householdRaw) householdRaw.diaperDryG=v; $("dpDryBox").classList.add("hidden"); haptic("success"); showToast(`Dry diaper set to ${v} g for your family`); paintDiaper(); }
+  catch(e){ showToast("Couldn't save. Check your connection"); }
+};
+$("dpSave").onclick = () => {
+  if(!dpKind) return;
+  const when=whenOf($("sheet-diaper")), forIds=forPicked("diaperFor");
+  const data={ type:"diaper", kind:dpKind, t: Timestamp.fromDate(when) };
+  const w=nInt("dpWetG");
+  if(dpKind==="wet" && w>0){ if(w<=dryG()) return shakeField($("dpWetG")); data.wetG=w; data.dryG=dryG(); data.urineMl=w-dryG(); }
+  if((dpKind==="dirty"||dpKind==="both") && dpColor){ data.color=dpColor; const n=$("dpColNote").value.trim(); if(dpColor==="other" && n) data.colorNote=n.slice(0,80); }
   closeSheet();
-  addEvent({ type:"diaper", kind:k, t: Timestamp.fromDate(when) }, lc1(eventText({type:"diaper",kind:k}).what), forIds);
-});
+  addEvent(data, lc1(eventText(data).what)+(data.urineMl?` · ≈ ${data.urineMl} ml`:""), forIds);
+};
 
 /* ---------- pumping (the mother's log) ---------- */
 let pumpSide="B", pumpMins=null;
@@ -3240,7 +3377,7 @@ function prepSheet(name){
     const bt=bftGet(); if(bt){ setFeedType("breast", false); if(bt.done){ bt.done=false; bftSet(bt); } }
     paintBft();
   }
-  if(name==="diaper") paintFor("diaperFor");
+  if(name==="diaper"){ paintFor("diaperFor"); prepDiaper(); }
   if(name==="pump"){
     const last=events.find(e=>e.type==="pump");
     setPumpSide(last && last.side ? last.side : "B");
@@ -3294,7 +3431,7 @@ function openEdit(id){
   if(ev.type==="sleep"){ editSlKind=ev.kind==="night"?"night":"nap"; $("editSlStart").value=toInput(toDate(ev.t)); $("editSlEnd").value=ev.end?toInput(toDate(ev.end)):""; paintEditSleep(); }
   if(ev.type==="feed"){ editType=ev.feedType||"breast"; $("editMl").value = ev.ml || ""; editSide=ev.side||null; $("editMins").value=ev.mins||""; paintEditSides(); }
   if(ev.type==="pump"){ editPSide=ev.side||"B"; $("editPMl").value=ev.ml||""; qsa("#editPSides button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.epside===editPSide)); }
-  if(ev.type==="diaper"){ editKind=ev.kind||"wet"; }
+  if(ev.type==="diaper"){ editKind=ev.kind||"wet"; edColor=ev.color||null; $("edWetG").value=ev.wetG||""; $("edColNote").value=ev.colorNote||""; paintStool($("edCols"), edColor); paintEdDiaper(); }
   if(ev.type==="weight"){ $("editKg").value=ev.kg>0?(+ev.kg).toFixed(2):""; $("editLen").value=ev.lengthCm>0?(+ev.lengthCm).toFixed(1):""; $("editHc").value=ev.hcCm>0?(+ev.hcCm).toFixed(1):""; }
   $("editTime").value = toInput(toDate(ev.t));
   openSheet("edit");
@@ -3307,7 +3444,18 @@ qsa("#editSides button").forEach(b => b.onclick = () => { editSide = editSide===
 qsa("#editPSides button").forEach(b => b.onclick = () => { editPSide=b.dataset.epside; qsa("#editPSides button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.epside===editPSide)); haptic("select"); });
 qsa("[data-emstep]").forEach(b => holdRepeat(b, first => { $("editMins").value=Math.max(0,Math.min(120,nInt("editMins")+ +b.dataset.emstep))||""; if(first) haptic("tick"); }));
 qsa("[data-epstep]").forEach(b => holdRepeat(b, first => { $("editPMl").value=Math.max(0,Math.min(600,nInt("editPMl")+ +b.dataset.epstep))||""; if(first){ A($("editPMl"), { scale:[1.08,1] }, SPRING); haptic("tick"); } }));
-qsa("#editKindSeg button").forEach(b => b.onclick = () => { editKind=b.dataset.ekind; setSeg($("editKindSeg"),"data-ekind",editKind,true); $("editIcon").innerHTML=ICON[editKind]; haptic("select"); });
+qsa("#editKindSeg button").forEach(b => b.onclick = () => { editKind=b.dataset.ekind; setSeg($("editKindSeg"),"data-ekind",editKind,true); $("editIcon").innerHTML=ICON[editKind]; haptic("select"); paintEdDiaper(); });
+let edColor=null;
+function edDry(){ return (editing && editing.dryG) || dryG(); }
+function paintEdDiaper(){
+  $("edDpWet").classList.toggle("hidden", editKind!=="wet");
+  $("edDpDirty").classList.toggle("hidden", !(editKind==="dirty"||editKind==="both"));
+  qsa("#edCols button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===edColor));
+  $("edColNote").classList.toggle("hidden", edColor!=="other"); stoolAlert($("edAlert"), edColor);
+  const w=nInt("edWetG"); $("edDpCalc").innerHTML = w>edDry() ? `${w} g − ${edDry()} g dry = <b>≈ ${w-edDry()} ml urine</b>` : w>0 ? `Lighter than a dry diaper (${edDry()} g)` : "";
+}
+$("edWetG").addEventListener("input", paintEdDiaper);
+$("edCols").addEventListener("click", e=>{ const b=e.target.closest("button[data-c]"); if(!b) return; edColor = edColor===b.dataset.c ? null : b.dataset.c; haptic("select"); paintEdDiaper(); });
 qsa("[data-estep]").forEach(b => holdRepeat(b, first => {
   const to=Math.max(0,Math.min(500,(parseInt($("editMl").value,10)||0) + +b.dataset.estep));
   $("editMl").value = (!to && editType==="breast") ? "" : to;
@@ -3340,7 +3488,14 @@ $("editSave").onclick = async () => {
     data.side=editPSide; data.ml=ml;
     if(ml!==prev.ml || editPSide!=="B"){ delete data.mlL; delete data.mlR; }
   }
-  if(ev.type==="diaper") data.kind=editKind;
+  if(ev.type==="diaper"){
+    data.kind=editKind;
+    const w=nInt("edWetG");
+    if(editKind==="wet" && w>0){ if(w<=edDry()) return shakeField($("edWetG")); data.wetG=w; data.dryG=edDry(); data.urineMl=w-edDry(); }
+    else { delete data.wetG; delete data.dryG; delete data.urineMl; }
+    if((editKind==="dirty"||editKind==="both") && edColor){ data.color=edColor; const n=$("edColNote").value.trim(); if(edColor==="other" && n) data.colorNote=n.slice(0,80); else delete data.colorNote; }
+    else { delete data.color; delete data.colorNote; }
+  }
   if(ev.type==="sleep"){
     const a=$("editSlStart").value, b=$("editSlEnd").value;
     if(!a) return shakeField($("editSlStart"));
@@ -3467,7 +3622,7 @@ function renderFever(){
       <div class="pw-leg"><span><i style="background:var(--c-med)"></i>Temperature °F</span><span><i style="background:var(--c-pump)"></i>Medicine given</span></div></section>
       <section class="sec card"><h3>Readings and doses</h3>${rows}</section>`
     : `<section class="sec card"><h3>No fever logged</h3><div class="fd-tip">Log temperatures and medicine doses from the Fever &amp; medicine tile. They show here as a chart you can export for your paediatrician.</div></section>`;
-  $("feverPdf").classList.toggle("hidden", !(temps.length||meds.length)); $("feverPdfNote").classList.toggle("hidden", !(temps.length||meds.length));
+  { const any=events.some(e=>e.type==="temp"||e.type==="med"); $("feverPdf").classList.toggle("hidden", !any); $("feverPdfNote").classList.toggle("hidden", !any); }
 }
 
 /* ============================================================
@@ -3545,14 +3700,15 @@ function growthSVG(kind, pts, W, H){
   s+=`<text x="${(pl+(W-pl-pr)/2).toFixed(1)}" y="${H-4}" text-anchor="middle" font-size="11" fill="#6d6880">${f.preterm?"Corrected age":"Age"} (months)</text><text x="12" y="${pt+(H-pt-pb)/2}" font-size="11" fill="#6d6880" transform="rotate(-90 12 ${pt+(H-pt-pb)/2})" text-anchor="middle">${g.unit}</text>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Helvetica, Arial, sans-serif"><rect width="${W}" height="${H}" fill="#fff"/>${s}</svg>`;
 }
-async function growthPdf(){
+async function growthPdf(o){
   const f=babyFacts(); if(!f.dob || !(f.sex==="boys"||f.sex==="girls")){ showToast("Add birth date and sex in settings first"); return; }
-  const ms=events.filter(e=>e.type==="weight").sort((a,b)=>toDate(a.t)-toDate(b.t));
-  if(!ms.length){ showToast("No measurements yet"); return; }
+  const ON=o.on, KEYS=["kg","len","hc"].filter(k=>ON.has(k));
+  const ms=events.filter(e=>e.type==="weight" && inPeriod(e,o) && KEYS.some(k=>e[GM[k].key]>0)).sort((a,b)=>toDate(a.t)-toDate(b.t));
+  if(!ms.length){ showToast("No measurements in that period"); return; }
   const { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" });
-  let y=pdfHead(doc, "Growth chart", `WHO Child Growth Standards${f.preterm?", plotted by corrected age (INTERGROWTH-21st centiles before 64 weeks PMA in the table)":""}`);
+  let y=pdfHead(doc, KEYS.length===1 ? `${GM[KEYS[0]].name==="Head"?"Head circumference":GM[KEYS[0]].name} chart` : "Growth chart", `${periodText(o)} | WHO Child Growth Standards${f.preterm?", plotted by corrected age (INTERGROWTH-21st centiles before 64 weeks PMA in the table)":""}`);
   const ageX=t=>((t-f.dob)/864e5 - (f.preterm?f.early:0))/MO;
-  for(const kind of ["kg","len","hc"]){
+  for(const kind of KEYS){
     const g=GM[kind], pts=ms.filter(e=>e[g.key]>0).map(e=>({ x:ageX(toDate(e.t)), y:+e[g.key] }));
     if(!pts.length) continue;
     const svg=growthSVG(kind, pts, 720, 300); if(!svg) continue;
@@ -3564,25 +3720,27 @@ async function growthPdf(){
   // table
   if(y>200){ doc.addPage(); y=16; } else y+=4;
   doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("Measurements", 14, y); y+=7;
-  const cols=[[14,"Date"],[40,"Age"],[66,f.preterm?"Corrected age":""],[96,"Weight"],[130,"Length"],[164,"Head"]];
+  const cols=[[14,"Date"],[40,"Age"],[66,f.preterm?"Corrected age":""], ...KEYS.map((k,i)=>[96+i*34, GM[k].name])];
   const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
   headRow();
   const cell=(kind,e)=>{ const g=GM[kind], v=e[g.key]; if(!(v>0)) return "-"; const pc=measPc(kind,+v,toDate(e.t)); return `${(+v).toFixed(g.dec)} ${g.unit}${pc!=null?` (${pctText(pc)})`:""}`; };
   ms.forEach(e=>{ const t=toDate(e.t), act=(t-f.dob)/864e5;
     if(y>282){ doc.addPage(); y=16; headRow(); }
     const corr = f.preterm ? (act<f.early ? `${Math.floor((f.gaW*7+f.gaD+act)/7)} wk PMA` : ageText(act-f.early, f.corr)) : "";
-    const row=[t.toLocaleDateString([], { day:"numeric", month:"short", year:"2-digit" }), ageText(act, f.dob), corr, cell("kg",e), cell("len",e), cell("hc",e)];
+    const row=[t.toLocaleDateString([], { day:"numeric", month:"short", year:"2-digit" }), ageText(act, f.dob), corr, ...KEYS.map(k=>cell(k,e))];
     doc.setFontSize(9); row.forEach((v,i)=>doc.text(pdfSafe(v), cols[i][0], y)); y+=6; });
   y+=4; doc.setFontSize(8); doc.setTextColor(120,115,130);
   doc.text(doc.splitTextToSize(pdfSafe(`Centiles in brackets. ${f.preterm?"For a preterm baby, INTERGROWTH-21st postnatal standards are used up to 64 weeks postmenstrual age, then WHO by corrected age. ":""}Logged by the family in Pokie Tracker; check against clinic measurements.`), 182), 14, y);
   pdfFoot(doc);
   await pdfOut(doc, `growth-${f.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${ymd(new Date())}.pdf`, `${f.name}: growth chart`);
 }
-async function feverPdf(){
-  const { temps, meds }=feverData(14); if(!temps.length && !meds.length){ showToast("Nothing logged in the last 14 days"); return; }
+async function feverPdf(o){
+  const temps=o.on.has("temp") ? events.filter(e=>e.type==="temp" && inPeriod(e,o)).sort((a,b)=>toDate(a.t)-toDate(b.t)) : [];
+  const meds=o.on.has("med") ? events.filter(e=>e.type==="med" && inPeriod(e,o)).sort((a,b)=>toDate(a.t)-toDate(b.t)) : [];
+  if(!temps.length && !meds.length){ showToast("Nothing logged in that period"); return; }
   const f=babyFacts(), { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" });
   const hi=temps.reduce((m,e)=>!m||tempF(e)>tempF(m)?e:m,null);
-  let y=pdfHead(doc, "Fever and medicine log", `Last 14 days · ${temps.length} temperature reading${temps.length===1?"":"s"}${hi?`, highest ${fmtTemp(hi)}`:""} · ${meds.length} medicine dose${meds.length===1?"":"s"}`.replace(/·/g,"|"));
+  let y=pdfHead(doc, !meds.length ? "Temperature log" : !temps.length ? "Medicine log" : "Fever and medicine log", `${periodText(o)} · ${temps.length} temperature reading${temps.length===1?"":"s"}${hi?`, highest ${fmtTemp(hi)}`:""} · ${meds.length} medicine dose${meds.length===1?"":"s"}`.replace(/·/g,"|"));
   if(temps.length){
     const svg=feverSVG(temps, meds, 720, 300, { col:{ line:"#d23c3c", grid:"#e6e2ec", text:"#6d6880", fever:"#d23c3c", med:"#7a5aa6", bg:"#ffffff", bgDot:"#ffffff" } });
     doc.addImage(await svgPng(svg,720,300), "PNG", 14, y, 182, 75.8); y+=79;
@@ -3604,8 +3762,120 @@ async function feverPdf(){
   pdfFoot(doc);
   await pdfOut(doc, `fever-${f.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${ymd(new Date())}.pdf`, `${f.name}: fever log`);
 }
-$("growthPdf").onclick=()=>withPdf($("growthPdf"), growthPdf);
-$("feverPdf").onclick=()=>withPdf($("feverPdf"), feverPdf);
+/* ---------- report options: pick what goes in and the period, then make the PDF ---------- */
+const PDFK={
+  growth:{ title:"Growth report", k:"meas", fn:()=>growthPdf, items:[["kg","Weight","chart, table and centiles"],["len","Length",""],["hc","Head size",""]],
+           count:(id,o)=>events.filter(e=>e.type==="weight" && inPeriod(e,o) && e[GM[id].key]>0).length, def:{ on:["kg","len","hc"], p:"all" } },
+  fever:{ title:"Fever report", k:"med", fn:()=>feverPdf, items:[["temp","Temperatures","with a chart"],["med","Medicines","name, dose and reason"]],
+           count:(id,o)=>events.filter(e=>e.type===id && inPeriod(e,o)).length, def:{ on:["temp","med"], p:"14" } },
+  diaper:{ title:"Diaper report", k:"diaper", fn:()=>diaperPdf, items:[["daily","Daily summary","wet and dirty counts, urine from weighed diapers"],["colours","Stool colours","and any notes"],["list","Every diaper","one line each, with time and who changed it"]],
+           count:(id,o)=>events.filter(e=>e.type==="diaper" && inPeriod(e,o) && (id!=="colours" || e.color)).length, def:{ on:["daily","colours"], p:"7" } }
+};
+const PERIODS=[["7","1 week"],["14","2 weeks"],["30","1 month"],["90","3 months"],["all","All"],["custom","Custom…"]];
+let pdfKind=null, pdfO=null;
+function inPeriod(e,o){ const t=+toDate(e.t); return t>=o.from && t<=o.to; }
+function periodText(o){ const d=x=>new Date(x).toLocaleDateString([], { day:"numeric", month:"short", year:"numeric" }); return o.p==="all" ? `All entries, up to ${d(o.to)}` : `${d(o.from)} - ${d(o.to)}`; }
+function pdfRange(st){
+  const now=Date.now();
+  if(st.p==="custom"){ const a=st.from?new Date(st.from+"T00:00"):new Date(now-30*864e5), b=st.to?new Date(st.to+"T23:59:59"):new Date(now); return { from:+a, to:+b }; }
+  if(st.p==="all") return { from:0, to:now };
+  return { from:+day0(new Date(now-(+st.p-1)*864e5)), to:now };
+}
+function openPdf(kind){
+  pdfKind=kind; const K=PDFK[kind];
+  let st=null; try{ st=JSON.parse(localStorage.getItem("pokie.pdf."+kind)||"null"); }catch(e){}
+  st=Object.assign({}, K.def, st||{}); st.on=new Set(st.on);
+  pdfO=st;
+  $("sheet-pdf").style.setProperty("--k", `var(--c-${K.k})`);
+  $("pdfTitle").textContent=K.title;
+  $("pdfFrom").value=st.from||ymd(new Date(Date.now()-30*864e5)); $("pdfTo").value=st.to||ymd(new Date());
+  paintPdf(); openSheet("pdf");
+}
+function paintPdf(){
+  const K=PDFK[pdfKind], st=pdfO, r=pdfRange({ ...st, from:$("pdfFrom").value, to:$("pdfTo").value }), o={ ...st, ...r };
+  $("pdfItems").innerHTML=K.items.map(([id,l,sub])=>{ const on=st.on.has(id), n=K.count(id,o);
+    return `<div class="pdf-it" data-pi="${id}"><span class="t"><b>${l}</b><small>${[sub, `${n} in this period`].filter(Boolean).join(" · ")}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" aria-label="${l}"><span class="tg ${on?"on":""}"></span></button></div>`; }).join("");
+  $("pdfRng").innerHTML=PERIODS.map(([v,l])=>`<button type="button" data-pp="${v}" aria-pressed="${st.p===v}">${l}</button>`).join("");
+  $("pdfDates").classList.toggle("hidden", st.p!=="custom");
+  const picked=K.items.filter(([id])=>st.on.has(id)), tot=picked.reduce((a,[id])=>Math.max(a, K.count(id,o)),0);
+  $("pdfSum").innerHTML = picked.length ? `You'll share <b>${esc(picked.map(x=>x[1]).join(", "))}</b> · <b>${esc(periodText(o).replace(/ - /," – "))}</b>${tot?"":" · nothing logged in this period"}` : "Pick at least one thing to include.";
+  $("pdfGo").disabled=!picked.length || !tot;
+}
+$("pdfItems").addEventListener("click", e=>{ const r=e.target.closest(".pdf-it"); if(!r) return; const id=r.dataset.pi; pdfO.on.has(id)?pdfO.on.delete(id):pdfO.on.add(id); haptic("select"); paintPdf(); });
+$("pdfRng").addEventListener("click", e=>{ const b=e.target.closest("button[data-pp]"); if(!b) return; pdfO.p=b.dataset.pp; haptic("select"); paintPdf(); });
+["pdfFrom","pdfTo"].forEach(id=>$(id).addEventListener("change", paintPdf));
+$("pdfGo").onclick=()=>{
+  const st=pdfO; st.from=$("pdfFrom").value; st.to=$("pdfTo").value;
+  try{ localStorage.setItem("pokie.pdf."+pdfKind, JSON.stringify({ ...st, on:[...st.on] })); }catch(e){}
+  const o={ ...st, ...pdfRange(st) }, fn=PDFK[pdfKind].fn();
+  withPdf($("pdfGo"), async ()=>{ await fn(o); closeSheet(); });
+};
+$("growthPdf").onclick=()=>openPdf("growth");
+$("feverPdf").onclick=()=>openPdf("fever");
+$("diaperPdf").onclick=()=>openPdf("diaper");
+
+async function diaperPdf(o){
+  const ds=events.filter(e=>e.type==="diaper" && inPeriod(e,o)).sort((a,b)=>toDate(a.t)-toDate(b.t));
+  if(!ds.length){ showToast("No diapers in that period"); return; }
+  const f=babyFacts(), { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" });
+  const wet=ds.filter(e=>e.kind!=="dirty"), dirty=ds.filter(e=>e.kind!=="wet"), weighed=ds.filter(e=>e.urineMl>0);
+  const first=day0(toDate(ds[0].t)), last=day0(new Date(Math.min(o.to, Date.now()))), nDays=Math.max(1, Math.round((last-first)/864e5)+1);
+  let y=pdfHead(doc, "Diaper report", `${periodText(o)} | ${ds.length} diapers`);
+  // key numbers
+  const kp=[[`${(wet.length/nDays).toFixed(1)}`,"wet a day"],[`${(dirty.length/nDays).toFixed(1)}`,"dirty a day"],
+            weighed.length?[`~${Math.round(weighed.reduce((a,e)=>a+e.urineMl,0)/weighed.length)} ml`,`avg urine (${weighed.length} weighed)`]:["-","no diapers weighed"]];
+  kp.forEach(([v,l],i)=>{ const x=14+i*61; doc.setFillColor(243,246,250); doc.roundedRect(x,y,58,17,2,2,"F"); doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(30,25,40); doc.text(pdfSafe(v),x+4,y+8); doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(100,95,110); doc.text(pdfSafe(l),x+4,y+13.5); });
+  y+=25;
+  const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const dot=(c,x,yy)=>{ const sc=STOOL_BY[c]; const col=sc&&sc[2]?rgb(sc[2]):[150,150,160]; doc.setFillColor(...col); doc.setDrawColor(180,175,190); doc.circle(x,yy,1.5,"FD"); };
+  const flagged=e=>e.color==="red"||e.color==="pale"||(e.color==="black" && f.dob && (toDate(e.t)-f.dob)/864e5>3)||e.color==="other";
+  const who=e=>(whoName(e.createdBy)||"").replace(/^You$/,(currentUser&&currentUser.displayName||"").split(" ")[0]||"");
+  if(o.on.has("daily") || o.on.has("colours")){
+    doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("By day", 14, y); y+=7;
+    const D=o.on.has("daily"), C=o.on.has("colours");
+    const cols=[[14,"Day"], ...(D?[[50,"Wet"],[66,"Dirty"],[84,"Urine (weighed)"]]:[]), ...(C?[[D?122:50,"Stool colours and notes"]]:[])];
+    const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
+    headRow();
+    const days=new Map(); ds.forEach(e=>{ const k=ymd(toDate(e.t)); if(!days.has(k)) days.set(k,[]); days.get(k).push(e); });
+    [...days.keys()].sort().reverse().forEach(k=>{
+      const L=days.get(k), w=L.filter(e=>e.kind!=="dirty"), d=L.filter(e=>e.kind!=="wet"), wg=L.filter(e=>e.urineMl>0), cs=L.filter(e=>e.color);
+      const notes=cs.filter(e=>e.color==="other"&&e.colorNote).map(e=>`"${e.colorNote}"`);
+      const rowH=notes.length?10:6;
+      if(y+rowH>284){ doc.addPage(); y=16; headRow(); }
+      if(cs.some(flagged)){ doc.setFillColor(255,244,228); doc.rect(14,y-4,182,rowH,"F"); }
+      doc.setFontSize(9); doc.setTextColor(30,25,40);
+      doc.text(pdfSafe(new Date(k+"T12:00").toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" })), 14, y);
+      if(D){ doc.text(String(w.length),50,y); doc.text(String(d.length),66,y); doc.text(wg.length?`${wg.length} | ${wg.reduce((a,e)=>a+e.urineMl,0)} ml`:"-",84,y); }
+      if(C){ let x=D?122:50; cs.forEach(e=>{ if(x<192){ dot(e.color,x+1.5,y-1.2); x+=4.5; } });
+        const named=[...new Set(cs.filter(e=>e.color!=="other").map(e=>STOOL_BY[e.color][1].toLowerCase()))].join(", ");
+        const txt=doc.splitTextToSize(pdfSafe([named, ...notes].filter(Boolean).join("; ")), 196-(D?122:50)-2-Math.min(cs.length,12)*4.5);
+        if(txt.length){ doc.setFontSize(8); doc.setTextColor(90,85,100); doc.text(txt.slice(0,2), x+1, y); doc.setTextColor(30,25,40); } }
+      y+=rowH;
+    });
+    y+=3;
+  }
+  if(o.on.has("list")){
+    if(y>250){ doc.addPage(); y=16; }
+    doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("Every diaper", 14, y); y+=7;
+    const cols=[[14,"Date"],[48,"Time"],[66,"Kind"],[92,"Urine"],[116,"Colour / note"],[176,"Changed by"]];
+    const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
+    headRow();
+    [...ds].reverse().forEach(e=>{
+      if(y>284){ doc.addPage(); y=16; headRow(); }
+      const t=toDate(e.t); doc.setFontSize(9);
+      if(flagged(e)){ doc.setFillColor(255,244,228); doc.rect(14,y-4,182,6,"F"); }
+      if(e.color) dot(e.color,117.5,y-1.2);
+      [t.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" }), fmtTime(t), e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty", e.urineMl>0?`${e.urineMl} ml (${e.wetG} g)`:"", e.color?stoolText(e):"", who(e)]
+        .forEach((v,i)=>{ const txt=doc.splitTextToSize(pdfSafe(v), i===4?56:i===5?20:30)[0]||""; doc.text(txt, cols[i][0]+(i===4&&e.color?4:0), y); });
+      y+=6;
+    });
+  }
+  y+=4; if(y>278){ doc.addPage(); y=16; }
+  doc.setFontSize(8); doc.setTextColor(120,115,130);
+  doc.text(doc.splitTextToSize(pdfSafe(`Urine = weighed wet diaper minus the dry diaper weight the family set (${dryG()} g now; each entry keeps the value used). 1 g of urine is taken as 1 ml. Diapers that were not weighed are counted but not measured; dirty diapers are never weighed. Shaded rows: a stool colour or note worth a look. Logged by the family in Pokie Tracker.`), 182), 14, y);
+  pdfFoot(doc);
+  await pdfOut(doc, `diapers-${f.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${ymd(new Date())}.pdf`, `${f.name}: diaper report`);
+}
 function openHealth(tab, quiet){
   if(tab && htabOn(tab)) hTab=tab;
   if(!htabOn(hTab)){ const f=HTABS.find(t=>htabOn(t[0])); if(!f) return; hTab=f[0]; }
@@ -4692,6 +4962,7 @@ function renderTrends(){
   renderSleepChart(sleeps); renderPumpChart(pumps, feeds); renderFeedChart(feeds);
   const none=["sleepWrap","pumpWrap","trendWrap"].every(id=>$(id).classList.contains("hidden"));
   $("trHead").classList.toggle("hidden", none); $("trendsEmpty").classList.toggle("hidden", !none);
+  $("diaperPdf").classList.toggle("hidden", !events.some(e=>e.type==="diaper"));
 }
 function renderSleepChart(sleeps){
   if(!sleeps.length || !trk("sleep")){ hide("sleepWrap"); return; }

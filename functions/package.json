@@ -1,6 +1,6 @@
 {
   "name": "pokie-functions",
-  "description": "Pokie Tracker server jobs: daily wipe of deleted households; forwarding hello@pokietracker.in mail to Gmail",
+  "description": "Pokie Tracker server jobs: daily wipe of deleted households; forwarding hello@pokietracker.in mail to Gmail; waking Android phones when entries change",
   "engines": {
     "node": "22"
   },

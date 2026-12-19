@@ -324,8 +324,28 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .msg-btn{ position:relative; }
 .msg-dot{ position:absolute; top:6px; right:5px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--c-med, #f07c7c); color:#fff; font:700 10.5px/16px var(--f-body, sans-serif); font-style:normal; text-align:center; box-shadow:0 0 0 2px var(--bg); }
 .msg-btn.read .msg-dot{ display:none; }
-.msg-card p{ margin:0 0 var(--s2); } .msg-card ul{ margin:0 0 var(--s2); padding-left:20px; } .msg-card li{ margin-bottom:8px; }
-.msg-ok{ color:var(--text); background:color-mix(in srgb, var(--c-diaper, #6fd3c1) 15%, transparent); padding:12px 14px; border-radius:12px; }
+.mz-in{ padding-bottom:140px; }
+.mh{ position:relative; overflow:hidden; display:flex; gap:var(--s2); align-items:center; padding:20px 16px 20px 18px; border-radius:24px; margin-top:var(--s1);
+  background:radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c-feed) 34%, transparent), transparent 60%), radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--c-sleep) 26%, transparent), transparent 60%), var(--surface);
+  box-shadow:inset 0 0 0 1px var(--line); }
+.mh-tx{ flex:1; min-width:0; } .mh-tx p{ color:var(--text-2); font-size:var(--t-14); margin:6px 0 0; }
+.mh-pill{ display:inline-block; font:700 11px var(--f-body); letter-spacing:.02em; padding:4px 9px; border-radius:var(--r-pill); background:color-mix(in srgb, var(--c-feed) 22%, transparent); color:var(--text); }
+.mh-h{ font:700 26px/1.12 var(--f-display); margin:10px 0 0; color:var(--text); }
+.mh-ph{ flex:0 0 112px; height:190px; border-radius:22px; padding:6px; background:var(--text); box-shadow:0 14px 30px -10px rgba(0,0,0,.45); transform:rotate(4deg); margin-right:-4px; }
+.mh-scr{ height:100%; border-radius:17px; background:var(--bg); padding:14px 10px; display:flex; flex-direction:column; }
+.mh-time{ font:700 22px var(--f-display); color:var(--c-feed); } .mh-sub{ font-size:10px; color:var(--text-2); }
+.mh-bar{ height:5px; border-radius:3px; background:color-mix(in srgb, var(--c-feed) 18%, transparent); margin:10px 0; } .mh-bar i{ display:block; height:100%; width:62%; border-radius:3px; background:var(--c-feed); }
+.mh-btn{ font:700 10.5px var(--f-body); text-align:center; padding:7px 0; border-radius:9px; background:var(--c-feed); color:var(--bg); }
+.mh-al{ margin-top:auto; display:flex; align-items:center; gap:4px; font-size:9.5px; color:var(--text-2); } .mh-al svg{ width:11px; height:11px; color:var(--c-feed); }
+.mf{ display:flex; gap:14px; align-items:flex-start; margin-top:10px; padding:14px; border-radius:18px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); }
+.mf-ic{ flex:none; width:42px; height:42px; border-radius:13px; display:grid; place-items:center; background:color-mix(in srgb, var(--k) 18%, transparent); color:var(--k); } .mf-ic svg{ width:22px; height:22px; }
+.mf b{ font-size:var(--t-16); } .mf p{ margin:3px 0 0; color:var(--text-2); font-size:var(--t-14); line-height:1.45; }
+.mq{ margin:var(--s3) 4px 0; font:500 17px/1.5 var(--f-display); color:var(--text); } .mq span{ display:block; margin-top:8px; font:600 13px var(--f-body); color:var(--text-2); }
+.mnote{ margin:12px 4px 0; }
+.mcta{ position:absolute; left:0; right:0; bottom:0; padding:14px var(--s2) calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 70%, transparent); }
+.mcta > div{ max-width:var(--col); margin:0 auto; } .mcta small{ display:block; text-align:center; color:var(--text-2); font-size:12.5px; margin-top:8px; }
+.mok{ display:flex; gap:12px; align-items:center; padding:14px; border-radius:16px; background:color-mix(in srgb, var(--c-diaper) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-diaper) 35%, transparent); }
+.mok svg{ flex:none; width:28px; height:28px; padding:5px; border-radius:50%; background:var(--c-diaper); color:var(--bg); } .mok b{ display:block; } .mok small{ color:var(--text-2); font-size:13px; text-align:left; margin:0; }
 .panel{ position:fixed; inset:0; z-index:30; background:var(--bg); display:flex; flex-direction:column; }
 .panel-in{ flex:1; overflow-y:auto; padding:var(--s2) var(--s2) var(--s5); max-width:var(--col); width:100%; margin:0 auto; }
 .panel-top{ display:flex; align-items:center; gap:4px; padding:10px var(--s2) 10px var(--s1); border-bottom:1px solid var(--line); max-width:var(--col); width:100%; margin:0 auto; }
@@ -1672,20 +1692,45 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
 <!-- SETTINGS PANEL -->
 <div class="panel" id="msgPanel" role="dialog" aria-modal="true" aria-labelledby="msgTitle" hidden>
-  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="msgTitle">Pokie for Android</h2></div>
-  <div class="panel-in"><section class="sec card msg-card">
-    <p><b>Thank you for trusting Pokie.</b> Looking after a newborn is hard enough, so we've tried to keep Pokie simple, quiet and out of the way, so your focus stays on your baby.</p>
-    <p>We're proud to open the <b>beta of Pokie for Android</b>. It has everything you love about Pokie, plus a few new things:</p>
-    <ul>
-      <li><b>Feed alarms.</b> Have an alarm ring a set time after every feed (1½, 2, 3 hours or any time you choose), or at fixed times of day. When your partner logs a feed, the alarm moves by itself, so you never miss a feed or wake up for nothing. You can keep alarms to nights, days or your own hours.</li>
-      <li><b>Home-screen widgets.</b> See how long since the last feed and today's total, and log a feed or a diaper in one tap.</li>
-      <li><b>Breastfeeding timer in your notifications.</b> Switch sides or stop without opening the app.</li>
-    </ul>
-    <div id="msgAsk"><p>Want to try it? Tap below. We'll add your Google account (<span id="msgEmail"></span>) to the beta on Google Play and email you the download link soon.</p>
-      <button class="btn btn-primary btn-block" id="msgYes">I'm interested</button></div>
-    <div id="msgDone" hidden><p class="msg-ok"><b>You're on the list.</b> We'll email the download link to <span id="msgEmail2"></span> soon.</p></div>
-    <p class="note">The beta is for Android phones. On an iPhone or computer, Pokie on the web keeps working just as it does now.</p>
-  </section></div>
+  <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="msgTitle">From Pokie</h2></div>
+  <div class="panel-in mz-in">
+    <section class="mh">
+      <div class="mh-tx">
+        <span class="mh-pill">New · Beta</span>
+        <h3 class="mh-h">Pokie, now on Android</h3>
+        <p>Everything you love about Pokie, plus alarms and widgets that work even when the app is closed.</p>
+      </div>
+      <div class="mh-ph" aria-hidden="true">
+        <div class="mh-scr">
+          <div class="mh-time">2h 15m</div><div class="mh-sub">since last feed</div>
+          <div class="mh-bar"><i></i></div>
+          <div class="mh-btn">+ Log feed</div>
+          <div class="mh-al"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Next feed 16:30</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="mf" style="--k:var(--c-feed)">
+      <span class="mf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+      <div><b>Feed alarms</b><p>Rings 1½, 2, 3 hours, or any time you choose, after every feed. When your partner logs a feed, it moves by itself. Keep it to nights, days or your own hours.</p></div>
+    </div>
+    <div class="mf" style="--k:var(--c-diaper)">
+      <span class="mf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 14v6M14 17h6"/></svg></span>
+      <div><b>Home screen widgets</b><p>Time since the last feed and today's total at a glance. Log a feed or a diaper in one tap.</p></div>
+    </div>
+    <div class="mf" style="--k:var(--c-pump)">
+      <span class="mf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M10 2h4"/></svg></span>
+      <div><b>Timer in your notifications</b><p>Breastfeeding timer you can switch sides on or stop, without opening the app.</p></div>
+    </div>
+
+    <p class="mq">Looking after a newborn is hard enough. We keep Pokie simple, quiet and out of the way, so your focus stays on your baby. <b>Thank you for trusting us.</b><span>Team Pokie</span></p>
+    <p class="note mnote">For Android phones. On an iPhone or computer, Pokie on the web keeps working as it does now.</p>
+  </div>
+  <div class="mcta">
+    <div id="msgAsk"><button class="btn btn-primary btn-block" id="msgYes">I'm interested</button>
+      <small>We'll add <span id="msgEmail"></span> to the beta on Google Play and email you the download link soon.</small></div>
+    <div id="msgDone" hidden><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>You're on the list</b><small>We'll email the download link to <span id="msgEmail2"></span> soon.</small></span></div></div>
+  </div>
 </div>
 <div class="panel" id="settingsPanel" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
   <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="settingsTitle">Settings</h2></div>

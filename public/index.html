@@ -346,6 +346,36 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .mcta > div{ max-width:var(--col); margin:0 auto; } .mcta small{ display:block; text-align:center; color:var(--text-2); font-size:12.5px; margin-top:8px; }
 .mok{ display:flex; gap:12px; align-items:center; padding:14px; border-radius:16px; background:color-mix(in srgb, var(--c-diaper) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-diaper) 35%, transparent); }
 .mok svg{ flex:none; width:28px; height:28px; padding:5px; border-radius:50%; background:var(--c-diaper); color:var(--bg); } .mok b{ display:block; } .mok small{ color:var(--text-2); font-size:13px; text-align:left; margin:0; }
+/* head-size guide: pops over the Measure sheet the first time Head is used, or from "How to measure" */
+.hcg{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:var(--scrim, rgba(10,12,18,.5)); }
+.hcg[hidden]{ display:none; }
+.hcg-p{ width:100%; max-width:var(--col); background:var(--surface); border-radius:var(--r-sheet, 26px) var(--r-sheet, 26px) 0 0; padding:10px var(--s2) calc(var(--s3) + env(safe-area-inset-bottom)); animation:hcgUp .3s ease-out; max-height:94%; overflow:auto; }
+@keyframes hcgUp{ from{ transform:translateY(40px); opacity:0; } }
+.hcg-h{ display:flex; align-items:center; justify-content:space-between; } .hcg-h h3{ margin:0; font-family:var(--f-display); font-size:21px; }
+.hcg-art{ margin-top:8px; border-radius:20px; background:#fdf3ee; padding:6px 4px 0; }
+.hcg ol{ margin:14px 0 0; padding-left:20px; display:grid; gap:6px; font-size:var(--t-14); line-height:1.45; }
+.hcg-no{ display:flex; align-items:center; justify-content:center; gap:8px; margin-top:10px; font-size:13.5px; color:var(--text-2); min-height:32px; }
+.hc-how{ font:inherit; font-size:12.5px; font-weight:600; color:var(--c-meas); background:none; border:0; padding:4px 0; margin-left:6px; cursor:pointer; }
+@keyframes hcg-vf{0%,42%{opacity:1}48%,94%{opacity:0}100%{opacity:1}}
+@keyframes hcg-vs{0%,42%{opacity:0}48%,94%{opacity:1}100%{opacity:0}}
+@keyframes hcg-d1{0%,4%{stroke-dashoffset:200}22%,100%{stroke-dashoffset:0}}
+@keyframes hcg-d2{0%,50%{stroke-dashoffset:200}60%,100%{stroke-dashoffset:0}}
+@keyframes hcg-d3{0%,56%{stroke-dashoffset:200}68%,100%{stroke-dashoffset:0}}
+@keyframes hcg-k1{0%,21%{opacity:0}24%,100%{opacity:.75}}
+@keyframes hcg-k2{0%,67%{opacity:0}70%,100%{opacity:.75}}
+@keyframes hcg-a1{0%,24%{opacity:0}28%,100%{opacity:1}}
+@keyframes hcg-a2{0%,30%{opacity:0}34%,100%{opacity:1}}
+@keyframes hcg-a3{0%,69%{opacity:0}73%,100%{opacity:1}}
+@keyframes hcg-a4{0%,80%{opacity:0;transform:translateY(6px)}84%,100%{opacity:1;transform:none}}
+@keyframes hcg-sn{0%,74%{transform:scale(1.03)}79%,100%{transform:scale(1)}}
+.hcg-art .loop *{animation-duration:9s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
+.hcg-art .vf{animation-name:hcg-vf}.hcg-art .vs{animation-name:hcg-vs;opacity:0}
+.hcg-art .tf1{stroke-dasharray:200;animation-name:hcg-d1}.tb2{stroke-dasharray:200;animation-name:hcg-d2}.tf2{stroke-dasharray:200;animation-name:hcg-d3}
+.hcg-art .tk1{animation-name:hcg-k1}.tk2{animation-name:hcg-k2}
+.hcg-art .cb{animation-name:hcg-a1}.ce{animation-name:hcg-a2}.ck{animation-name:hcg-a3}.rd{animation-name:hcg-a4}
+.hcg-art .bd{transform-origin:136px 106px;animation-name:hcg-sn}
+
+@media (prefers-reduced-motion: reduce){ .hcg-art .loop *, .hcg-p{ animation:none !important; } .hcg-art .vf{ opacity:0; } .hcg-art .vs{ opacity:1; } }
 .panel{ position:fixed; inset:0; z-index:30; background:var(--bg); display:flex; flex-direction:column; }
 .panel-in{ flex:1; overflow-y:auto; padding:var(--s2) var(--s2) var(--s5); max-width:var(--col); width:100%; margin:0 auto; }
 .panel-top{ display:flex; align-items:center; gap:4px; padding:10px var(--s2) 10px var(--s1); border-bottom:1px solid var(--line); max-width:var(--col); width:100%; margin:0 auto; }
@@ -587,6 +617,11 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tr-head h3{ margin:0; }
 .g-head{ display:flex; align-items:center; justify-content:space-between; gap:var(--s1); flex-wrap:wrap; margin-bottom:var(--s2); }
 .g-head h3{ margin:0; }
+.rng.gtabs{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:var(--s1) 0 var(--s2); }
+.rng.gtabs button{ min-height:40px; font-size:14.5px; }
+#weightRates{ grid-template-columns:repeat(3,minmax(0,1fr)); margin-top:var(--s2); }
+.g-now{ display:flex; align-items:flex-start; justify-content:space-between; gap:var(--s1); margin-bottom:var(--s2); }
+.g-now .n{ font-size:40px; font-weight:700; }
 .g-change{ color:var(--text-2); font-size:var(--t-14); margin:-4px 0 var(--s1); }
 .g-change b{ color:var(--text); }
 .g-change:empty{ display:none; }
@@ -1419,6 +1454,63 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   </div>
 </section>
 
+<div class="hcg" id="hcGuide" hidden>
+  <section class="hcg-p" role="dialog" aria-modal="true" aria-labelledby="hcgTitle">
+    <div class="grab"></div>
+    <div class="hcg-h"><h3 id="hcgTitle">Measuring head size</h3><button class="icon-btn" id="hcgX" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="hcg-art"><svg class="loop" viewBox="0 0 300 230" width="100%" style="display: block" role="img" aria-label="Animation: from the front, a soft tape goes round the baby's head just above the eyebrows and over the tops of the ears. From the side, it goes round the widest part at the back of the head. The reading is 38.0 cm.">
+  <g class="vf">
+    <path d="M96 230c2-26 22-40 54-40s52 14 54 40z" fill="#bcd9ee"></path>
+    <path d="M132 186h36v18c-6 6-30 6-36 0z" fill="#f0c4ae"></path>
+    <ellipse cx="80" cy="124" rx="12" ry="17" fill="#f0c4ae"></ellipse>
+    <ellipse cx="82" cy="125" rx="5" ry="9" fill="#e3a990"></ellipse>
+    <ellipse cx="220" cy="124" rx="12" ry="17" fill="#f0c4ae"></ellipse>
+    <ellipse cx="218" cy="125" rx="5" ry="9" fill="#e3a990"></ellipse>
+    <path d="M150 34c42 0 70 30 70 72 0 16-3 30-8 42-10 28-34 44-62 44s-52-16-62-44c-5-12-8-26-8-42 0-42 28-72 70-72z" fill="#f6d2bf"></path>
+    <path d="M150 34c-6 0-12 1-17 3 6 2 9 7 8 12-1 6-8 8-12 5 4 9 18 9 24 0 4-6 2-14-3-20z" fill="#7a553f"></path>
+    <path d="M126 41c-10 4-18 10-24 18" fill="none" stroke="#7a553f" stroke-width="3" stroke-linecap="round" opacity=".5"></path>
+    <path d="M115 112q11-6 22 0" fill="none" stroke="#b78a72" stroke-width="2.6" stroke-linecap="round"></path>
+    <path d="M163 112q11-6 22 0" fill="none" stroke="#b78a72" stroke-width="2.6" stroke-linecap="round"></path>
+    <ellipse cx="126" cy="128" rx="6.5" ry="7.5" fill="#3b2a24"></ellipse><circle cx="128.5" cy="125.5" r="2.2" fill="#ffffff"></circle>
+    <ellipse cx="174" cy="128" rx="6.5" ry="7.5" fill="#3b2a24"></ellipse><circle cx="176.5" cy="125.5" r="2.2" fill="#ffffff"></circle>
+    <ellipse cx="108" cy="150" rx="13" ry="8" fill="#f2a5a0" opacity=".55"></ellipse>
+    <ellipse cx="192" cy="150" rx="13" ry="8" fill="#f2a5a0" opacity=".55"></ellipse>
+    <path d="M145 143q5 5 10 0" fill="none" stroke="#d99a82" stroke-width="2.6" stroke-linecap="round"></path>
+    <path d="M140 159q10 8 20 0" fill="none" stroke="#c4705f" stroke-width="2.8" stroke-linecap="round"></path>
+    <path class="tf1" d="M70 112C90 99 120 96 150 96s60 3 80 16" fill="none" stroke="#e0a42f" stroke-width="8" stroke-linecap="round"></path>
+    <path class="tk1" d="M70 112C90 99 120 96 150 96s60 3 80 16" fill="none" stroke="#ffffff" stroke-width="8" stroke-dasharray="1.5 7" opacity=".75"></path>
+    <g class="cb"><path d="M154 94L226 46" stroke="#c0405c" stroke-width="1.3" stroke-dasharray="2 2"></path><circle cx="150" cy="96" r="4" fill="#c0405c"></circle><rect x="214" y="14" width="82" height="34" rx="9" fill="#ffffff"></rect><text x="255" y="28" font-size="11" font-weight="700" fill="#1b2433" text-anchor="middle">just above</text><text x="255" y="41" font-size="11" font-weight="700" fill="#1b2433" text-anchor="middle">the eyebrows</text></g>
+    <g class="ce"><circle cx="70" cy="112" r="4" fill="#c0405c"></circle><circle cx="230" cy="112" r="4" fill="#c0405c"></circle><text x="40" y="160" font-size="11" font-weight="700" fill="#1b2433" text-anchor="middle">over the</text><text x="40" y="173" font-size="11" font-weight="700" fill="#1b2433" text-anchor="middle">ear tops</text><path d="M40 148L66 116" stroke="#c0405c" stroke-width="1.3" stroke-dasharray="2 2"></path></g>
+  </g>
+  <g class="vs">
+    <path d="M84 230c4-22 18-34 44-34 22 0 36 10 44 34z" fill="#bcd9ee"></path>
+    <path d="M112 182l2 26c12 6 30 6 40 0l-2-26z" fill="#f0c4ae"></path>
+    <path d="M140 30C95 30 58 62 58 112C58 145 75 168 100 180L112 188C130 192 144 190 152 184C160 178 170 178 186 176C200 174 210 166 208 158C213 156 213 151 209 149C216 146 215 141 213 138C218 138 224 136 224 130C224 122 214 118 211 114L214 104C214 96 214 96 214 96C210 58 182 30 140 30Z" fill="#f6d2bf"></path>
+    <path d="M150 33c8-3 16-2 22 2-6 1-10 5-9 10 1 5 7 7 11 4-3 8-16 8-21 0-3-5-4-11-3-16z" fill="#7a553f"></path>
+    <path d="M100 52c8-8 18-14 30-17" fill="none" stroke="#7a553f" stroke-width="3" stroke-linecap="round" opacity=".45"></path>
+    <ellipse cx="124" cy="130" rx="11" ry="16" fill="#f0c4ae"></ellipse>
+    <path d="M128 120c-5 2-7 6-7 10s2 8 7 10" fill="none" stroke="#e3a990" stroke-width="3" stroke-linecap="round"></path>
+    <path d="M189 110q8-4 16-1" fill="none" stroke="#b78a72" stroke-width="2.6" stroke-linecap="round"></path>
+    <ellipse cx="199" cy="123" rx="4" ry="5.5" fill="#3b2a24"></ellipse><circle cx="200.5" cy="121" r="1.5" fill="#ffffff"></circle>
+    <ellipse cx="184" cy="148" rx="14" ry="8" fill="#f2a5a0" opacity=".55"></ellipse>
+    <path d="M211 149q-3 1-6 0" fill="none" stroke="#c4705f" stroke-width="2" stroke-linecap="round"></path>
+    <g class="bd"><path class="tb2" d="M58 112C80 96 170 88 215 100" fill="none" stroke="#d9a441" stroke-width="7" stroke-linecap="round" opacity=".4"></path>
+    <path class="tf2" d="M58 112C80 112 170 110 215 100" fill="none" stroke="#e0a42f" stroke-width="8" stroke-linecap="round"></path>
+    <path class="tk2" d="M58 112C80 112 170 110 215 100" fill="none" stroke="#ffffff" stroke-width="8" stroke-dasharray="1.5 7" opacity=".75"></path>
+    </g><g class="ck"><circle cx="58" cy="112" r="4.5" fill="#c0405c"></circle><path d="M56 117L40 150" stroke="#c0405c" stroke-width="1.3" stroke-dasharray="2 2"></path><text x="36" y="164" font-size="11" font-weight="700" fill="#1b2433" text-anchor="middle">widest part</text><text x="36" y="177" font-size="11" font-weight="700" fill="#1b2433" text-anchor="middle">at the back</text></g>
+    <g class="rd"><rect x="214" y="18" width="78" height="30" rx="15" fill="#1b2433"></rect><text x="253" y="38" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">38.0 cm</text></g>
+  </g>
+</svg></div>
+    <ol>
+      <li>Use a soft tape that doesn't stretch.</li>
+      <li>Wrap it just above the eyebrows and the tops of the ears.</li>
+      <li>At the back, move it to the widest part of the head. Pull it snug, not tight.</li>
+      <li>Read to the nearest 0.1 cm. Measure 3 times and save the largest.</li>
+    </ol>
+    <button class="btn btn-primary btn-block" id="hcgOk" style="margin-top:var(--s2)">Got it</button>
+    <label class="hcg-no"><input type="checkbox" id="hcgNo"> Don't show this again</label>
+  </section>
+</div>
 <!-- WEIGHT SHEET -->
 <section class="sheet" id="sheet-weight" role="dialog" aria-modal="true" aria-labelledby="weightTitle" hidden>
   <div class="grab"></div>
@@ -1430,7 +1522,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <label class="vol"><input id="weightInput" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Weight in kg" /><div class="u">kg</div></label>
     <button class="step" data-wstep="0.01" aria-label="10 g more">+</button>
   </div>
-  <div class="two"><div class="lbl" style="margin:0">Length</div><div class="lbl" style="margin:0">Head</div></div>
+  <div class="two"><div class="lbl" style="margin:0">Length</div><div class="lbl" style="margin:0">Head<button type="button" class="hc-how" id="hcHow">How to measure</button></div></div>
   <div class="two">
     <div class="mini"><button class="step xs" data-mstep="lenInput" data-d="-0.1" aria-label="Length 1 mm less">−</button><input id="lenInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Length in cm" /><small>cm</small><button class="step xs" data-mstep="lenInput" data-d="0.1" aria-label="Length 1 mm more">+</button></div>
     <div class="mini"><button class="step xs" data-mstep="hcInput" data-d="-0.1" aria-label="Head 1 mm less">−</button><input id="hcInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Head circumference in cm" /><small>cm</small><button class="step xs" data-mstep="hcInput" data-d="0.1" aria-label="Head 1 mm more">+</button></div>
@@ -1633,19 +1725,13 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <div class="panel" id="growthPanel" role="dialog" aria-modal="true" aria-labelledby="growthTitle" hidden>
   <div class="panel-top"><button class="icon-btn" data-close-panel aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2 id="growthTitle">Health</h2></div>
   <div class="panel-in">
-    <section class="sec card" id="weightCard">
-      <h3>Weight</h3>
-      <div class="wnow"><span class="n num" id="weightNum">—</span><span class="u">kg</span><span id="weightDelta"></span></div>
-      <div class="wwhen" id="weightWhen"></div>
-      <div id="weightTrendWrap" class="hidden">
-        <div class="chart" id="weightChart" style="margin-top:var(--s2)"></div>
-        <div class="tiles" id="weightRates"></div>
-      </div>
-      <button class="btn btn-secondary btn-block" data-open="weight" style="margin-top:var(--s2)">Add a measurement</button>
-      <button class="btn btn-secondary btn-block" id="growthPdf" type="button" style="margin-top:var(--s1)">Export growth charts (PDF)</button>
-    </section>
+    <div class="rng gtabs" id="gMetricSeg" role="group" aria-label="Growth measure"><button data-g="kg">Weight</button><button data-g="len">Length</button><button data-g="hc">Head</button></div>
     <section class="sec card" id="growthCard">
-      <div class="g-head"><h3>Growth chart</h3><div class="rng" id="gMetricSeg" role="group" aria-label="Growth measure"><button data-g="kg">Weight</button><button data-g="len">Length</button><button data-g="hc">Head</button></div></div>
+      <div id="weightCard" class="g-now">
+        <div><div class="wnow"><span class="n num" id="weightNum">—</span><span class="u" id="weightUnit">kg</span></div>
+          <div class="wwhen" id="weightWhen"></div></div>
+        <span id="weightDelta"></span>
+      </div>
       <div id="growthPrompt" class="empty" style="padding-top:0">
         <p>Add birth date &amp; sex in Settings to see growth percentiles.</p>
         <button class="btn btn-secondary" data-goto-settings style="margin-top:var(--s2)">Open settings</button>
@@ -1656,6 +1742,9 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
         <div class="flipbox" id="growthFlip"><div class="flipper"><div class="face front"><div class="tiles" id="growthMeta"></div></div><button class="face back" id="growthTargets" type="button" aria-label="Flip back to the growth summary" tabindex="-1"></button></div></div>
         <div class="note" id="growthNote"></div>
       </div>
+      <div id="weightTrendWrap" class="hidden"><div class="tiles" id="weightRates"></div></div>
+      <button class="btn btn-primary btn-block" data-open="weight" id="gAdd" style="margin-top:var(--s2)">Add a measurement</button>
+      <button class="btn btn-secondary btn-block" id="growthPdf" type="button" style="margin-top:var(--s1)">Export growth charts (PDF)</button>
     </section>
   </div>
 </div>
@@ -2272,6 +2361,19 @@ function watchUser(uid){
 }
 
 
+
+/* head-size guide: once by itself the first time the Head box is used (until "Don't show this again"), any time from "How to measure" */
+const HCG_KEY="pokie.hcGuide.off";
+function hcgOpen(){ $("hcgNo").checked=false; $("hcGuide").hidden=false; setTimeout(()=>$("hcgOk").focus(),50); }
+function hcgClose(){ if($("hcgNo").checked){ try{ localStorage.setItem(HCG_KEY,"1"); }catch(e){} } $("hcGuide").hidden=true; }
+let hcgShown=false;
+$("hcHow").onclick=hcgOpen;
+$("hcgOk").onclick=hcgClose; $("hcgX").onclick=hcgClose;
+$("hcGuide").addEventListener("click",e=>{ if(e.target.id==="hcGuide") hcgClose(); });
+$("hcGuide").addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropagation(); hcgClose(); } });
+const hcgAuto=()=>{ let off=false; try{ off=localStorage.getItem(HCG_KEY)==="1"; }catch(e){} if(!off && !hcgShown){ hcgShown=true; hcgOpen(); } };
+$("hcInput").addEventListener("focus",hcgAuto);
+qsa('[data-mstep="hcInput"]').forEach(b=>b.addEventListener("click",hcgAuto));
 /* ============================================================
    Message from Pokie: the Android beta. A button with a "1" in the top bar until it's opened once (per phone);
    not shown on iPhones. "I'm interested" saves users/{uid}.beta, which the owner sees as a count in /admin
@@ -4543,20 +4645,23 @@ function agoLong(d){
 }
 function fmtStamp(d){ return d.toLocaleDateString([], {weekday:"short", day:"numeric", month:"short"})+", "+fmtTime(d); }
 function babyDob(){ const d=household&&household.babyDob?new Date(household.babyDob):null; return d&&!isNaN(d)?d:null; }
-function renderWeight(weights){
-  const when=$("weightWhen");
-  if(weights.length){
-    const last=weights[weights.length-1], lt=toDate(last.t), dob=babyDob();
-    $("weightNum").textContent = (+last.kg).toFixed(2);
+// top of the Growth card: latest value of the chosen measure (Weight / Length / Head), change since the last one, when
+function renderWeight(all){
+  const G=GM[gMetric], list=(all||[]).filter(e=>e[G.key]>0).sort((a,b)=>toDate(a.t)-toDate(b.t)), when=$("weightWhen");
+  $("weightUnit").textContent=G.unit;
+  if(list.length){
+    const last=list[list.length-1], lt=toDate(last.t), dob=babyDob(), v=+last[G.key];
+    $("weightNum").textContent = v.toFixed(G.dec);
     const de=$("weightDelta");
-    if(weights.length>1){
-      const prev=weights[weights.length-2], g=Math.round((last.kg-prev.kg)*1000);
-      de.className = "pill " + (g>0?"pos":g<0?"cau":"neu");
-      de.textContent = g>0 ? `+${g} g since last` : g<0 ? `${g} g since last` : "no change since last";
+    if(list.length>1){
+      const d=v-(+list[list.length-2][G.key]);
+      const txt = G.unit==="kg" ? `${Math.round(d*1000)>0?"+":""}${Math.round(d*1000)} g` : `${d>0?"+":d<0?"−":""}${Math.abs(d).toFixed(1)} cm`;
+      de.className = "pill " + (d>0?"pos":d<0?"cau":"neu");
+      de.textContent = Math.abs(d)<1e-9 ? "no change since last" : `${txt} since last`;
     } else { de.className="pill neu"; de.textContent="first measurement"; }
     const age=dob ? ageText((lt-dob)/86400000) : "";
     when.innerHTML=`Taken <b>${fmtStamp(lt)}</b> · ${agoLong(lt)}${age?` · at ${age}`:""}`;
-  } else { $("weightNum").textContent="—"; $("weightDelta").className=""; $("weightDelta").textContent=""; when.textContent=""; }
+  } else { $("weightNum").textContent="—"; $("weightDelta").className=""; $("weightDelta").textContent=""; when.textContent=`No ${G.noun} logged yet`; }
 }
 
 /* ---- interactive scrolling chart (Growth screen) ----
@@ -4678,40 +4783,25 @@ addEventListener("resize",()=>{ clearTimeout(chartResizeT); chartResizeT=setTime
 function tipHTML(p, rows, unit, dec){
   return `<div class="d">${fmtStamp(p.t)}</div><div class="v">${p.y.toFixed(dec!=null?dec:2)}<small>${unit||"kg"}</small></div>${rows.filter(Boolean).map(r=>`<div class="s">${r}</div>`).join("")}`;
 }
-function renderWeightChart(weights){
-  const w=[...weights].sort((a,b)=>toDate(a.t)-toDate(b.t));
-  if(w.length<1){ hide("weightTrendWrap"); delete CHARTS.weightChart; return; }
+// rate tiles under the chart, for the chosen measure (the old separate weight chart is folded into the growth chart)
+function renderWeightChart(all){
+  const G=GM[gMetric], w=(all||[]).filter(e=>e[G.key]>0).sort((a,b)=>toDate(a.t)-toDate(b.t)), rates=$("weightRates");
+  if(w.length<2){ hide("weightTrendWrap"); return; }
   show("weightTrendWrap");
-  const rates=$("weightRates");
-  if(w.length>=2){
-    const first=w[0], last=w[w.length-1], prev=w[w.length-2];
-    const daysAll=Math.max(0.1,(toDate(last.t)-toDate(first.t))/86400000);
-    const avg=Math.round((last.kg-first.kg)*1000/daysAll);
-    const dPrev=Math.max(0.1,(toDate(last.t)-toDate(prev.t))/86400000);
-    const latest=Math.round((last.kg-prev.kg)*1000/dPrev);
-    const sg=n=>(n>=0?"+":"")+n;
-    rates.innerHTML=`
-      <div class="tile"><div class="tile-v">${(+last.kg).toFixed(2)}<span>kg</span></div><div class="tile-l">current</div></div>
+  const first=w[0], last=w[w.length-1], prev=w[w.length-2], v=o=>+o[G.key];
+  const daysAll=Math.max(0.1,(toDate(last.t)-toDate(first.t))/86400000), dPrev=Math.max(0.1,(toDate(last.t)-toDate(prev.t))/86400000);
+  const sg=n=>(n>=0?"+":"−")+Math.abs(n);
+  if(G.unit==="kg"){
+    const avg=Math.round((v(last)-v(first))*1000/daysAll), latest=Math.round((v(last)-v(prev))*1000/dPrev);
+    rates.innerHTML=`<div class="tile"><div class="tile-v">${sg(latest)}<span>g/day</span></div><div class="tile-l">latest</div></div>
       <div class="tile"><div class="tile-v">${sg(avg)}<span>g/day</span></div><div class="tile-l">avg over ${Math.round(daysAll)}d</div></div>
-      <div class="tile"><div class="tile-v">${sg(latest)}<span>g/day</span></div><div class="tile-l">latest</div></div>`;
+      <div class="tile"><div class="tile-v">${sg(Math.round((v(last)-v(first))*1000))}<span>g</span></div><div class="tile-l">since first</div></div>`;
   } else {
-    rates.innerHTML=`<div class="tile" style="grid-column:1/-1"><div class="tile-v">${(+w[0].kg).toFixed(2)}<span>kg</span></div><div class="tile-l">log again to see gain rate</div></div>`;
+    const wk=x=>sg(+(x).toFixed(1));
+    rates.innerHTML=`<div class="tile"><div class="tile-v">${wk((v(last)-v(prev))/dPrev*7)}<span>cm/wk</span></div><div class="tile-l">latest</div></div>
+      <div class="tile"><div class="tile-v">${wk((v(last)-v(first))/daysAll*7)}<span>cm/wk</span></div><div class="tile-l">avg over ${Math.round(daysAll)}d</div></div>
+      <div class="tile"><div class="tile-v">${wk(v(last)-v(first))}<span>cm</span></div><div class="tile-l">since first</div></div>`;
   }
-  // x = days of age when the birth date is known, else days since the first weight
-  const dob=babyDob(), t0=dob?dob.getTime():toDate(w[0].t).getTime();
-  const pts=w.map(e=>({ x:(toDate(e.t).getTime()-t0)/86400000, y:+e.kg, t:toDate(e.t) })).filter(p=>p.x>=0);
-  if(!pts.length){ hide("weightTrendWrap"); return; }
-  const lastX=pts[pts.length-1].x, x1=Math.max(3*MO, lastX+3);
-  const minor=[], months=[], ticks=[];
-  for(let d=7; d<=x1; d+=7) minor.push(d);
-  if(dob){ for(let m=1; ; m++){ const bd=addMonths(dob,m), x=(bd-dob)/86400000; if(x>x1) break; months.push({ x, label:m+" mo", sub:fmtDay(bd) }); }
-           ticks.push({x:0,label:"Birth"}); }
-  else for(let d=0; d<=x1; d+=14) ticks.push({ x:d, label:fmtDay(new Date(t0+d*86400000)) });
-  setChart("weightChart", { label:"Weight over time", x0:0, x1, win:3*MO, H:200, pts, minor, months, ticks,
-    tip:(p,i)=>{ const prev=pts[i-1]; let gain="";
-      if(prev){ const g=Math.round((p.y-prev.y)*1000), dd=Math.max(0.1,p.x-prev.x);
-        gain=`${g>=0?"+":""}${g} g since previous (${g>=0?"+":""}${Math.round(g/dd)} g/day)`; }
-      return tipHTML(p,[dob?ageText(p.x)+" old":"", gain]); } });
 }
 
 /* ---- growth (LMS) engine ---- */
@@ -4857,7 +4947,7 @@ function renderGrowth(all){
   hide("growthPrompt"); show("growthBody");
   const G=GM[gMetric], weights=all.filter(e=>e[G.key]>0);
   const whoT=(window.GROWTH&&window.GROWTH[G.who])||null, igT=(window.GROWTH&&window.GROWTH[G.ig])||null;
-  $("growthChange").innerHTML = G.key==="kg" ? "" : changeLine(weights, G);
+  $("growthChange").innerHTML = "";
   const gaW=(household.gaWeeks!=null?household.gaWeeks:40), gaD=(household.gaDays!=null?household.gaDays:0);
   const preterm=gaW<37, gaBirthWk=gaW+gaD/7, corrDays=280-(gaW*7+gaD);
   const meas=weights.map(w=>{
@@ -5651,8 +5741,8 @@ function render(){
   renderTiles(feeds, diapers, measures, wAll);
   paintMom(); paintMz();
   renderTimeline();
-  renderWeight(weights);
-  renderWeightChart(weights);
+  renderWeight(measures);
+  renderWeightChart(measures);
   renderGrowth(measures);
   renderTrends();
   syncBabyDetails();

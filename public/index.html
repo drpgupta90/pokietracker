@@ -5449,7 +5449,7 @@ function renderTiles(feeds, diapers, measures, wAll){
     const lastLine = small && last ? `Last <b>${last.ml?`${last.ml} ml`:esc(eventText(last).what)}</b> · ${fmtTime(toDate(last.t))}` : last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
     const mix = small ? (tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today` : "") : tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
     T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
-      ${ic("feed","Feed")}${last?`<span class="ago">${shortAgo(toDate(last.t))} ago</span>`:""}
+      ${ic("feed","Feed")}${last?`<span class="ago">${ago(toDate(last.t))}</span>`:""}
       <div class="v num">${ml}<small>ml</small></div>${sub?`<div class="s">${sub}</div>`:""}${bar}
       <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${(()=>{ const bt=bftGet(); if(!bt) return ""; const tot=bftMs(bt,"L")+bftMs(bt,"R");
         return `<span class="watch bf"><i></i>${bt.side?`Breastfeeding · ${bt.side==="L"?"left":"right"}`:"Timer paused"} <b>${mmss(tot)}</b></span>`; })()}${plus("feed","Log a feed")}</div>`);

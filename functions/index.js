@@ -77,3 +77,5 @@ exports.purgeDeletedHouseholds = onSchedule(
 exports.forwardInboundEmail = require("./forward-email").forwardInboundEmail;
 exports.adminStats = require("./admin-stats").adminStats;
 exports.pushSync = require("./push-sync").pushSync;
+exports.betaAdmin = require("./beta").betaAdmin;
+exports.betaRespond = require("./beta").betaRespond;

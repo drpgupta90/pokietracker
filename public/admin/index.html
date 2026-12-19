@@ -99,6 +99,11 @@ h3{ font-size:14px; margin:20px 2px 8px; color:var(--text-2); font-weight:600; }
 .cg .nums b{ display:block; font:700 18px var(--f-display); } .cg .nums small{ color:var(--text-2); font-size:11px; }
 .cg .ty{ display:flex; flex-wrap:wrap; gap:5px; } .cg .ty span{ font-size:11.5px; padding:3px 8px; border-radius:8px; background:color-mix(in srgb, var(--k) 18%, transparent); color:var(--text); }
 .err{ color:var(--c-med); font-size:14px; margin-top:12px; }
+.beta .bn{ display:grid; grid-template-columns:1fr 1fr; gap:10px; } .beta .bn b{ font:700 24px var(--f-display); display:block; } .beta .bn small{ color:var(--text-2); font-size:12.5px; }
+.beta .bh{ color:var(--text-2); font-size:13px; margin:10px 0 0; } .beta .bh:empty{ display:none; }
+.beta .bb{ display:grid; gap:8px; margin-top:12px; }
+.beta .bb button{ font:600 14.5px var(--f-body); padding:12px; border-radius:12px; border:0; background:color-mix(in srgb, var(--text) 8%, transparent); color:var(--text); cursor:pointer; text-align:left; }
+.beta .bb button.go{ background:var(--accent); color:var(--bg); } .beta .bb button[disabled]{ opacity:.45; }
 .sk{ opacity:.35; }
 </style>
 </head>
@@ -136,8 +141,20 @@ h3{ font-size:14px; margin:20px 2px 8px; color:var(--text-2); font-weight:600; }
     <p class="uhint">Each family and caregiver is shown only by a label. No names, emails or baby details.</p>
     <div id="famList"></div>
   </details>
+  <h3>Android beta</h3>
+  <div class="card beta" id="beta">
+    <div class="bn"><div><b id="bDue">–</b><small>to get the invitation email</small></div><div><b id="bSent">–</b><small>emailed so far</small></div><div><b id="bYes">–</b><small>interested</small></div><div><b id="bInv">–</b><small>sent the Play link</small></div></div>
+    <p class="bh" id="bNote"></p>
+    <div class="bb">
+      <button type="button" data-b="test">Send both emails to me first</button>
+      <button type="button" data-b="sendInterest" class="go">Send invitation email</button>
+      <button type="button" data-b="testers">Copy interested people's emails</button>
+      <button type="button" data-b="sendInvite" class="go">Send Play link to interested</button>
+    </div>
+    <p class="bh" id="bMsg"></p>
+  </div>
   <div class="err" id="err"></div>
-  <p class="note">Counts only — never names, emails, baby details or what an entry says. Worked out on the server; this page holds no data.</p>
+  <p class="note">Counts only — never names, emails, baby details or what an entry says. The one exception is the emails of people who asked to join the Android beta, so they can be added to Google Play. Worked out on the server; this page holds no data.</p>
 </div>
 
 <script type="module">
@@ -228,7 +245,43 @@ async function load(){
   }
   finally{ $("refresh").disabled = false; $("adm").classList.remove("sk"); }
 }
-$("refresh").onclick = load;
+
+// Android beta: counts and the four buttons. Emails are written and sent on the server; this page only asks.
+const beta = httpsCallable(getFunctions(app, "asia-south1"), "betaAdmin", { timeout: 540000 });
+let bs=null;
+function paintBeta(){
+  if(!bs) return;
+  $("bDue").textContent=fmt(bs.interestDue); $("bSent").textContent=fmt(bs.interestSent);
+  $("bYes").textContent=fmt(bs.interested); $("bInv").textContent=fmt(bs.invited);
+  $("bNote").textContent = `Invitation goes to everyone in a family where someone logged in the last 48 hours (not your own family), once each. ${bs.interestedApp?`${fmt(bs.interestedApp)} of the interested said yes from the message in the app. `:""}${bs.unsubscribed?`${fmt(bs.unsubscribed)} unsubscribed. `:""}`;
+  const q=(k)=>document.querySelector(`[data-b="${k}"]`);
+  q("sendInterest").textContent = `Send invitation email to ${fmt(bs.interestDue)} ${bs.interestDue===1?"person":"people"}`; q("sendInterest").disabled=!bs.interestDue;
+  q("testers").textContent = `Copy emails of ${fmt(bs.interested)} interested ${bs.interested===1?"person":"people"}`; q("testers").disabled=!bs.interested;
+  q("sendInvite").textContent = `Send Play link to ${fmt(bs.inviteDue)} ${bs.inviteDue===1?"person":"people"}`; q("sendInvite").disabled=!bs.inviteDue;
+}
+async function loadBeta(){ try{ bs=(await beta({ action:"status" })).data; paintBeta(); }catch(e){ $("bMsg").textContent="Couldn't load beta numbers — "+(e.message||e.code); } }
+$("beta").addEventListener("click", async (e)=>{
+  const b=e.target.closest("button[data-b]"); if(!b || b.disabled) return;
+  const k=b.dataset.b, m=$("bMsg");
+  if(k==="sendInterest" && !confirm(`Email the invitation to ${bs.interestDue} people now? Each person gets it once.`)) return;
+  if(k==="sendInvite" && !confirm(`Have you added all ${bs.interested} interested people to the tester list in Play Console? Email the Play link to ${bs.inviteDue} people now?`)) return;
+  document.querySelectorAll("#beta button").forEach(x=>x.disabled=true);
+  m.textContent = k==="test" ? "Sending…" : k==="testers" ? "Getting emails…" : "Sending — this takes about a second per person. Keep this page open.";
+  try{
+    if(k==="test"){ await beta({ action:"test", kind:"interest" }); await beta({ action:"test", kind:"invite" }); m.textContent="Sent both to your Gmail. Check how they look."; }
+    else if(k==="testers"){
+      const list=(await beta({ action:"testers" })).data.emails, txt=list.join(",");
+      try{ await navigator.clipboard.writeText(txt); m.textContent=`Copied ${list.length} emails. In Play Console open Closed testing → Testers → your list → paste.`; }
+      catch(_){ m.innerHTML=`<textarea style="width:100%;height:90px" readonly>${txt}</textarea>`; }
+    } else {
+      const r=(await beta({ action:k, expect: k==="sendInterest"?bs.interestDue:bs.inviteDue })).data;
+      m.textContent = r.changed!=null ? `The list changed to ${r.changed} while you were looking. Check the number and press again.` : `Sent ${r.sent}${r.failed?`, ${r.failed} failed`:""}.`;
+    }
+  }catch(err){ m.textContent="Failed — "+(err.message||err.code); }
+  await loadBeta(); paintBeta();
+  document.querySelectorAll("#beta button").forEach(x=>{ if(!x.textContent.match(/ 0 /)) x.disabled=false; }); paintBeta();
+});
+$("refresh").onclick = () => { load(); loadBeta(); };
 // remembered on this phone; on by default, since our own family is the developers
 try{ $("excl").checked = localStorage.getItem("pokie.adminExclMine")!=="0"; }catch(e){ $("excl").checked = true; }
 $("excl").onchange = () => { try{ localStorage.setItem("pokie.adminExclMine", $("excl").checked?"1":"0"); }catch(e){} load(); };
@@ -243,7 +296,7 @@ onAuthStateChanged(auth, (u) => {
   document.title = "Pokie admin";
   $("who").innerHTML = `${(u.displayName||"You").split(" ")[0]}<br>signed in`;
   $("adm").classList.remove("hidden");
-  load();
+  load(); loadBeta();
 });
 </script>
 </body>

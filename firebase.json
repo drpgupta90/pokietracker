@@ -1,7 +1,19 @@
 {
   "hosting": {
     "public": "public",
-    "ignore": ["**/.*", "**/node_modules/**"]
+    "ignore": [
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/beta",
+        "function": {
+          "functionId": "betaRespond",
+          "region": "asia-south1"
+        }
+      }
+    ]
   },
   "firestore": {
     "rules": "firestore.rules"

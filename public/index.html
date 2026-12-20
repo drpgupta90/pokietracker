@@ -346,6 +346,43 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .mcta > div{ max-width:var(--col); margin:0 auto; } .mcta small{ display:block; text-align:center; color:var(--text-2); font-size:12.5px; margin-top:8px; }
 .mok{ display:flex; gap:12px; align-items:center; padding:14px; border-radius:16px; background:color-mix(in srgb, var(--c-diaper) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-diaper) 35%, transparent); }
 .mok svg{ flex:none; width:28px; height:28px; padding:5px; border-radius:50%; background:var(--c-diaper); color:var(--bg); } .mok b{ display:block; } .mok small{ color:var(--text-2); font-size:13px; text-align:left; margin:0; }
+/* monthly birthday greeting, balloons, role question */
+.gr{ position:fixed; inset:0; z-index:70; display:flex; align-items:flex-end; justify-content:center; background:rgba(10,12,18,.5); }
+.gr[hidden], .ra[hidden]{ display:none; }
+.gr-c{ width:100%; max-width:var(--col); max-height:94%; overflow:auto; background:#fffaf3; color:#2b1d14; border-radius:28px 28px 0 0; animation:hcgUp .4s ease-out; }
+.gr-top{ position:relative; height:150px; background:#ffe3c8; border-radius:28px 28px 0 0; overflow:hidden; }
+.gr-top svg{ position:absolute; inset:0; width:100%; height:100%; }
+.gr-badge{ position:absolute; left:22px; bottom:18px; display:flex; align-items:flex-end; gap:12px; }
+.gr-num{ width:78px; height:78px; border-radius:50%; background:#fff; box-shadow:0 0 0 6px rgba(255,255,255,.5); display:grid; place-items:center; font:700 42px/1 var(--f-display); color:#e2603f; }
+.gr-tag{ display:inline-block; padding:4px 10px; border-radius:99px; background:#fff; color:#b24a2e; font-size:12.5px; font-weight:700; }
+.gr-unit{ display:block; font-size:14px; font-weight:700; color:#8a3a22; margin-top:4px; padding-bottom:6px; }
+.gr-b{ padding:18px 22px calc(26px + env(safe-area-inset-bottom)); }
+.gr-b h2{ margin:0; font:700 27px/1.15 var(--f-display); color:#2b1d14; }
+.gr-b p{ margin:12px 0 0; font-size:16px; line-height:1.55; }
+.gr-b .gr-truth{ padding:12px 14px; border-radius:14px; background:#eaf6f1; color:#1f5a46; font-weight:600; line-height:1.5; }
+.gr-b .gr-sign{ font-size:14px; color:#8a6d57; margin-top:14px; }
+.gr-ok{ margin-top:18px; width:100%; height:52px; border:0; border-radius:14px; background:#e2603f; color:#fff; font:700 16px var(--f-body); cursor:pointer; }
+.bal{ position:fixed; inset:0; z-index:71; pointer-events:none; overflow:hidden; }
+.bal i{ position:absolute; bottom:-150px; animation:balRise linear forwards; }
+.bal i svg{ display:block; animation:balSway 2.4s ease-in-out infinite; transform-origin:50% 100%; }
+.bal b{ position:absolute; left:16px; right:16px; bottom:calc(28px + env(safe-area-inset-bottom)); max-width:calc(var(--col) - 32px); margin:0 auto; background:#1b2433; color:#fff; border-radius:16px; padding:14px 16px; font-weight:600; font-size:15px; text-align:center; animation:hcgUp .4s ease-out; }
+@keyframes balRise{ 50%{ transform:translate(14px,-55vh); } to{ transform:translate(-6px,-115vh); } }
+@keyframes balSway{ 0%,100%{ rotate:-4deg; } 50%{ rotate:4deg; } }
+.ra{ position:fixed; inset:0; z-index:69; display:flex; align-items:flex-end; justify-content:center; background:rgba(10,12,18,.5); }
+.ra-c{ width:100%; max-width:var(--col); background:var(--surface); border-radius:28px 28px 0 0; padding:12px var(--s2) calc(22px + env(safe-area-inset-bottom)); animation:hcgUp .3s ease-out; }
+.ra-c h3{ margin:4px 0 16px; font:700 24px var(--f-display); }
+.ra-o{ display:flex; align-items:center; justify-content:space-between; width:100%; min-height:56px; padding:10px 16px; margin-bottom:8px; border:0; border-radius:16px; background:var(--bg); color:var(--text); font:700 16px var(--f-body); cursor:pointer; box-shadow:inset 0 0 0 1px var(--line); }
+.ra-o[aria-checked="true"]{ box-shadow:inset 0 0 0 2px var(--c-feed); background:color-mix(in srgb, var(--c-feed) 10%, var(--surface)); }
+.ra-o i{ width:22px; height:22px; border-radius:50%; box-sizing:border-box; border:2px solid var(--text-2); }
+.ra-o[aria-checked="true"] i{ border:7px solid var(--c-feed); background:var(--surface); }
+.ra-skip{ display:block; width:100%; height:46px; margin-top:6px; border:0; background:none; color:var(--text-2); font:600 14.5px var(--f-body); cursor:pointer; }
+.who-row{ padding:12px 0; border-top:1px solid var(--line); } .who-row:first-of-type{ border-top:0; }
+.who-row .nm{ display:flex; justify-content:space-between; align-items:baseline; gap:8px; } .who-row .nm small{ color:var(--text-2); font-size:12.5px; }
+.who-seg{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; padding:4px; margin-top:8px; background:var(--bg); border-radius:12px; }
+.who-seg.two{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.who-seg button{ min-height:40px; border:0; border-radius:9px; background:transparent; color:var(--text-2); font:600 13.5px var(--f-body); cursor:pointer; }
+.who-seg button[aria-pressed="true"]{ background:var(--surface); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.14); }
+@media (prefers-reduced-motion: reduce){ .bal i{ display:none; } .gr-c, .ra-c, .bal b{ animation:none; } }
 /* head-size guide: pops over the Measure sheet the first time Head is used, or from "How to measure" */
 .hcg{ position:fixed; inset:0; z-index:60; display:flex; align-items:flex-end; justify-content:center; background:var(--scrim, rgba(10,12,18,.5)); }
 .hcg[hidden]{ display:none; }
@@ -1454,6 +1491,18 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   </div>
 </section>
 
+<div class="gr" id="greet" hidden><section class="gr-c" role="dialog" aria-modal="true" aria-labelledby="grTitle">
+  <div class="gr-top"><svg aria-hidden="true" viewBox="0 0 390 150" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="150" r="96" fill="#ffc98f"/><circle cx="300" cy="150" r="64" fill="#ffb067"/><path d="M0 132c60-26 120-30 190-12s140 10 200-14v44H0z" fill="#ffd0a6"/><circle cx="40" cy="34" r="6" fill="#f2789a"/><circle cx="96" cy="20" r="4" fill="#6cc4b0"/><rect x="150" y="26" width="10" height="10" rx="2" transform="rotate(24 155 31)" fill="#8f7be0"/><circle cx="208" cy="48" r="5" fill="#f5b83d"/><rect x="240" y="16" width="9" height="9" rx="2" transform="rotate(-18 244 20)" fill="#f2789a"/><circle cx="350" cy="30" r="5" fill="#6cc4b0"/><rect x="62" y="74" width="8" height="8" rx="2" transform="rotate(40 66 78)" fill="#f5b83d"/><circle cx="128" cy="86" r="3.5" fill="#8f7be0"/><circle cx="370" cy="74" r="3.5" fill="#f2789a"/></svg>
+    <div class="gr-badge"><span class="gr-num" id="grNum">4</span><span><span class="gr-tag" id="grTag">Today</span><span class="gr-unit" id="grUnit">months</span></span></div></div>
+  <div class="gr-b"><h2 id="grTitle"></h2><p id="grL1"></p><p id="grL2"></p><p class="gr-truth" id="grL3"></p><p id="grL4"></p><p class="gr-sign">With love, Team Pokie</p>
+    <button class="gr-ok" id="grOk" type="button">Thank you</button></div>
+</section></div>
+<div class="ra" id="roleAsk" hidden><section class="ra-c" role="dialog" aria-modal="true" aria-labelledby="raTitle">
+  <div class="grab"></div><h3 id="raTitle">Who are you to Baby?</h3>
+  <div role="radiogroup" aria-labelledby="raTitle" id="raOpts"></div>
+  <button class="btn btn-primary btn-block" id="raSave" type="button" style="margin-top:10px">Save</button>
+  <button class="ra-skip" id="raSkip" type="button">Not now, keep using Pokie</button>
+</section></div>
 <div class="hcg" id="hcGuide" hidden>
   <section class="hcg-p" role="dialog" aria-modal="true" aria-labelledby="hcgTitle">
     <div class="grab"></div>
@@ -1835,6 +1884,11 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div id="famList"></div>
       <button class="join-fam" id="famJoin" type="button">Join another family with a code</button>
       <p class="note">Leaving one family doesn't affect the others. Admins can rejoin a family they left; caretakers need a new share code.</p>
+    </section>
+    <section class="sec card hidden" id="whoCard">
+      <h3>Who's who</h3>
+      <div id="whoList"></div>
+      <p class="note" id="whoNote" style="margin-top:var(--s1)"></p>
     </section>
     <section class="sec card">
       <h3>People &amp; sharing</h3>
@@ -2356,7 +2410,7 @@ function watchUser(uid){
     if(!currentUser || currentUser.uid!==uid) return;
     udata = s.exists() ? s.data() : {};
     if(householdId && !leaving && !droppedFams.has(householdId) && !(Array.isArray(udata.households) && udata.households.includes(householdId))) userWrite({ households: arrayUnion(householdId) });
-    paintFams(); paintMom(); paintMz(); paintMsg();
+    paintFams(); paintMom(); paintMz(); paintMsg(); paintWho(); greetCheck();
   }, ()=>{});
 }
 
@@ -2374,6 +2428,124 @@ $("hcGuide").addEventListener("keydown",e=>{ if(e.key==="Escape"){ e.stopPropaga
 const hcgAuto=()=>{ let off=false; try{ off=localStorage.getItem(HCG_KEY)==="1"; }catch(e){} if(!off && !hcgShown){ hcgShown=true; hcgOpen(); } };
 $("hcInput").addEventListener("focus",hcgAuto);
 qsa('[data-mstep="hcInput"]').forEach(b=>b.addEventListener("click",hcgAuto));
+
+/* ============================================================
+   Roles and the monthly birthday greeting.
+   household.roles = { uid: "mom" | "dad" | "family" | "care" }. Admins set anyone's; others may set only their own,
+   and only to Family or Caregiver (firestore.rules). Mom and Dad get the warm message, then balloons; everyone else,
+   and anyone not chosen yet, gets balloons and a short line.
+   It shows on the baby's day of the month (the month's last day if shorter) until 12 months, then yearly, the first
+   time the app is open after 8 am that day, or the next day in the past tense, never later. users/{uid}.greet keeps
+   what each person has seen, so it shows once whichever phone or computer they use.
+   ============================================================ */
+const ROLE_L={ mom:"Mom", dad:"Dad", family:"Family", care:"Caregiver" };
+function rolesMap(){ return (householdRaw && householdRaw.roles) || {}; }
+function myRole(){ return currentUser ? (rolesMap()[currentUser.uid] || null) : null; }
+function momsSet(){ const m=(householdRaw && householdRaw.members) || []; return Object.entries(rolesMap()).filter(([u,r])=>r==="mom" && m.includes(u)).map(([u])=>u); }
+function ymdLocal(s){ if(!s) return null; const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(String(s)); if(m) return new Date(+m[1],+m[2]-1,+m[3]); const d=new Date(s); return isNaN(d)?null:new Date(d.getFullYear(),d.getMonth(),d.getDate()); }
+// months since birth if `day` is one of the baby's greeting days, else 0
+function greetMonths(dob, day){
+  const m=(day.getFullYear()-dob.getFullYear())*12 + (day.getMonth()-dob.getMonth());
+  if(m<=0 || (m>=12 && m%12)) return 0;
+  const last=new Date(day.getFullYear(), day.getMonth()+1, 0).getDate();
+  return day.getDate()===Math.min(dob.getDate(), last) ? m : 0;
+}
+function greetDue(){
+  if(!currentUser || !householdRaw || !householdId || !udata) return null;
+  const now=new Date(); if(now.getHours()<8) return null;
+  const t=new Date(now.getFullYear(), now.getMonth(), now.getDate()), y=new Date(t); y.setDate(t.getDate()-1);
+  const seen=udata.greet || {};
+  for(const b of babyList()){
+    const dob=ymdLocal(b.dob); if(!dob) continue;
+    for(const [day,today] of [[t,true],[y,false]]){
+      const m=greetMonths(dob, day); if(!m) continue;
+      const key=`${householdId}_${b.id}_${m}`;
+      if(!seen[key]) return { name:b.name || "Baby", m, today, key };
+    }
+  }
+  return null;
+}
+const NUMW=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven"];
+const ORD=n=>{ const s=["th","st","nd","rd"], v=n%100; return n+(s[(v-20)%10]||s[v]||s[0]); };
+function greetText(g, role){
+  const n=esc(g.name), yrs=g.m>=12 ? g.m/12 : 0;
+  const age = yrs ? (yrs===1?"1 year":`${yrs} years`) : (g.m===1?"1 month":`${g.m} months`);
+  const span = yrs ? (yrs===1?"a whole year":`${yrs} whole years`) : (g.m===1?"a whole month":`${g.m} whole months`);
+  const Span = yrs ? (yrs===1?"A year":`${NUMW[yrs]||yrs} years`) : (g.m===1?"A month":`${NUMW[g.m]} months`);
+  const title = yrs ? (g.today?`Happy ${ORD(yrs)} birthday, ${n}!`:`${n} turned ${yrs} yesterday!`) : (g.today?`Happy ${age}, ${n}!`:`${n} turned ${age} yesterday!`);
+  return { title, num:String(yrs||g.m), unit: yrs?(yrs===1?"year":"years"):(g.m===1?"month":"months"), tag:g.today?"Today":"Yesterday",
+    l1: `${g.today?`${n} is ${age} old today`:`${n} turned ${age} old yesterday`}, and that means you have been ${n}'s ${role} for ${span}.`,
+    l2: `${Span} of feeds at 3 am and rocking ${n} back to sleep. Of looking up every little sound, wondering if you are doing it right, and second-guessing yourself more times than you can count. Of “helpful” advice and comments you never asked for, and smiling through them anyway.`,
+    l3: `Here is the truth: you are doing a wonderful job. ${n} is growing, happy and loved, and so much of that is because of you.`,
+    l4: `So today, take a little break. A hot cup of chai, a nap, a favourite treat, whatever makes you feel good. You deserve it.`,
+    short: yrs ? (g.today?`${n} is ${age} old today!`:`${n} turned ${yrs} yesterday!`) : (g.today?`${n} is ${age} old today!`:`${n} turned ${age} yesterday!`) };
+}
+function balloons(text){
+  const old=$("balLayer"); if(old) old.remove();
+  const cols=["#f4c07a","#f2a5a0","#9fc7e8","#b9a5e6","#8fd3bd","#f6b26b"], el=document.createElement("div");
+  el.className="bal"; el.id="balLayer";
+  el.innerHTML=Array.from({length:12},(_,i)=>{ const w=34+(i*7)%16, c=cols[i%cols.length];
+    return `<i aria-hidden="true" style="left:${(i*8.3+2)%92}%;animation-duration:${5+(i%4)*.7}s;animation-delay:${(i%6)*.35}s"><svg width="${w}" height="${Math.round(w*1.8)}" viewBox="0 0 40 72"><path d="M20 2C9 2 2 11 2 21c0 12 10 22 18 26 8-4 18-14 18-26C38 11 31 2 20 2z" fill="${c}"/><path d="M14 9c-4 2-6 6-6 10" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none" opacity=".55"/><path d="M17 47h6l-3 4z" fill="${c}"/><path d="M20 51c-3 6 3 10 0 20" stroke="#8a93a3" stroke-width="1.2" fill="none"/></svg></i>`; }).join("")
+    + `<b role="status">${text}</b>`;
+  document.body.appendChild(el);
+  setTimeout(()=>{ el.remove(); }, 8000);
+}
+let greetOpen=null, roleAsked=false;
+function greetCheck(){
+  if(greetOpen || !$("greet").hidden) return;
+  const g=greetDue();
+  if(!g){ roleCheck(); return; }
+  greetOpen=g;
+  // remember it right away, so it never shows twice (another tab, another phone)
+  const seen=Object.entries((udata && udata.greet) || {}).slice(-30); seen.push([g.key, true]);
+  const next=Object.fromEntries(seen); udata=Object.assign({}, udata||{}, { greet:next }); userWrite({ greet:next });
+  const role=myRole(), t=greetText(g, role==="dad"?"dad":"mom");
+  if(role==="mom" || role==="dad"){
+    $("grNum").textContent=t.num; $("grUnit").textContent=t.unit; $("grTag").textContent=t.tag;
+    $("grTitle").innerHTML=t.title; $("grL1").innerHTML=t.l1; $("grL2").innerHTML=t.l2; $("grL3").innerHTML=t.l3; $("grL4").innerHTML=t.l4;
+    $("greet").hidden=false; setTimeout(()=>$("grOk").focus(), 60);
+    $("grOk").onclick=()=>{ $("greet").hidden=true; haptic("success"); balloons(t.title); greetOpen=null; };
+  } else { haptic("success"); balloons(t.short); greetOpen=null; }
+}
+setInterval(greetCheck, 60000);   // 8 am passes while the app is open
+
+/* the one-time question: who are you to the baby? (admins see all four, others Family or Caregiver) */
+let raPick=null;
+function roleCheck(){
+  if(roleAsked || !currentUser || !householdRaw || !udata || myRole() || !$("greet").hidden) return;
+  const a=udata.roleAskAt; if(a && Date.now()-toDate(a) < 30*864e5) return;
+  if(!babyList().length) return;
+  roleAsked=true; raPick=null;
+  $("raTitle").textContent=`Who are you to ${babyList()[0].name || "Baby"}?`;
+  paintRoleAsk(); $("roleAsk").hidden=false;
+}
+function paintRoleAsk(){
+  const ids = amAdmin() ? ["mom","dad","family","care"] : ["family","care"];
+  $("raOpts").innerHTML=ids.map(r=>`<button class="ra-o" type="button" role="radio" aria-checked="${raPick===r}" data-ra="${r}">${ROLE_L[r]}<i aria-hidden="true"></i></button>`).join("");
+  $("raSave").disabled=!raPick;
+}
+$("raOpts").addEventListener("click", e=>{ const b=e.target.closest("[data-ra]"); if(!b) return; raPick=b.dataset.ra; haptic("select"); paintRoleAsk(); });
+$("raSave").onclick=()=>{ if(!raPick) return; setRole(currentUser.uid, raPick); $("roleAsk").hidden=true; haptic("success"); showToast(`Saved: ${ROLE_L[raPick]}`); };
+$("raSkip").onclick=()=>{ udata=Object.assign({}, udata||{}, { roleAskAt:Timestamp.now() }); userWrite({ roleAskAt:Timestamp.now() }); $("roleAsk").hidden=true; };
+function setRole(uid, r){
+  householdRaw.roles=Object.assign({}, rolesMap(), { [uid]:r }); paintWho(); paintMz(); paintMom();
+  updateDoc(doc(db,"households",householdId), { [`roles.${uid}`]:r }).catch(()=>{ showToast("Only an admin can set Mom or Dad"); });
+}
+
+/* Settings › Who's who: admins set everyone; others set only themselves, to Family or Caregiver */
+function paintWho(){
+  const box=$("whoCard"); if(!box || !householdRaw || !currentUser){ box && box.classList.add("hidden"); return; }
+  const admin=amAdmin(), members=householdRaw.members||[], names=householdRaw.names||{}, roles=rolesMap();
+  const list = admin ? members : members.filter(u=>u===currentUser.uid);
+  box.classList.remove("hidden");
+  $("whoList").innerHTML=list.map(u=>{ const r=roles[u], ids=admin?["mom","dad","family","care"]:["family","care"];
+    const nm=(names[u]||"Member")+(u===currentUser.uid?" (you)":"");
+    return `<div class="who-row"><div class="nm"><b>${esc(nm)}</b><small>${r?ROLE_L[r]:"Not chosen yet"}</small></div>
+      <div class="who-seg${ids.length===2?" two":""}" role="group" aria-label="Role for ${esc(nm)}">${ids.map(x=>`<button type="button" aria-pressed="${r===x}" data-who="${esc(u)}" data-role="${x}">${ROLE_L[x]}</button>`).join("")}</div></div>`; }).join("");
+  $("whoNote").textContent = admin ? "Only admins can set Mom or Dad." : "Only an admin can set Mom or Dad.";
+}
+$("whoList").addEventListener("click", e=>{ const b=e.target.closest("[data-who]"); if(!b) return; haptic("select"); setRole(b.dataset.who, b.dataset.role); });
+
 /* ============================================================
    Message from Pokie: the Android beta. A button with a "1" in the top bar until it's opened once (per phone);
    not shown on iPhones. "I'm interested" saves users/{uid}.beta, which the owner sees as a count in /admin
@@ -2428,7 +2600,7 @@ function momDefaults(){
   ];
 }
 // an admin picks who in the family sees Mommy zone (household.momFor); each of them can still turn it off for themselves
-function momFor(){ return (householdRaw && Array.isArray(householdRaw.momFor)) ? householdRaw.momFor : []; }
+function momFor(){ const moms=momsSet(); if(moms.length) return moms; return (householdRaw && Array.isArray(householdRaw.momFor)) ? householdRaw.momFor : []; }
 function momMine(){ return !!(currentUser && momFor().includes(currentUser.uid)); }
 function momCfg(){ const m=(udata && udata.mom) || {}; return { on:m.on!==false, off:Array.isArray(m.off)?m.off:[], custom:Array.isArray(m.custom)?m.custom.slice(0,6):[] }; }
 function momSave(c){ udata=Object.assign({}, udata||{}, { mom:c }); userWrite({ mom:c }); paintMom(); paintMz(); }
@@ -2467,7 +2639,8 @@ function paintMz(){
   if(!household) return;
   box.classList.toggle("open", mzOpen && (admin || (mine && c.on)));
   const members=(householdRaw.members||[]), names=householdRaw.names||{}, pickedN=momFor().filter(u=>members.includes(u)).length;
-  const who = admin ? `<div class="mz-sub"><span>Who sees it</span><span>${pickedN?`${pickedN} picked`:"No one yet"}</span></div>
+  const who = (admin && momsSet().length) ? `<div class="mz-note" style="margin-top:4px">Mommy zone is for the mom set in Who's who. Only she can turn it on or off.</div>`
+    : admin ? `<div class="mz-sub"><span>Who sees it</span><span>${pickedN?`${pickedN} picked`:"No one yet"}</span></div>
       ${members.map(u=>{ const on=momFor().includes(u), nm=(names[u]||"Member")+(currentUser&&u===currentUser.uid?" (you)":"");
         return `<div class="mz-row"><span class="ci">${MOM_SVG.heart}</span><span class="t"><b>${esc(nm)}</b><small>${on?"Sees Mommy zone":"Doesn't see it"}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" data-mzwho="${esc(u)}" aria-label="Mommy zone for ${esc(nm)}"><span class="tg sm ${on?"on":""}"></span></button></div>`; }).join("")}
       <div class="mz-note" style="margin-top:6px">Only admins can change this. Usually it's just the mother.</div>` : "";
@@ -5739,7 +5912,7 @@ function render(){
   const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
   buildDayCards(feeds, diapers, wAll);
   renderTiles(feeds, diapers, measures, wAll);
-  paintMom(); paintMz();
+  paintMom(); paintMz(); paintWho(); greetCheck();
   renderTimeline();
   renderWeight(measures);
   renderWeightChart(measures);

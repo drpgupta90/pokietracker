@@ -102,6 +102,13 @@ service cloud.firestore {
       function adminFieldsOk() {
         return !changed().hasAny(['inviteCode', 'track', 'momFor']) || amAdmin();
       }
+      // roles (Mom, Dad, Family, Caregiver): admins set anyone's; others only their own, and only Family or Caregiver
+      function rolesOk() {
+        return !('roles' in changed())
+          || amAdmin()
+          || (n().get('roles', {}).diff(o().get('roles', {})).affectedKeys().hasOnly([me()])
+              && n().roles.get(me(), '') in ['family', 'care']);
+      }
       // legacy households: the first open writes admins = members
       function migrationOk() {
         return !('admins' in o())
@@ -116,7 +123,7 @@ service cloud.firestore {
                     // during the grace period: only cancel, or leave
                     ? ((changed().hasOnly(['deletion']) && deletionOk())
                        || (changed().hasOnly(['members', 'admins', 'adminsAway']) && membersOk() && adminsOk() && awayOk()))
-                    : (membersOk() && adminsOk() && awayOk() && deletionOk() && adminFieldsOk())));
+                    : (membersOk() && adminsOk() && awayOk() && deletionOk() && adminFieldsOk() && rolesOk())));
       }
 
       // Joining with a share code (non-member adds only themselves, as caretaker),

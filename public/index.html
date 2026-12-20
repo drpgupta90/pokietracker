@@ -662,6 +662,25 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .g-change{ color:var(--text-2); font-size:var(--t-14); margin:-4px 0 var(--s1); }
 .g-change b{ color:var(--text); }
 .g-change:empty{ display:none; }
+.gs{ border-radius:16px; padding:14px 14px 12px; margin:0 0 var(--s2); background:var(--pos-soft); color:var(--text); }
+.gs.b{ background:var(--neu-soft); } .gs.a{ background:var(--cau-soft); }
+.gs-h{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:16.5px; }
+.gs-h i{ width:10px; height:10px; border-radius:50%; background:var(--pos); flex:none; }
+.gs.b .gs-h i{ background:var(--neu); } .gs.a .gs-h i{ background:var(--cau); }
+.gs p{ margin:8px 0 0; font-size:15px; line-height:1.55; }
+.gs ul{ margin:8px 0 0; padding-left:18px; font-size:14.5px; line-height:1.5; display:flex; flex-direction:column; gap:4px; }
+.gs .gs-f{ font-size:14px; opacity:.85; }
+.gz-h{ display:flex; justify-content:space-between; align-items:baseline; margin:var(--s1) 0 4px; }
+.gz-h b{ font-size:15px; } .gz-h span{ font-size:12.5px; color:var(--text-2); }
+.gz-note{ margin:6px 0 0; font-size:13px; line-height:1.5; color:var(--text-2); }
+.gr-rate{ margin-top:var(--s2); padding:12px 14px; border-radius:14px; background:var(--chip); }
+#weightRates{ font-size:14.5px; line-height:1.5; }
+.gr-typ{ font-size:13px; line-height:1.5; color:var(--text-2); margin-top:4px; } .gr-typ:empty{ display:none; }
+.gdoc{ margin-top:var(--s2); border-top:1px solid var(--line); padding-top:6px; }
+.gdoc summary{ cursor:pointer; min-height:40px; display:flex; align-items:center; font-size:13.5px; font-weight:600; color:var(--text-2); }
+.gdoc .flipbox{ margin-top:4px; }
+.wcl{ display:flex; align-items:center; gap:10px; margin-top:var(--s1); font-size:13.5px; color:var(--text-2); }
+.wcl .rng{ flex:1; } .wcl .rng button{ flex:1; font-size:13px; padding:7px 4px; }
 .tg-k:empty{ visibility:hidden; }
 /* install */
 .ios-steps{ list-style:none; padding:0; margin:var(--s2) 0; display:grid; gap:12px; }
@@ -1571,6 +1590,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     <label class="vol"><input id="weightInput" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00" aria-label="Weight in kg" /><div class="u">kg</div></label>
     <button class="step" data-wstep="0.01" aria-label="10 g more">+</button>
   </div>
+  <div class="wcl" role="group" aria-label="Weighed with or without clothes"><span>Weighed</span><div class="rng" id="wClothes"><button type="button" data-c="off">Without clothes</button><button type="button" data-c="on">With clothes</button></div></div>
   <div class="two"><div class="lbl" style="margin:0">Length</div><div class="lbl" style="margin:0">Head<button type="button" class="hc-how" id="hcHow">How to measure</button></div></div>
   <div class="two">
     <div class="mini"><button class="step xs" data-mstep="lenInput" data-d="-0.1" aria-label="Length 1 mm less">−</button><input id="lenInput" type="number" inputmode="decimal" step="0.1" min="0" placeholder="—" aria-label="Length in cm" /><small>cm</small><button class="step xs" data-mstep="lenInput" data-d="0.1" aria-label="Length 1 mm more">+</button></div>
@@ -1787,11 +1807,16 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       </div>
       <div id="growthBody" class="hidden">
         <div class="g-change" id="growthChange"></div>
+        <div class="gs hidden" id="gStory" role="status"></div>
+        <div class="gz-h"><b>Growth zones</b><span>Each colour is a zone</span></div>
         <div class="chart" id="growthChart"></div>
-        <div class="flipbox" id="growthFlip"><div class="flipper"><div class="face front"><div class="tiles" id="growthMeta"></div></div><button class="face back" id="growthTargets" type="button" aria-label="Flip back to the growth summary" tabindex="-1"></button></div></div>
-        <div class="note" id="growthNote"></div>
+        <p class="gz-note">Babies come in all sizes. What matters most is that the line keeps moving along in about the same zone. Moving to another zone is a reason to look again.</p>
+        <div id="weightTrendWrap" class="gr-rate hidden"><div id="weightRates"></div><div class="gr-typ" id="gTypical"></div></div>
+        <details class="gdoc" id="gDoc"><summary>Details for your doctor</summary>
+          <div class="flipbox" id="growthFlip"><div class="flipper"><div class="face front"><div class="tiles" id="growthMeta"></div></div><button class="face back" id="growthTargets" type="button" aria-label="Flip back to the growth summary" tabindex="-1"></button></div></div>
+          <div class="note" id="growthNote"></div>
+        </details>
       </div>
-      <div id="weightTrendWrap" class="hidden"><div class="tiles" id="weightRates"></div></div>
       <button class="btn btn-primary btn-block" data-open="weight" id="gAdd" style="margin-top:var(--s2)">Add a measurement</button>
       <button class="btn btn-secondary btn-block" id="growthPdf" type="button" style="margin-top:var(--s1)">Export growth charts (PDF)</button>
     </section>
@@ -3709,10 +3734,13 @@ $("weightBtn").onclick = () => {
   const when=whenOf($("sheet-weight"));
   closeSheet();
   const ev={ type:"weight", t: Timestamp.fromDate(when) };
-  if(m.kg) ev.kg=Math.round(m.kg*1000)/1000; if(m.len) ev.lengthCm=Math.round(m.len*10)/10; if(m.hc) ev.hcCm=Math.round(m.hc*10)/10;
+  if(m.kg){ ev.kg=Math.round(m.kg*1000)/1000; ev.clothes=wClothes; } if(m.len) ev.lengthCm=Math.round(m.len*10)/10; if(m.hc) ev.hcCm=Math.round(m.hc*10)/10;
   addEvent(ev, lc1(eventText(ev).what));
 };
 
+let wClothes="off";
+function paintClothes(){ qsa("#wClothes button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.c===wClothes)); }
+qsa("#wClothes button").forEach(b=>b.onclick=()=>{ wClothes=b.dataset.c; haptic("select"); paintClothes(); });
 // smart defaults each time a sheet opens
 function prepSheet(name){
   const sh=$("sheet-"+name); resetWhen(sh);
@@ -3759,6 +3787,7 @@ function prepSheet(name){
     const ms=events.filter(e=>e.type==="weight").sort((a,b)=>toDate(b.t)-toDate(a.t));
     const lastOf=k=>ms.find(e=>e[k]>0);
     const lk=lastOf("kg"), ll=lastOf("lengthCm"), lh=lastOf("hcCm");
+    wClothes = (lk && lk.clothes) || "off"; paintClothes();
     $("weightInput").value=""; $("lenInput").value=""; $("hcInput").value="";
     $("weightInput").placeholder = lk ? (+lk.kg).toFixed(2) : "0.00";
     $("lenInput").placeholder = ll ? (+ll.lengthCm).toFixed(1) : "—";
@@ -4898,15 +4927,30 @@ function paintChart(id){
   (cfg.ticks||[]).forEach(t=>{ if(t.x<cfg.x0||t.x>cfg.x1) return; const x=X(t.x);
     if(months.some(m=>Math.abs(X(m.x)-x)<30)) return;
     g+=`<text x="${f(Math.max(12,Math.min(W-12,x)))}" y="${H-3}" text-anchor="middle" font-size="9.5" fill="var(--text-2)">${t.label}</text>`; });
+  // coloured zones between the centile lines (bands go from the top line down)
+  if(cfg.zones && cfg.bands && cfg.bands.length===5){
+    const B=cfg.bands;
+    // the zones above the 97th and below the 3rd are a narrow strip, not the whole rest of the chart
+    const rows=[B[0].pts.map(p=>[p[0],null,Math.max(padT,Y(p[1])-22)]), ...B.map(b=>b.pts.map(p=>[p[0],p[1]])), B[4].pts.map(p=>[p[0],null,Math.min(padT+ch,Y(p[1])+22)])];
+    const py=p=>p[2]!=null?p[2]:Y(p[1]);
+    const ZC=["rgba(214,96,150,.20)","rgba(146,110,214,.22)","rgba(78,140,214,.22)","rgba(64,170,120,.24)","rgba(236,150,60,.24)","rgba(222,90,100,.22)"];
+    for(let i=0;i<6;i++){ const hi=rows[i], lo=rows[i+1];
+      g+=`<path d="${hi.map((p,j)=>(j?"L":"M")+f(X(p[0]))+" "+f(py(p))).join("")}${[...lo].reverse().map(p=>"L"+f(X(p[0]))+" "+f(py(p))).join("")}Z" fill="${ZC[i]}"/>`; }
+  }
   // percentile bands
-  (cfg.bands||[]).forEach(b=>{
+  if(cfg.zones) (cfg.bands||[]).forEach(b=>{
+    g+=`<polyline points="${b.pts.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" fill="none" stroke="var(--surface)" stroke-width="1.4" opacity=".9"/>`;
+    if(/^(97th|50th|3rd)$/.test(b.name)){ const lp=b.pts[b.pts.length-1]; g+=`<text x="${f(X(lp[0])+4)}" y="${f(Y(lp[1])+3)}" font-size="9" fill="var(--text-2)" opacity=".8">${b.name}</text>`; }
+  });
+  else (cfg.bands||[]).forEach(b=>{
     g+=`<polyline points="${b.pts.map(p=>f(X(p[0]))+","+f(Y(p[1]))).join(" ")}" fill="none" stroke="${b.median?'var(--text-2)':'var(--rail)'}" stroke-width="${b.median?1.4:1.1}" ${b.median?'':'stroke-dasharray="4 3"'}/>`;
     const lp=b.pts[b.pts.length-1];
     g+=`<text x="${f(X(lp[0])+4)}" y="${f(Y(lp[1])+3)}" font-size="9" fill="var(--text-2)">${b.name}</text>`;
   });
   // the baby's line
-  if(pts.length>1) g+=`<polyline class="draw" points="${pts.map(p=>f(X(p.x))+","+f(Y(p.y))).join(" ")}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
-  g+=pts.map(p=>`<circle cx="${f(X(p.x))}" cy="${f(Y(p.y))}" r="3.2" fill="var(--accent)"/>`).join("");
+  const lc=cfg.zones?"var(--text)":"var(--accent)";
+  if(pts.length>1) g+=`<polyline class="draw" points="${pts.map(p=>f(X(p.x))+","+f(Y(p.y))).join(" ")}" fill="none" stroke="${lc}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+  g+=pts.map(p=>`<circle cx="${f(X(p.x))}" cy="${f(Y(p.y))}" r="3.4" fill="${lc}" stroke="var(--surface)" stroke-width="1.2"/>`).join("");
   // weight at each month milestone
   months.forEach(m=>{ const y=interpY(pts,m.x); if(y==null) return;
     const x=X(m.x), cy=Y(y), txt=y.toFixed(cfg.dec!=null?cfg.dec:2)+" "+(cfg.unit||"kg"), tw=txt.length*5.9+12;
@@ -4961,19 +5005,19 @@ function renderWeightChart(all){
   const G=GM[gMetric], w=(all||[]).filter(e=>e[G.key]>0).sort((a,b)=>toDate(a.t)-toDate(b.t)), rates=$("weightRates");
   if(w.length<2){ hide("weightTrendWrap"); return; }
   show("weightTrendWrap");
-  const first=w[0], last=w[w.length-1], prev=w[w.length-2], v=o=>+o[G.key];
-  const daysAll=Math.max(0.1,(toDate(last.t)-toDate(first.t))/86400000), dPrev=Math.max(0.1,(toDate(last.t)-toDate(prev.t))/86400000);
-  const sg=n=>(n>=0?"+":"−")+Math.abs(n);
+  const last=w[w.length-1], lt=toDate(last.t), v=o=>+o[G.key];
+  // compare with the reading closest to 2 weeks before the latest (at least 3 days back), else the first
+  const back=w.slice(0,-1).filter(e=>(lt-toDate(e.t))/864e5>=3);
+  const ref = back.length ? back.reduce((best,e)=>Math.abs((lt-toDate(e.t))/864e5-14)<Math.abs((lt-toDate(best.t))/864e5-14)?e:best) : w[w.length-2];
+  const days=Math.max(0.1,(lt-toDate(ref.t))/864e5), d=v(last)-v(ref);
+  const span = days<10 ? `${Math.round(days)} day${Math.round(days)===1?"":"s"}` : `${Math.round(days/7)} weeks`;
+  const f=babyFacts(), she=f.sex==="boys"?"he":"she", her=f.sex==="boys"?"his":"her";
   if(G.unit==="kg"){
-    const avg=Math.round((v(last)-v(first))*1000/daysAll), latest=Math.round((v(last)-v(prev))*1000/dPrev);
-    rates.innerHTML=`<div class="tile"><div class="tile-v">${sg(latest)}<span>g/day</span></div><div class="tile-l">latest</div></div>
-      <div class="tile"><div class="tile-v">${sg(avg)}<span>g/day</span></div><div class="tile-l">avg over ${Math.round(daysAll)}d</div></div>
-      <div class="tile"><div class="tile-v">${sg(Math.round((v(last)-v(first))*1000))}<span>g</span></div><div class="tile-l">since first</div></div>`;
+    const gpd=Math.round(d*1000/days);
+    rates.innerHTML = gpd>=0 ? `Over the last ${span}, ${she} has gained about <b>${gpd} g a day</b>.` : `Over the last ${span}, ${her} weight is <b>${Math.abs(Math.round(d*1000))} g</b> lower.`;
   } else {
-    const wk=x=>sg(+(x).toFixed(1));
-    rates.innerHTML=`<div class="tile"><div class="tile-v">${wk((v(last)-v(prev))/dPrev*7)}<span>cm/wk</span></div><div class="tile-l">latest</div></div>
-      <div class="tile"><div class="tile-v">${wk((v(last)-v(first))/daysAll*7)}<span>cm/wk</span></div><div class="tile-l">avg over ${Math.round(daysAll)}d</div></div>
-      <div class="tile"><div class="tile-v">${wk(v(last)-v(first))}<span>cm</span></div><div class="tile-l">since first</div></div>`;
+    const what=G.key==="hcCm"?`${her} head has grown`:`${she} has grown`;
+    rates.innerHTML = d<=0 ? `No growth recorded over the last ${span}.` : days>=21 ? `Over the last ${span}, ${what} about <b>${(d/days*MO).toFixed(1)} cm a month</b>.` : `Over the last ${span}, ${what} <b>${d.toFixed(1)} cm</b>.`;
   }
 }
 
@@ -5066,6 +5110,7 @@ function fitFlip(){
   box.style.height = h ? h+"px" : "";
 }
 addEventListener("resize", ()=>fitFlip());
+$("gDoc").addEventListener("toggle", ()=>fitFlip());
 function setFlip(on, user){
   growthFlipped=on; const box=$("growthFlip"); if(!box) return;
   box.classList.toggle("on", on);
@@ -5080,7 +5125,7 @@ $("growthFlip").addEventListener("click", e => {
 });
 function percentileCfg(elId, o){
   // o: {label, x0, x1, win, bands:[{name,median,pts}], pts:[{x,y,t,pc}], minor, months, ticks, ageOf}
-  setChart(elId, Object.assign({ H:230,
+  setChart(elId, Object.assign({ H:230, zones:true,
     tip:(p)=>tipHTML(p,[ p.pc!=null?`<b>${pctText(p.pc)}</b> centile · z ${(p.z>=0?"+":"")+p.z.toFixed(2)}`:"", o.ageOf?o.ageOf(p):"" ], o.unit, o.dec) }, o));
 }
 /* which measure the growth chart shows: weight, length or head (remembered per phone) */
@@ -5131,8 +5176,10 @@ function renderGrowth(all){
   // which standard: INTERGROWTH while a preterm baby is 27–64 wk PMA (by the latest reading, or today if none yet)
   const nowPma=gaBirthWk+(Date.now()-dob)/86400000/7, refPma=latest?latest.pma:nowPma;
   const useIG = preterm && igT && refPma>=igT.wkMin && refPma<=igT.wkMax;
-  if(useIG) renderIGPostnatal(igT, sex, meas, gaW, gaD, dob, G);
-  else renderWHO(whoT, sex, meas, preterm, gaW, gaD, corrDays, dob, G);
+  const pts = useIG ? renderIGPostnatal(igT, sex, meas, gaW, gaD, dob, G) : renderWHO(whoT, sex, meas, preterm, gaW, gaD, corrDays, dob, G);
+  const wAsc=[...weights].sort((a,b)=>toDate(a.t)-toDate(b.t));
+  renderStory(pts||[], G, wAsc);
+  renderTypical(wAsc, G);
 }
 function renderWHO(who, sex, meas, preterm, gaW, gaD, corrDays, dob, G){
   if(!who){ $("growthNote").textContent="WHO data unavailable."; return; }
@@ -5163,6 +5210,7 @@ function renderWHO(who, sex, meas, preterm, gaW, gaD, corrDays, dob, G){
   if(preterm) note+=` Before term-equivalent your baby is charted on INTERGROWTH-21st, then switches here automatically.`;
   note+=`<br>Not a medical device — your pediatrician interprets growth.`;
   $("growthNote").innerHTML=note;
+  return pts;
 }
 function renderIGPostnatal(T, sex, meas, gaW, gaD, dob, G){
   const zc=T.zCols, gaBirthWk=gaW+gaD/7;
@@ -5187,6 +5235,103 @@ function renderIGPostnatal(T, sex, meas, gaW, gaD, dob, G){
     setFlip(growthFlipped);
   } else { meta.innerHTML=emptyTile(G, meas.length ? "No measurements in the 27–64 week range yet." : null); setFlip(false); }
   $("growthNote").innerHTML=`<b>INTERGROWTH-21st Postnatal</b> Growth Standard for Preterm Infants — ${G.igInd.replace("PMA","postmenstrual-age")} (born ${gaW}w${gaD?"+"+gaD+"d":""}). Switches to WHO after 64 weeks PMA. © University of Oxford; Villar et al. Lancet Glob Health 2015.<br>Not a medical device — your pediatrician interprets growth.`;
+  return pts;
+}
+/* ---- plain-language growth story for parents (centile and z-score stay in "Details for your doctor" and the PDF) ---- */
+// zones between the lines on the chart: below 3rd, 3–10, 10–50, 50–90, 90–97, above 97th
+function zoneOf(pc){ return pc<3?0:pc<10?1:pc<50?2:pc<90?3:pc<97?4:5; }
+function outOf100(pc){ return Math.max(1,Math.min(99,Math.round(100-pc))); }
+const STORY_W={
+  kg:{ more:["weighed more","weigh more"], noun:"weight" },
+  len:{ more:["were longer","are longer"], noun:"length" },
+  hc:{ more:["had a bigger head","have a bigger head"], noun:"head size" },
+};
+function renderStory(pts, G, evs){
+  const el=$("gStory"); if(!pts.length){ el.classList.add("hidden"); el.innerHTML=""; return; }
+  const f=babyFacts(), nm=esc(f.name), he=f.sex==="boys", She=he?"He":"She", she=he?"he":"she", her=he?"his":"her", Her=he?"His":"Her";
+  const W=STORY_W[gMetric]||STORY_W.kg, n=W.noun;
+  const ofAge=`babies of ${her} age`;
+  const last=pts[pts.length-1], first=pts[0], prev=pts.length>1?pts[pts.length-2]:null;
+  const zl=zoneOf(last.pc), now=outOf100(last.pc);
+  const firstWhen = first.days!=null && first.days<=3 ? "At birth" : `On ${fmtDay(first.t)}`;
+  let tone="g", head, ps=[], tips=null, foot="";
+  if(!prev){
+    head=`${nm}’s first ${n} is saved`;
+    ps.push(`About ${now} out of 100 ${ofAge} ${W.more[1]} than ${nm}.`);
+    ps.push(`Add more measurements over the coming weeks to see how ${she} moves along ${her} zone.`);
+  } else {
+    const ZL=[-1.881,-1.282,0,1.282,1.881];   // z of the 3rd, 10th, 50th, 90th, 97th lines
+    const zp0=zoneOf(prev.pc), zl0=zl, dz=last.z-prev.z;
+    // ignore small wobbles across a line: needs a real move (0.25 SD) and to be clearly past the line (0.1 SD)
+    let zp=zp0, since="last time";
+    if(zl0<zp0 && !(dz<=-0.25 && last.z<ZL[zp0-1]-0.1)) zp=zl0;
+    if(zl0>zp0 && !(dz>=0.25 && last.z>ZL[zp0]+0.1)) zp=zl0;
+    // a slow slide also counts: compare with the reading about 4 weeks back (3 to 6 weeks)
+    if(zp===zl0){ const lt=+last.t, old=pts.slice(0,-1).filter(q=>(lt-q.t)/864e5>=21 && (lt-q.t)/864e5<=42).pop();
+      if(old){ const zo=zoneOf(old.pc); if(zo>zl0 && last.z-old.z<=-0.25 && last.z<ZL[zo-1]-0.1){ zp=zo; since="a few weeks ago"; } } }
+    // a big move inside one wide zone (two thirds of a standard deviation, about one major line spacing) counts too
+    let big=0; if(zp===zl0 && pts.length>1){ if(dz>=0.67) big=1; else if(dz<=-0.67) big=-1; }
+    const was=outOf100(prev.pc);
+    if(zl>zp || big>0){
+      tone="b"; head=`${nm} is growing faster than before`;
+      ps.push(`${Her} ${n} has moved up ${big>0?"quite a bit":"into a higher zone"}. Now about ${now} out of 100 ${ofAge} ${W.more[1]}, down from about ${was} last time.`);
+      if(gMetric==="hc") ps.push(`${f.preterm?"Babies born early often catch up like this. ":""}Doctors like to keep an eye on head growth, so show this chart at your next visit.`);
+      else { ps.push(f.preterm ? "For babies born early, catching up like this is common and usually a good sign." : "Babies often move up a zone now and then, especially in the first months.");
+        foot=`If ${her} ${n} keeps climbing through more zones over the next few weeks, mention it at your next visit.`; }
+    } else if(zl<zp || big<0){
+      tone="a"; head="Worth measuring again";
+      ps.push(big<0 ? `${nm}’s latest ${n} is quite a bit lower than last time. That is often just a one-off reading, not a real change.` : `${nm}’s latest ${n} is in a lower zone than ${since}. That is often just a one-off reading, not a real change.`);
+      ps.push("To check:");
+      if(gMetric==="kg"){
+        const lastKg=[...evs].reverse().find(e=>e.kg>0), c=lastKg&&lastKg.clothes;
+        const prevC=[...evs].reverse().filter(e=>e.kg>0).slice(1).find(e=>e.clothes);
+        tips=["Weigh again within the next 24 hours.",
+          "Weigh before a feed if you can. A feed, a wet diaper or a poop can change the weight by 50 to 100 g.",
+          prevC ? `Use the same clothing as before: ${her} earlier weights were taken ${prevC.clothes==="on"?"with":"without"} clothes${c&&c!==prevC.clothes?", this one "+(c==="on"?"with":"without"):""}.` : "Use the same clothing each time, ideally without clothes or just a dry diaper."];
+      } else if(gMetric==="len"){
+        tips=[`Measure again with two people: one holds ${her} head gently against a flat edge, the other straightens ${her} knees.`,
+          `Lay ${he?"him":"her"} flat on ${her} back and measure from the top of the head to the heel, foot pointing up.`,
+          "Babies can’t really get shorter, so a lower reading almost always means the last one was a little off."];
+      } else {
+        tips=["Measure again with a soft tape that doesn’t stretch.",
+          "Wrap it just above the eyebrows and ears, round the widest part at the back of the head.",
+          "Measure 3 times and save the largest."];
+      }
+      foot=`If it is still ${big<0?"this low":"in the lower zone"} after that, mention it at your next visit.`;
+    } else if(last.pc < prev.pc-0.5){
+      head=`${nm}’s ${n} is on track`;
+      ps.push(`Now about ${now} out of 100 ${ofAge} ${W.more[1]}, a little more than last time.`);
+      ps.push(`${She} is still in the same zone, and small ups and downs like this are normal between measurements.`);
+    } else {
+      head=`${nm}’s ${n} is on track`;
+      if(zoneOf(first.pc)===zl && first!==prev){
+        ps.push(`${firstWhen}, about ${outOf100(first.pc)} out of 100 ${ofAge} ${W.more[0]} than ${nm}.`);
+        ps.push(`Now about ${now} out of 100 do. ${She} is growing steadily in ${her} own zone. No need to worry.`);
+      } else {
+        ps.push(`Now about ${now} out of 100 ${ofAge} ${W.more[1]} than ${nm}, about the same as last time.`);
+        ps.push(`${She} is growing steadily in ${her} own zone. No need to worry.`);
+      }
+    }
+  }
+  el.className="gs"+(tone==="g"?"":" "+tone);
+  el.innerHTML=`<div class="gs-h"><i aria-hidden="true"></i>${head}</div>${ps.map(t=>`<p>${t}</p>`).join("")}${tips?`<ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}${foot?`<p class="gs-f">${foot}</p>`:""}`;
+}
+// "typical" growth for her (corrected) age — AboutKidsHealth (SickKids), Mayo Clinic, WHO growth velocity standards
+function renderTypical(evs, G){
+  const el=$("gTypical"), f=babyFacts(), list=(evs||[]).filter(e=>e[G.key]>0);
+  if(!f.dob || !list.length){ el.textContent=""; return; }
+  const lt=toDate(list[list.length-1].t), act=(lt-f.dob)/864e5, cd=act-(f.preterm?f.early:0), mo=cd/MO;
+  const her=f.sex==="boys"?"his":"her", age = cd<0 ? "" : mo<1 ? `${Math.max(1,Math.round(cd/7))} week${Math.round(cd/7)===1?"":"s"}` : `${Math.round(mo)} month${Math.round(mo)===1?"":"s"}`;
+  let r="";
+  if(cd<0){ // before the due date: NICU-style targets
+    if(gMetric==="kg"){ const kg=+list[list.length-1].kg; r=`about 15 to 20 g per kg a day (${Math.round(kg*15/5)*5} to ${Math.round(kg*20/5)*5} g a day at ${her} weight)`; }
+    else r="about 1 cm a week";
+    el.textContent=`Typical for babies born early, before their due date: ${r}.`; return;
+  }
+  if(gMetric==="kg") r = mo<3?"25 to 35 g a day" : mo<6?"15 to 20 g a day" : mo<12?"about 10 g a day" : mo<24?"about 6 to 8 g a day" : "";
+  else if(gMetric==="len") r = mo<6?"about 2.5 cm a month" : mo<12?"about 1.3 cm a month" : mo<24?"about 1 cm a month" : "";
+  else r = mo<3?"about 1.5 to 2 cm a month" : mo<6?"about 1 cm a month" : mo<12?"about 0.5 cm a month" : mo<24?"about 0.2 cm a month" : "";
+  el.textContent = r ? `Typical at ${her} ${f.preterm?"corrected ":""}age (about ${age}): ${r}.` : "";
 }
 function babyColor(id){ const i=babyList().findIndex(b=>b.id===id); return "c"+((Math.max(0,i)%4)+1); }
 function renderBabyStrip(){

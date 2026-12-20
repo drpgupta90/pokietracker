@@ -2500,8 +2500,13 @@ function greetText(g, role){
   const title = yrs ? (g.today?`Happy ${ORD(yrs)} birthday, ${n}!`:`${n} turned ${yrs} yesterday!`) : (g.today?`Happy ${age}, ${n}!`:`${n} turned ${age} yesterday!`);
   return { title, num:String(yrs||g.m), unit: yrs?(yrs===1?"year":"years"):(g.m===1?"month":"months"), tag:g.today?"Today":"Yesterday",
     l1: `${g.today?`${n} is ${age} old today`:`${n} turned ${age} old yesterday`}, and that means you have been ${n}'s ${role} for ${span}.`,
-    l2: `${Span} of feeds at 3 am and rocking ${n} back to sleep. Of looking up every little sound, wondering if you are doing it right, and second-guessing yourself more times than you can count. Of “helpful” advice and comments you never asked for, and smiling through them anyway.`,
-    l3: `Here is the truth: you are doing a wonderful job. ${n} is growing, happy and loved, and so much of that is because of you.`,
+    // Mom: feeding and the advice nobody asked for. Dad: googling everything and questioning himself.
+    l2: role==="dad"
+      ? `${Span} of rocking ${n} back to sleep at 3 am. Of googling every little sound, sneeze and hiccup, and asking yourself more times than you can count: is this normal? Am I doing this right?`
+      : `${Span} of feeds at 3 am, of counting every ml and every minute, and wondering if ${n} is getting enough. Of “helpful” advice on feeding, sleeping and holding that you never asked for, and smiling through it anyway.`,
+    l3: role==="dad"
+      ? `Here is the truth: you are doing better than you think. ${n} is growing, happy and loved, and so much of that is because of you.`
+      : `Here is the truth: you know ${n} better than anyone, and you are doing a wonderful job. ${n} is growing, happy and loved, and so much of that is because of you.`,
     l4: `So today, take a little break. A hot cup of chai, a nap, a favourite treat, whatever makes you feel good. You deserve it.`,
     short: yrs ? (g.today?`${n} is ${age} old today!`:`${n} turned ${yrs} yesterday!`) : (g.today?`${n} is ${age} old today!`:`${n} turned ${age} yesterday!`) };
 }

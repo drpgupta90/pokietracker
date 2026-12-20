@@ -359,6 +359,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .gr-b{ padding:18px 22px calc(26px + env(safe-area-inset-bottom)); }
 .gr-b h2{ margin:0; font:700 27px/1.15 var(--f-display); color:#2b1d14; }
 .gr-b p{ margin:12px 0 0; font-size:16px; line-height:1.55; }
+.gr-b .gr-grow{ padding:12px 14px; border-radius:14px; background:#fdeee6; color:#7a3322; line-height:1.5; }
 .gr-b .gr-truth{ padding:12px 14px; border-radius:14px; background:#eaf6f1; color:#1f5a46; font-weight:600; line-height:1.5; }
 .gr-b .gr-sign{ font-size:14px; color:#8a6d57; margin-top:14px; }
 .gr-ok{ margin-top:18px; width:100%; height:52px; border:0; border-radius:14px; background:#e2603f; color:#fff; font:700 16px var(--f-body); cursor:pointer; }
@@ -1513,7 +1514,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <div class="gr" id="greet" hidden><section class="gr-c" role="dialog" aria-modal="true" aria-labelledby="grTitle">
   <div class="gr-top"><svg aria-hidden="true" viewBox="0 0 390 150" preserveAspectRatio="xMidYMid slice"><circle cx="300" cy="150" r="96" fill="#ffc98f"/><circle cx="300" cy="150" r="64" fill="#ffb067"/><path d="M0 132c60-26 120-30 190-12s140 10 200-14v44H0z" fill="#ffd0a6"/><circle cx="40" cy="34" r="6" fill="#f2789a"/><circle cx="96" cy="20" r="4" fill="#6cc4b0"/><rect x="150" y="26" width="10" height="10" rx="2" transform="rotate(24 155 31)" fill="#8f7be0"/><circle cx="208" cy="48" r="5" fill="#f5b83d"/><rect x="240" y="16" width="9" height="9" rx="2" transform="rotate(-18 244 20)" fill="#f2789a"/><circle cx="350" cy="30" r="5" fill="#6cc4b0"/><rect x="62" y="74" width="8" height="8" rx="2" transform="rotate(40 66 78)" fill="#f5b83d"/><circle cx="128" cy="86" r="3.5" fill="#8f7be0"/><circle cx="370" cy="74" r="3.5" fill="#f2789a"/></svg>
     <div class="gr-badge"><span class="gr-num" id="grNum">4</span><span><span class="gr-tag" id="grTag">Today</span><span class="gr-unit" id="grUnit">months</span></span></div></div>
-  <div class="gr-b"><h2 id="grTitle"></h2><p id="grL1"></p><p id="grL2"></p><p class="gr-truth" id="grL3"></p><p id="grL4"></p><p class="gr-sign">With love, Team Pokie</p>
+  <div class="gr-b"><h2 id="grTitle"></h2><p id="grL1"></p><p id="grL2"></p><p class="gr-grow" id="grGrow" hidden></p><p class="gr-truth" id="grL3"></p><p id="grL4"></p><p class="gr-sign">With love, Team Pokie</p>
     <button class="gr-ok" id="grOk" type="button">Thank you</button></div>
 </section></div>
 <div class="ra" id="roleAsk" hidden><section class="ra-c" role="dialog" aria-modal="true" aria-labelledby="raTitle">
@@ -2508,7 +2509,17 @@ function greetText(g, role){
       ? `Here is the truth: you are doing better than you think. ${n} is growing, happy and loved, and so much of that is because of you.`
       : `Here is the truth: you know ${n} better than anyone, and you are doing a wonderful job. ${n} is growing, happy and loved, and so much of that is because of you.`,
     l4: `So today, take a little break. A hot cup of chai, a nap, a favourite treat, whatever makes you feel good. You deserve it.`,
+    grow: role==="mom" ? greetGrow(g) : "",
     short: yrs ? (g.today?`${n} is ${age} old today!`:`${n} turned ${yrs} yesterday!`) : (g.today?`${n} is ${age} old today!`:`${n} turned ${age} yesterday!`) };
+}
+// Mom only: "Your care has helped Veda grow from 1.95 kg at birth to 4.38 kg" (+ "when she was last weighed, 15 days ago" if it's not recent)
+function greetGrow(g){
+  const f=babyFacts(); if(!f.dob || f.name!==g.name) return "";
+  const w=events.filter(e=>e.type==="weight" && e.kg>0).sort((a,b)=>toDate(a.t)-toDate(b.t));
+  const birth = household.birthKg>0 ? +household.birthKg : (w.length && (toDate(w[0].t)-f.dob)/864e5<=3 ? +w[0].kg : 0);
+  const last=w[w.length-1]; if(!birth || !last || +last.kg<=birth+0.05) return "";
+  const ago=Math.floor((Date.now()-toDate(last.t))/864e5), she=f.sex==="boys"?"he":"she", kg=v=>(+v).toFixed(2).replace(/0$/,"");
+  return `Your care has helped ${g.name} grow from ${kg(birth)} kg at birth to ${kg(last.kg)} kg${ago>3?` when ${she} was last weighed, ${ago} days ago`:""}.`;
 }
 function balloons(text){
   const old=$("balLayer"); if(old) old.remove();
@@ -2533,7 +2544,7 @@ function greetCheck(){
   const role=myRole(), t=greetText(g, role==="dad"?"dad":"mom");
   if(role==="mom" || role==="dad"){
     $("grNum").textContent=t.num; $("grUnit").textContent=t.unit; $("grTag").textContent=t.tag;
-    $("grTitle").innerHTML=t.title; $("grL1").innerHTML=t.l1; $("grL2").innerHTML=t.l2; $("grL3").innerHTML=t.l3; $("grL4").innerHTML=t.l4;
+    $("grTitle").innerHTML=t.title; $("grL1").innerHTML=t.l1; $("grL2").innerHTML=t.l2; $("grGrow").textContent=t.grow; $("grGrow").hidden=!t.grow; $("grL3").innerHTML=t.l3; $("grL4").innerHTML=t.l4;
     $("greet").hidden=false; setTimeout(()=>$("grOk").focus(), 60);
     $("grOk").onclick=()=>{ $("greet").hidden=true; haptic("success"); balloons(t.title); greetOpen=null; };
   } else { haptic("success"); balloons(t.short); greetOpen=null; }

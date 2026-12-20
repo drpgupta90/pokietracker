@@ -1017,7 +1017,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tiles.edit .tl-t{ touch-action:none; cursor:grab; animation:tlwig .45s ease-in-out infinite alternate; }
 .tiles.edit .tl-t:nth-child(2n){ animation-delay:-.22s; }
 .tiles.edit .tl-t *{ pointer-events:none; }
-.tiles.edit .tl-t.sel{ animation:none; outline:2.5px solid var(--accent); outline-offset:3px; }
+.tiles.edit .tl-t.sel{ animation:none; }
 .tiles.edit .tl-t.dragging{ animation:none; z-index:5; box-shadow:0 18px 40px rgba(0,0,0,.35); cursor:grabbing; transition:none; }
 @keyframes tlwig{ from{ transform:rotate(-.5deg); } to{ transform:rotate(.5deg); } }
 @media (prefers-reduced-motion: reduce){ .tiles.edit .tl-t{ animation:none; } }
@@ -1231,12 +1231,12 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <div class="sk-tl"><i class="sk sk-t"></i><i class="sk sk-dot"></i><i class="sk" style="flex:1;max-width:58%"></i><i class="sk sk-pill"></i></div>
     </div>
     <div id="dueCard" class="hidden"></div>
-    <div class="tiles hidden" id="tiles" aria-label="Today at a glance. Long-press a tile to resize or move it"></div>
-    <div class="tile-size" id="tileSize" role="dialog" aria-label="Tile size" hidden><div class="hd" id="tileSizeHd"></div><div class="row">
+    <div class="tiles hidden" id="tiles" aria-label="Today at a glance. Long-press a tile to move it"></div>
+    <div class="tile-size" id="tileSize" role="dialog" aria-label="Tile size" hidden style="display:none!important"><div class="hd" id="tileSizeHd"></div><div class="row">
       <button type="button" data-tsize="s" aria-pressed="false"><i style="width:20px;height:20px"></i>Small</button>
       <button type="button" data-tsize="w" aria-pressed="false"><i style="width:44px;height:20px"></i>Wide</button>
       <button type="button" data-tsize="l" aria-pressed="false"><i style="width:44px;height:36px"></i>Large</button></div></div>
-    <div class="tile-done" id="tileDone" hidden><span>Tap a tile to resize · drag to move</span><button type="button" class="btn">Done</button></div>
+    <div class="tile-done" id="tileDone" hidden><span>Drag a tile to move it</span><button type="button" class="btn">Done</button></div>
     <section class="card hero reveal" id="heroCard" aria-label="Last feed and diaper">
       <div class="lrow" id="heroFeed">
         <span class="hnode big" id="heroFeedIcon" aria-hidden="true"></span>
@@ -2854,7 +2854,7 @@ $("createBtn").onclick = async () => {
     const cref = doc(db,"inviteCodes",code);
     if((await getDoc(cref)).exists()) code = genCode();
     await setDoc(doc(db,"households",href.id), {
-      babyName: nm, inviteCode: code, members:[currentUser.uid], admins:[currentUser.uid], names:{ [currentUser.uid]: myName() }, createdAt: Timestamp.now()
+      babyName: nm, inviteCode: code, members:[currentUser.uid], admins:[currentUser.uid], names:{ [currentUser.uid]: myName() }, track:{ med:false }, createdAt: Timestamp.now()
     });
     await setDoc(doc(db,"inviteCodes",code), { householdId: href.id });
     await addFam(href.id);
@@ -5822,7 +5822,7 @@ let tileCfg=(()=>{ try{ const c=JSON.parse(localStorage.getItem("pokie.tiles")||
 let tileEdit=false, tileSel=null;
 function saveTiles(){ try{ localStorage.setItem("pokie.tiles", JSON.stringify(tileCfg)); }catch(e){} }
 function tileOrder(){ const o=tileCfg.order.filter(k=>TILE_KEYS.includes(k)); TILE_KEYS.forEach(k=>{ if(!o.includes(k)) o.push(k); }); return o; }
-function tileSize(k){ return tileCfg.size[k] || TILE_SIZE_DEF[k] || "s"; }
+function tileSize(k){ return "s"; }   // every tile is small; resizing was dropped
 // sizes as classes; a small tile left alone on its row stretches so the grid has no hole
 function applyTileSizes(){
   const els=[...$("tiles").children];

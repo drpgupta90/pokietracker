@@ -2517,7 +2517,8 @@ function balloons(text){
 }
 let greetOpen=null, roleAsked=false;
 function greetCheck(){
-  if(greetOpen || !$("greet").hidden) return;
+  // only while the page is on screen: a check in the background marked it seen before anyone saw it
+  if(greetOpen || !$("greet").hidden || document.visibilityState!=="visible") return;
   const g=greetDue();
   if(!g){ roleCheck(); return; }
   greetOpen=g;
@@ -2533,6 +2534,7 @@ function greetCheck(){
   } else { haptic("success"); balloons(t.short); greetOpen=null; }
 }
 setInterval(greetCheck, 60000);   // 8 am passes while the app is open
+document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") greetCheck(); });
 
 /* the one-time question: who are you to the baby? (admins see all four, others Family or Caregiver) */
 let raPick=null;

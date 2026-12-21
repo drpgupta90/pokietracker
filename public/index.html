@@ -663,6 +663,48 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .g-change{ color:var(--text-2); font-size:var(--t-14); margin:-4px 0 var(--s1); }
 .g-change b{ color:var(--text); }
 .g-change:empty{ display:none; }
+.sn{ position:fixed; inset:0; z-index:95; background:rgba(20,26,38,.5); display:flex; align-items:center; justify-content:center; padding:18px; }
+.sn[hidden]{ display:none; } .sn-card{ width:100%; max-width:380px; background:var(--surface); border-radius:24px; overflow:hidden; }
+.sn-art{ height:110px; background:#eef3d9; display:flex; align-items:center; justify-content:center; } .sn-b{ padding:18px 20px 16px; }
+.sn-k{ font-size:12px; font-weight:700; color:#6b7d2a; } .sn-b h2{ margin:6px 0 0; font-family:var(--display, Georgia, serif); font-size:22px; line-height:1.25; }
+.sn-b p{ margin:10px 0 0; font-size:15px; line-height:1.55; color:var(--text-2); } .sn-w{ margin:12px 0 16px; padding:10px 12px; border-radius:12px; background:var(--cau-soft); font-size:13.5px; line-height:1.5; }
+.sn-no{ display:block; width:100%; min-height:44px; margin-top:6px; font-weight:600; color:var(--text-2); }
+.wz{ position:fixed; inset:0; z-index:90; background:var(--bg); display:flex; flex-direction:column; }
+.wz.hidden{ display:none; }
+.wz-top{ display:flex; align-items:center; gap:10px; padding:calc(env(safe-area-inset-top) + 14px) 16px 4px; min-height:44px; }
+.wz-back{ width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--text-2); }
+.wz-dots{ flex:1; display:flex; justify-content:center; gap:6px; } .wz-dots i{ width:8px; height:8px; border-radius:99px; background:var(--line); transition:width .25s; } .wz-dots i.on{ background:var(--accent); } .wz-dots i.cur{ width:22px; }
+.wz-step{ width:40px; text-align:right; font-size:12.5px; color:var(--text-2); }
+.wz-body{ flex:1; overflow:auto; padding:8px 22px 24px; max-width:480px; width:100%; margin:0 auto; box-sizing:border-box; }
+.wz-body h1{ font-family:var(--display, Georgia, serif); font-size:27px; line-height:1.2; margin:8px 0 6px; }
+.wz-art{ text-align:center; padding-top:28px; } .wz-body section[data-st="welcome"]{ text-align:center; }
+.wz-lead{ font-size:16.5px; line-height:1.6; color:var(--text-2); margin:10px 6px 0; } .wz-p{ font-size:15px; line-height:1.55; color:var(--text-2); margin:6px 0 0; }
+.wz-note{ font-size:13px; line-height:1.5; color:var(--text-2); margin:6px 0 0; }
+.wz-link{ margin-top:14px; min-height:40px; font-size:14px; font-weight:600; color:var(--accent); }
+.wz-roles{ border-radius:var(--r-md); } .wz-roles button{ flex:1; padding:10px 2px; font-size:14px; border-radius:var(--r-sm, 10px); }
+.wz-roles button:disabled{ opacity:.4; text-decoration:line-through; }
+.wz-list{ background:var(--surface); border-radius:16px; padding:2px 14px; } .wz-list:empty{ display:none; }
+.wz-row{ display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--line); } .wz-row:first-child{ border-top:0; }
+.wz-row .av{ width:36px; height:36px; border-radius:50%; background:var(--accent); color:var(--on-accent); display:flex; align-items:center; justify-content:center; font-weight:700; flex:none; }
+.wz-row .t{ flex:1; min-width:0; } .wz-row .t b{ display:block; font-size:15px; } .wz-row .t small{ font-size:12.5px; color:var(--text-2); }
+.wz-row .x{ font-size:12.5px; color:var(--text-2); background:var(--chip); border-radius:99px; padding:4px 10px; }
+.wz-add{ display:flex; align-items:center; gap:8px; margin-top:8px; min-height:44px; color:var(--accent); font-weight:700; }
+.wz-addf{ margin-top:10px; background:var(--surface); border-radius:16px; padding:4px 14px 14px; }
+.wz-wa{ margin-top:14px; background:#25a35a; color:#fff; }
+.wz-two{ display:grid; grid-template-columns:1.3fr 1fr; gap:10px; } .wz-three{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.wz-sec{ margin-top:18px; background:var(--surface); border-radius:16px; padding:12px 14px 14px; } .wz-sec .field{ background:var(--bg); }
+.wz-sh{ display:flex; align-items:baseline; gap:8px; } .wz-sh b{ font-size:16px; } .wz-sh span{ font-size:12px; color:var(--text-2); background:var(--chip); border-radius:99px; padding:2px 8px; }
+.req{ color:var(--accent); }
+.wz-out{ margin:10px 0 0; font-size:15px; } .wz-out:empty{ display:none; }
+.wz-good{ margin-top:16px; padding:12px 14px; border-radius:14px; background:var(--pos-soft); font-size:13.5px; line-height:1.5; }
+.wz .field{ background:var(--surface); } .wz .wz-sec .field, .wz .wz-addf .field{ background:var(--bg); }
+.wz-tr .sw{ background:none; border:0; flex:none; padding:6px 0; } .wz-tr .tg{ display:block; } .wz-tr .tg.on{ background:var(--accent); } .wz-tr .tg.on::after{ transform:translateX(18px); }
+.wz-tr{ display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--line); } .wz-tr:first-child{ border-top:0; }
+.wz-tr .t{ flex:1; } .wz-tr .t b{ display:block; font-size:15px; } .wz-tr .t small{ font-size:12.5px; color:var(--text-2); }
+.wz-av{ margin:24px auto 0; width:80px; height:80px; border-radius:50%; background:var(--chip); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--display, Georgia, serif); font-size:34px; font-weight:700; }
+.wz-body section[data-st="role"] h1, .wz-body section[data-st="role"] > .wz-p{ text-align:center; }
+.wz-foot{ padding:12px 22px calc(env(safe-area-inset-bottom) + 18px); border-top:1px solid var(--line); max-width:480px; width:100%; margin:0 auto; box-sizing:border-box; }
+.wz-skip{ display:block; width:100%; min-height:40px; margin-bottom:6px; font-size:14.5px; font-weight:600; color:var(--text-2); }
 .gs{ border-radius:16px; padding:14px 14px 12px; margin:0 0 var(--s2); background:var(--pos-soft); color:var(--text); }
 .gs.b{ background:var(--neu-soft); } .gs.a{ background:var(--cau-soft); }
 .gs-h{ display:flex; align-items:center; gap:8px; font-weight:700; font-size:16.5px; }
@@ -1165,6 +1207,94 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   </div>
   <div id="onbErr" class="err" role="alert"></div>
   <button id="onbSignOut" class="btn btn-tertiary">Sign out</button>
+</div>
+
+<div class="ov sn" id="solNudge" hidden role="dialog" aria-modal="true" aria-labelledby="solT">
+  <div class="sn-card"><div class="sn-art" aria-hidden="true"><svg width="120" height="90" viewBox="0 0 120 90"><ellipse cx="60" cy="62" rx="46" ry="14" fill="#fff"/><path d="M14 58q46 34 92 0" fill="#f4c28a"/><circle cx="46" cy="50" r="10" fill="#f39a5b"/><circle cx="66" cy="46" r="11" fill="#9cc96b"/><circle cx="80" cy="53" r="7" fill="#f5d36b"/><path d="M96 20l-12 30" stroke="#b9a58a" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="sn-b"><div class="sn-k">6 months old</div><h2 id="solT">You’ve made it so far. Congratulations!</h2>
+      <p>Pokie can now help you track solids too: first foods, how much, and any reactions.</p>
+      <div class="sn-w">Start solids only on your paediatrician’s advice.</div>
+      <button class="btn btn-primary btn-block" id="solOn" type="button">Turn on solids</button>
+      <button class="sn-no" id="solNo" type="button">Not now</button></div></div>
+</div>
+<!-- SETUP WIZARD: new accounts go through it (no way to dismiss); people joining with a code only pick their role -->
+<div id="wiz" class="wz hidden" role="dialog" aria-modal="true" aria-labelledby="wzTitle">
+  <div class="wz-top"><button class="wz-back" id="wzBack" aria-label="Back" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button><div class="wz-dots" id="wzDots" aria-hidden="true"></div><span class="wz-step" id="wzStep"></span></div>
+  <div class="wz-body" id="wzBody">
+    <section data-st="welcome">
+      <div class="wz-art"><svg width="180" height="180" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="#fde3d8"/><circle cx="100" cy="108" r="58" fill="#e98a6c"/><circle cx="100" cy="44" r="9" fill="none" stroke="#e98a6c" stroke-width="6"/><path d="M76 106q8 7 16 0M108 106q8 7 16 0" stroke="#7a3322" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="72" cy="124" r="9" fill="#f6b3a0"/><circle cx="128" cy="124" r="9" fill="#f6b3a0"/><path d="M90 132q10 9 20 0" stroke="#7a3322" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="34" cy="52" r="5" fill="#f5b83d"/><circle cx="168" cy="40" r="4" fill="#8f7be0"/><circle cx="174" cy="150" r="6" fill="#5dbf94"/></svg></div>
+      <h1 id="wzTitle">Welcome to Pokie</h1>
+      <p class="wz-lead">Feeds, sleep, diapers and growth, all in one calm place, shared with everyone who looks after your baby.</p>
+      <p class="wz-p">Let’s set things up together. It takes about a minute.</p>
+      <button class="wz-link" id="wzHaveCode" type="button">Joining a family? Enter a share code</button>
+    </section>
+    <section data-st="family" hidden>
+      <h1>Your little one</h1>
+      <label class="lbl" for="wzBaby">Baby’s name</label><input id="wzBaby" class="field" autocomplete="off" placeholder="e.g. Veda">
+      <label class="lbl" for="wzMe">Your name</label><input id="wzMe" class="field" autocomplete="name">
+      <p class="wz-note">Filled in from your Google account. This is how your family sees you.</p>
+      <div class="lbl" id="wzRoleL">Who are you to the baby?</div>
+      <div class="rng wz-roles" id="wzRole" role="group" aria-labelledby="wzRoleL"></div>
+      <div class="lbl">Who else looks after the baby?</div>
+      <div class="wz-list" id="wzPeople"></div>
+      <button class="wz-add" id="wzAdd" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add someone</button>
+      <p class="wz-note">They’ll get a WhatsApp invite and join with their role already set.</p>
+      <div class="wz-addf" id="wzAddForm" hidden>
+        <label class="lbl" for="wzPName">Their name</label><input id="wzPName" class="field" autocomplete="off">
+        <div class="lbl" id="wzPRoleL">Who are they to the baby?</div>
+        <div class="rng wz-roles" id="wzPRole" role="group" aria-labelledby="wzPRoleL"></div>
+        <p class="wz-note" id="wzPNote"></p>
+        <button class="btn btn-block wz-wa" id="wzSend" type="button">Send invite on WhatsApp</button>
+        <button class="wz-link" id="wzCopy" type="button">Copy invite link instead</button>
+      </div>
+    </section>
+    <section data-st="birth" hidden>
+      <h1>About <span class="wzN">the baby</span>’s birth</h1>
+      <p class="wz-p">Fields marked <b class="req">*</b> are needed. The rest you can add now or later.</p>
+      <div class="lbl" id="wzSexL">Girl or boy <b class="req">*</b></div>
+      <div class="rng wz-roles" id="wzSex" role="group" aria-labelledby="wzSexL"><button type="button" data-v="girls" aria-pressed="false">Girl</button><button type="button" data-v="boys" aria-pressed="false">Boy</button></div>
+      <div class="wz-two"><div><label class="lbl" for="wzDob">Date of birth <b class="req">*</b></label><input id="wzDob" class="field" type="date"></div>
+        <div><label class="lbl" for="wzTob">Time of birth <b class="req">*</b></label><input id="wzTob" class="field" type="time"></div></div>
+      <div class="wz-sec"><div class="wz-sh"><b>Birth details</b><span>Optional</span></div>
+        <p class="wz-note">Weight, length and head size at birth. You’ll find them on the baby’s discharge card from the hospital.</p>
+        <div class="wz-three"><div><label class="lbl" for="wzKg">Weight (kg)</label><input id="wzKg" class="field" inputmode="decimal" placeholder="3.20"></div>
+          <div><label class="lbl" for="wzLen">Length (cm)</label><input id="wzLen" class="field" inputmode="decimal" placeholder="50.0"></div>
+          <div><label class="lbl" for="wzHc">Head (cm)</label><input id="wzHc" class="field" inputmode="decimal" placeholder="34.0"></div></div></div>
+      <div class="wz-sec"><div class="wz-sh"><b>Gestational age at birth</b><span>Optional</span></div>
+        <p class="wz-note">How many weeks pregnant Mom was when the baby was born, for example 39 weeks 3 days. 37 weeks or more is full term.</p>
+        <p class="wz-note">It’s written on Mom’s discharge card, or on any of her earlier prescriptions from her gynaecologist.</p>
+        <div id="wzGaBox"><div class="wz-two"><div><label class="lbl" for="wzGaW">Weeks</label><input id="wzGaW" class="field" inputmode="numeric" placeholder="39"></div>
+          <div><label class="lbl" for="wzGaD">Days</label><input id="wzGaD" class="field" inputmode="numeric" placeholder="3"></div></div>
+          <button class="wz-link" id="wzUseLmp" type="button">Don’t know it? Use the last period date</button></div>
+        <div id="wzLmpBox" hidden><label class="lbl" for="wzLmp">Last menstrual period (LMP)</label>
+          <p class="wz-note">The first day of Mom’s last period before the pregnancy.</p>
+          <input id="wzLmp" class="field" type="date"><p class="wz-out" id="wzLmpOut" aria-live="polite"></p>
+          <button class="wz-link" id="wzUseGa" type="button">Enter weeks and days instead</button></div></div>
+      <div class="wz-good">Growth charts are accurate only when the birth details and gestational age are filled in. You can add or fix them later in Settings.</div>
+    </section>
+    <section data-st="track" hidden>
+      <h1>What do you want to track?</h1>
+      <p class="wz-p">Pokie can track a lot of things, but you don’t need all of them. Turn on only what you need. You can change this anytime in Settings.</p>
+      <div class="wz-list" id="wzTrack"></div>
+    </section>
+    <section data-st="join" hidden>
+      <h1>Join a family</h1>
+      <p class="wz-p">Enter the share code someone in the family gave you.</p>
+      <label class="lbl" for="wzCode">Share code</label><input id="wzCode" class="field" autocomplete="off" placeholder="e.g. K7M2QP" style="text-transform:uppercase;letter-spacing:.15em">
+    </section>
+    <section data-st="role" hidden>
+      <div class="wz-av" id="wzAv">B</div>
+      <h1 id="wzJTitle">You’ve joined the family</h1>
+      <p class="wz-p" id="wzJSub"></p>
+      <label class="lbl" for="wzMe2">Your name</label><input id="wzMe2" class="field" autocomplete="name">
+      <p class="wz-note">Filled in from your Google account. This is how your family sees you.</p>
+      <div id="wzJRoleBox"><div class="lbl" id="wzJRoleL">Who are you to the baby?</div>
+        <div class="rng wz-roles" id="wzJRole" role="group" aria-labelledby="wzJRoleL"><button type="button" data-v="family" aria-pressed="true">Family</button><button type="button" data-v="care" aria-pressed="false">Caregiver</button></div>
+        <p class="wz-note">Mom and Dad are set by an admin of the family.</p></div>
+    </section>
+    <div class="err" id="wzErr" role="alert"></div>
+  </div>
+  <div class="wz-foot"><button class="wz-skip" id="wzSkip" type="button" hidden>Skip, I’ll add people later</button><button class="btn btn-primary btn-block" id="wzNext" type="button">Let’s begin</button></div>
 </div>
 
 <!-- DELETION PENDING: household locked for 7 days -->
@@ -2012,7 +2142,7 @@ import {
 import {
   initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
   doc, getDoc, setDoc, updateDoc, deleteDoc, collection,
-  query, orderBy, onSnapshot, Timestamp, arrayUnion, arrayRemove
+  query, orderBy, onSnapshot, Timestamp, arrayUnion, arrayRemove, deleteField
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const app = initializeApp(firebaseConfig);
@@ -2381,6 +2511,7 @@ function clearSession(){ try{ localStorage.removeItem(SESSION_KEY); }catch(e){} 
 
 function showScreen(id){
   ["splash","gate","onboard","app","lockScreen"].forEach(s=> s===id ? show(s) : hide(s));
+  if(id!=="onboard") hide("wiz");
   if(id!=="app") A($(id).children ? [...$(id).children] : [], { opacity:[0,1], y:[10,0] }, { delay:M&&M.stagger?M.stagger(.05):0, duration:.35, ease:EASE });
 }
 
@@ -2546,8 +2677,13 @@ function greetCheck(){
     $("grNum").textContent=t.num; $("grUnit").textContent=t.unit; $("grTag").textContent=t.tag;
     $("grTitle").innerHTML=t.title; $("grL1").innerHTML=t.l1; $("grL2").innerHTML=t.l2; $("grGrow").textContent=t.grow; $("grGrow").hidden=!t.grow; $("grL3").innerHTML=t.l3; $("grL4").innerHTML=t.l4;
     $("greet").hidden=false; setTimeout(()=>$("grOk").focus(), 60);
-    $("grOk").onclick=()=>{ $("greet").hidden=true; haptic("success"); balloons(t.title); greetOpen=null; };
-  } else { haptic("success"); balloons(t.short); greetOpen=null; }
+    $("grOk").onclick=()=>{ $("greet").hidden=true; haptic("success"); balloons(t.title); greetOpen=null; solidsNudge(g); };
+  } else { haptic("success"); balloons(t.short); greetOpen=null; solidsNudge(g); }
+}
+// at the 6-month birthday, after the greeting: offer solids tracking if it's still off (admins can turn it on)
+function solidsNudge(g){
+  if(g.m!==6 || trk("solid") || !amAdmin()) return;
+  setTimeout(()=>{ if(!$("greet").hidden) return; $("solNudge").hidden=false; setTimeout(()=>$("solOn").focus(),60); }, 8200);
 }
 setInterval(greetCheck, 60000);   // 8 am passes while the app is open
 document.addEventListener("visibilitychange", ()=>{ if(document.visibilityState==="visible") greetCheck(); });
@@ -2893,11 +3029,154 @@ async function joinWithCode(code, errEl){
     haptic("success");
   }catch(e){ errEl.textContent="Couldn't join. Double-check the code."; }
 }
+
+/* ---------- setup wizard (new accounts) and joining ---------- */
+const WZ_ROLES=[["mom","Mom"],["dad","Dad"],["family","Family"],["care","Caregiver"]];
+const WZ_TRACK=[["feed",1],["sleep",1],["diaper",1],["pump",1],["weight",1],["ms",1],["vax",1],["med",0],["solid",0]];
+const wz={ step:"welcome", flow:"create", role:"mom", people:[], pRole:"dad", sex:null, lmp:false, track:{}, code:null, join:null };
+const WZ_CREATE=["welcome","family","birth","track"];
+function wzInviteLink(role){ return `${location.origin}/?join=${encodeURIComponent(wz.code)}&as=${role}`; }
+function wzSegs(el, list, cur, taken){ el.innerHTML=list.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}" ${taken.includes(v)?"disabled":""}>${l}</button>`).join(""); }
+function wzTaken(except){ return ["mom","dad"].filter(r=> r!==except && (wz.role===r || wz.people.some(p=>p.role===r))); }
+function wzPaintFamily(){
+  wzSegs($("wzRole"), WZ_ROLES, wz.role, wz.people.filter(p=>p.role==="mom"||p.role==="dad").map(p=>p.role));
+  $("wzPeople").innerHTML=wz.people.map((p,i)=>`<div class="wz-row"><span class="av">${esc(p.name.charAt(0).toUpperCase()||"?")}</span><span class="t"><b>${esc(p.name)}</b><small>${WZ_ROLES.find(r=>r[0]===p.role)[1]}</small></span><span class="x">Invite sent</span></div>`).join("");
+  const taken=wzTaken(null);
+  if(taken.includes(wz.pRole)) wz.pRole = ["dad","mom","family","care"].find(r=>!taken.includes(r));
+  wzSegs($("wzPRole"), WZ_ROLES, wz.pRole, taken);
+  $("wzPNote").textContent = taken.length ? `${taken.map(r=>r==="mom"?"Mom":"Dad").join(" and ")} ${taken.length>1?"are":"is"} already taken. There can be one Mom and one Dad.` : "";
+}
+function wzPaintTrack(){
+  $("wzTrack").innerHTML=WZ_TRACK.map(([k])=>{ const t=TRACK.find(x=>x.k===k), on=!!wz.track[k];
+    return `<div class="wz-tr"><span class="t"><b>${t.name}</b><small>${k==="solid"?"Foods and allergens. Turn on whenever you start":t.on}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" data-wzt="${k}" aria-label="${t.name}"><span class="tg ${on?"on":""}"></span></button></div>`; }).join("");
+}
+function wzShow(step){
+  wz.step=step; $("wzErr").textContent="";
+  qsa("#wzBody section").forEach(x=>x.hidden = x.dataset.st!==step);
+  const i=WZ_CREATE.indexOf(step), inCreate=i>=0;
+  $("wzDots").innerHTML = inCreate ? WZ_CREATE.map((_,j)=>`<i class="${j<=i?"on":""} ${j===i?"cur":""}"></i>`).join("") : "";
+  $("wzStep").textContent = inCreate ? `${i+1} of ${WZ_CREATE.length}` : "";
+  $("wzBack").hidden = !(i>0 || step==="join");
+  $("wzSkip").hidden = !(step==="family" && wz.people.length===0);
+  $("wzNext").textContent = {welcome:"Let’s begin", family:"Next", birth:"Next", track:"Start using Pokie", join:"Join", role:"Continue"}[step];
+  const nm=$("wzBaby").value.trim(); qsa(".wzN").forEach(x=>x.textContent = nm||"the baby");
+  if(step==="family") wzPaintFamily();
+  if(step==="track") wzPaintTrack();
+  $("wzBody").scrollTop=0;
+}
+function openWizard(join){
+  wz.people=[]; wz.track=Object.fromEntries(WZ_TRACK); wz.code=genCode(); wz.sex=null; wz.lmp=false; wz.role="mom";
+  $("wzMe").value=$("wzMe2").value=myName(); $("wzBaby").value="";
+  ["wzDob","wzTob","wzKg","wzLen","wzHc","wzGaW","wzGaD","wzLmp"].forEach(id=>$(id).value="");
+  { const d=new Date(); $("wzDob").max=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+  qsa("#wzSex button").forEach(b=>b.setAttribute("aria-pressed","false"));
+  $("wzGaBox").hidden=false; $("wzLmpBox").hidden=true; $("wzAddForm").hidden=true;
+  showScreen("onboard"); hide("onboard"); show("wiz");
+  if(join){ $("wzCode").value=join.code||""; wz.join=join; if(join.code) wzJoin(); else wzShow("join"); }
+  else wzShow("welcome");
+}
+function closeWizard(){ hide("wiz"); }
+function wzGa(){
+  if(wz.lmp){ const l=$("wzLmp").value, d=$("wzDob").value; if(!l||!d) return null;
+    const days=Math.round((new Date(d+"T00:00:00")-new Date(l+"T00:00:00"))/864e5); if(days<154||days>315) return { bad:true };
+    return { w:Math.floor(days/7), d:days%7 }; }
+  const w=$("wzGaW").value.trim(), dd=$("wzGaD").value.trim(); if(!w) return null;
+  const W=+w, D=+(dd||0); if(!(W>=22&&W<=44) || !(D>=0&&D<=6)) return { bad:true }; return { w:W, d:D };
+}
+function wzLmpOut(){ const g=wz.lmp?wzGa():null; $("wzLmpOut").innerHTML = g&&!g.bad ? `<b>That’s ${g.w} weeks ${g.d} day${g.d===1?"":"s"}</b> at birth, worked out from the LMP and the birth date.` : (g&&g.bad ? "That date doesn’t look right. Check the LMP and the birth date." : ""); }
+function wzNum(id, lo, hi){ const v=$(id).value.trim().replace(",","."); if(!v) return null; const n=+v; return (n>=lo&&n<=hi) ? n : NaN; }
+async function wzCreate(){
+  const nm=$("wzBaby").value.trim()||"Baby", me=$("wzMe").value.trim()||myName(), g=wzGa();
+  const dob=$("wzDob").value, tob=$("wzTob").value, kg=wzNum("wzKg",0.3,8), len=wzNum("wzLen",20,70), hc=wzNum("wzHc",15,45);
+  const href=doc(collection(db,"households")); let code=wz.code;
+  if((await getDoc(doc(db,"inviteCodes",code))).exists()){ code=genCode(); wz.code=code; }
+  const invites={}; wz.people.forEach(p=>{ if(p.role==="mom"||p.role==="dad") invites[p.role]={ name:p.name, at:Timestamp.now() }; });
+  const h={ babyName:nm, inviteCode:code, members:[currentUser.uid], admins:[currentUser.uid], names:{ [currentUser.uid]: me },
+    roles:{ [currentUser.uid]: wz.role }, track:{ ...wz.track, solid:!!wz.track.solid }, babySex:wz.sex, babyDob:dob, babyTime:tob, createdAt:Timestamp.now() };
+  Object.keys(h.track).forEach(k=>h.track[k]=!!h.track[k]);
+  if(g && !g.bad){ h.gaWeeks=g.w; h.gaDays=g.d; }
+  if(kg>0) h.birthKg=kg;
+  if(Object.keys(invites).length) h.invites=invites;
+  await setDoc(doc(db,"households",href.id), h);
+  await setDoc(doc(db,"inviteCodes",code), { householdId: href.id });
+  // the birth measurements become the first point on the growth charts
+  if(kg>0 || len>0 || hc>0){ const ev={ type:"weight", t:Timestamp.fromDate(new Date(`${dob}T${tob||"12:00"}`)), createdBy:currentUser.uid, birth:true };
+    if(kg>0) ev.kg=kg; if(len>0) ev.lengthCm=len; if(hc>0) ev.hcCm=hc;
+    await setDoc(doc(collection(db,"households",href.id,"events")), ev).catch(()=>{}); }
+  await addFam(href.id);
+  closeWizard(); enterHousehold(href.id); haptic("success");
+}
+async function wzJoin(){
+  const code=$("wzCode").value.trim().toUpperCase(); $("wzErr").textContent="";
+  if(code.length<4){ $("wzErr").textContent="Enter the share code."; wzShow("join"); return; }
+  try{
+    const cs=await getDoc(doc(db,"inviteCodes",code)); if(!cs.exists()){ $("wzErr").textContent="No family found for that code."; if(wz.step!=="join") wzShow("join"); return; }
+    const hid=cs.data().householdId;
+    if(!famIds().includes(hid)){ await updateDoc(doc(db,"households",hid), { members: arrayUnion(currentUser.uid), [`names.${currentUser.uid}`]: myName() }); await addFam(hid); }
+    const hs=await getDoc(doc(db,"households",hid)), hd=hs.exists()?hs.data():{};
+    const as=wz.join&&wz.join.as, inv=(hd.invites||{})[as];
+    wz.joined={ hid, name:hd.babyName||"Baby", as: (as==="mom"||as==="dad") ? (inv?as:null) : (as==="family"||as==="care"?as:null), inviter:(hd.names||{})[(hd.admins||[])[0]]||"" };
+    $("wzAv").textContent=(wz.joined.name.charAt(0)||"B").toUpperCase();
+    const fixed=wz.joined.as==="mom"||wz.joined.as==="dad";
+    $("wzJTitle").textContent = fixed ? `Welcome to ${wz.joined.name}’s family` : `You’ve joined ${wz.joined.name}’s family`;
+    $("wzJSub").innerHTML = fixed ? `${esc(wz.joined.inviter||"The family")} added you as <b>${wz.joined.as==="mom"?"Mom":"Dad"}</b>. Everything logged so far is already here.` : `${wz.joined.inviter?esc(wz.joined.inviter)+" invited you. ":""}One quick question before you start.`;
+    $("wzJRoleBox").hidden=fixed;
+    qsa("#wzJRole button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.v===(wz.joined.as||"family"))));
+    wzShow("role");
+  }catch(e){ $("wzErr").textContent="Couldn't join. Check the code and your connection."; }
+}
+async function wzFinishJoin(){
+  const j=wz.joined; if(!j) return; const me=$("wzMe2").value.trim()||myName();
+  const role = (j.as==="mom"||j.as==="dad") ? j.as : (qsa("#wzJRole button").find(b=>b.getAttribute("aria-pressed")==="true")||{dataset:{v:"family"}}).dataset.v;
+  const upd={ [`names.${currentUser.uid}`]: me, [`roles.${currentUser.uid}`]: role };
+  if(role==="mom"||role==="dad") upd[`invites.${role}`]=deleteField();
+  try{ await updateDoc(doc(db,"households",j.hid), upd); }catch(e){ try{ await updateDoc(doc(db,"households",j.hid), { [`names.${currentUser.uid}`]: me }); }catch(_){} }
+  try{ history.replaceState(null,"",location.pathname); }catch(e){}
+  closeWizard(); switchFamily(j.hid); haptic("success");
+}
+$("solOn").onclick = async () => { $("solNudge").hidden=true; haptic("success"); try{ await updateDoc(doc(db,"households",householdId), { "track.solid": true }); showToast("Solids is on"); }catch(e){ showToast("Couldn't turn it on. Try in Settings."); } };
+$("solNo").onclick = () => { $("solNudge").hidden=true; };
+$("wzNext").onclick = async () => {
+  const st=wz.step, err=t=>{ $("wzErr").textContent=t; };
+  if(st==="welcome") return wzShow("family");
+  if(st==="family"){ if(!$("wzBaby").value.trim()) return err("Enter the baby’s name."); return wzShow("birth"); }
+  if(st==="birth"){
+    if(!wz.sex) return err("Choose girl or boy."); if(!$("wzDob").value) return err("Enter the date of birth."); if(!$("wzTob").value) return err("Enter the time of birth.");
+    if(new Date($("wzDob").value+"T00:00:00")>new Date()) return err("The date of birth can’t be in the future.");
+    if([wzNum("wzKg",0.3,8),wzNum("wzLen",20,70),wzNum("wzHc",15,45)].some(Number.isNaN)) return err("Check the birth details: one of the numbers looks wrong.");
+    const g=wzGa(); if(g&&g.bad) return err("Check the gestational age."); return wzShow("track"); }
+  if(st==="track"){ $("wzNext").disabled=true; try{ await wzCreate(); }catch(e){ err("Couldn't set up. Check your connection and try again."); } $("wzNext").disabled=false; return; }
+  if(st==="join") return wzJoin();
+  if(st==="role") return wzFinishJoin();
+};
+$("wzBack").onclick = () => { if(wz.step==="join") return wzShow("welcome"); const i=WZ_CREATE.indexOf(wz.step); if(i>0) wzShow(WZ_CREATE[i-1]); };
+$("wzSkip").onclick = () => $("wzNext").click();
+$("wzHaveCode").onclick = () => { wz.join={}; wzShow("join"); setTimeout(()=>$("wzCode").focus(),60); };
+$("wzBaby").addEventListener("input", ()=>{ const nm=$("wzBaby").value.trim(); qsa(".wzN").forEach(x=>x.textContent=nm||"the baby"); $("wzRoleL").textContent=`Who are you to ${nm||"the baby"}?`; });
+$("wzRole").onclick = e => { const b=e.target.closest("button"); if(!b||b.disabled) return; wz.role=b.dataset.v; haptic("select"); wzPaintFamily(); };
+$("wzPRole").onclick = e => { const b=e.target.closest("button"); if(!b||b.disabled) return; wz.pRole=b.dataset.v; haptic("select"); wzPaintFamily(); };
+$("wzSex").onclick = e => { const b=e.target.closest("button"); if(!b) return; wz.sex=b.dataset.v; qsa("#wzSex button").forEach(x=>x.setAttribute("aria-pressed", String(x===b))); haptic("select"); };
+$("wzJRole").onclick = e => { const b=e.target.closest("button"); if(!b) return; qsa("#wzJRole button").forEach(x=>x.setAttribute("aria-pressed", String(x===b))); haptic("select"); };
+$("wzAdd").onclick = () => { $("wzAddForm").hidden=!$("wzAddForm").hidden; $("wzPName").value=""; wzPaintFamily(); if(!$("wzAddForm").hidden) setTimeout(()=>$("wzPName").focus(),60); };
+function wzAddPerson(){ const n=$("wzPName").value.trim(); if(!n){ $("wzErr").textContent="Enter their name."; return null; } $("wzErr").textContent="";
+  const p={ name:n, role:wz.pRole }; wz.people.push(p); $("wzAddForm").hidden=true; wzPaintFamily(); $("wzSkip").hidden=true; return p; }
+function wzMsg(p){ const b=$("wzBaby").value.trim()||"our baby"; return `Hi ${p.name}, join ${b}'s family on Pokie to see feeds, sleep, diapers and growth: ${wzInviteLink(p.role)}`; }
+$("wzSend").onclick = () => { const p=wzAddPerson(); if(!p) return; window.open(`https://wa.me/?text=${encodeURIComponent(wzMsg(p))}`, "_blank", "noopener"); };
+$("wzCopy").onclick = async () => { const p=wzAddPerson(); if(!p) return; try{ await navigator.clipboard.writeText(wzMsg(p)); showToast("Invite copied"); }catch(e){ showToast("Couldn't copy"); } };
+$("wzUseLmp").onclick = () => { wz.lmp=true; $("wzGaBox").hidden=true; $("wzLmpBox").hidden=false; wzLmpOut(); };
+$("wzUseGa").onclick = () => { wz.lmp=false; $("wzGaBox").hidden=false; $("wzLmpBox").hidden=true; };
+$("wzLmp").addEventListener("input", wzLmpOut); $("wzDob").addEventListener("input", wzLmpOut);
+$("wzTrack").onclick = e => { const b=e.target.closest("[data-wzt]"); if(!b) return; wz.track[b.dataset.wzt]=!wz.track[b.dataset.wzt]; haptic("select"); wzPaintTrack(); };
+// a WhatsApp invite link: ?join=CODE&as=dad
+const WZ_LINK=(()=>{ try{ const q=new URLSearchParams(location.search), c=q.get("join"); return c ? { code:c.toUpperCase().slice(0,8), as:q.get("as")||"" } : null; }catch(e){ return null; } })();
 // after leaving, the account remembers which household it left, so it can come back without the code
 let rejoinInfo=null;
 let leaving=false;
 function showOnboard(u, note){
   if(u) udata=u;
+  // a new account (no families, none left behind) goes through the setup wizard; an invite link goes straight to joining
+  if(!famIds().length && !Object.keys(awayFams()).length && !note){ openWizard(WZ_LINK); return; }
+  if(WZ_LINK && !note){ openWizard(WZ_LINK); return; }
   showScreen("onboard");
   if(note) $("onbErr").textContent=note;
   const aw=Object.entries(awayFams())[0];
@@ -3062,7 +3341,10 @@ $("peopleList").addEventListener("click", async e=>{
 });
 
 /* ---------- household subscription ---------- */
+let wzLinkDone=false;
 function enterHousehold(hid){
+  // signed in already and opened an invite link to another family: join it
+  if(WZ_LINK && !wzLinkDone){ wzLinkDone=true; setTimeout(()=>{ if(famData(hid) && famData(hid).inviteCode===WZ_LINK.code){ try{ history.replaceState(null,"",location.pathname); }catch(e){} return; } openWizard(WZ_LINK); }, 400); }
   householdId = hid;
   try{ activeBaby = localStorage.getItem("pokie.baby."+hid) || "main"; }catch(e){ activeBaby="main"; }
   saveSession(currentUser.uid, hid);
@@ -4063,10 +4345,11 @@ function pdfHead(doc, title, sub){
   doc.setFont("helvetica","bold"); doc.setFontSize(18); doc.setTextColor(30,25,40); doc.text(pdfSafe(title), 14, 18);
   doc.setFont("helvetica","normal"); doc.setFontSize(10); doc.setTextColor(90,85,100);
   const bits=[`${f.name}`, f.dob?`born ${f.dob.toLocaleDateString([], { day:"numeric", month:"short", year:"numeric" })}`:"", f.sex==="girls"?"girl":f.sex==="boys"?"boy":"", f.gaW!=null?`${f.gaW}+${f.gaD} weeks at birth${f.preterm?" (preterm)":""}`:"", f.dob?`age ${ageText((Date.now()-f.dob)/864e5, f.dob)}${f.preterm&&Date.now()>f.corr?`, corrected ${ageText((Date.now()-f.corr)/864e5, f.corr)}`:""}`:""].filter(Boolean);
-  doc.text(pdfSafe(bits.join("  ·  ").replace(/·/g,"|")), 14, 25);
-  if(sub){ doc.text(pdfSafe(sub), 14, 31); }
-  doc.setDrawColor(220,215,228); doc.line(14, sub?35:29, W-14, sub?35:29);
-  return sub?41:35;
+  // wrap long lines to the page width instead of running off the edge
+  let y=25; const put=t=>{ const ls=doc.splitTextToSize(pdfSafe(t), W-28); doc.text(ls, 14, y); y+=ls.length*5.5; };
+  put(bits.join("  ·  ").replace(/·/g,"|")); if(sub) put(sub);
+  const ly=y-1.5; doc.setDrawColor(220,215,228); doc.line(14, ly, W-14, ly);
+  return ly+6;
 }
 function pdfFoot(doc){
   const n=doc.getNumberOfPages();
@@ -5918,7 +6201,10 @@ function renderTiles(feeds, diapers, measures, wAll){
     const len=lastOf("lengthCm"), hc=lastOf("hcCm");
     const lines=[];
     if(lw){ const pc=weightPc(+lw.kg, toDate(lw.t)); if(pc!=null) lines.push(`${pctText(pc)} centile`);
-      if(ws.length>1){ const pv=ws[ws.length-2], days=(toDate(lw.t)-toDate(pv.t))/864e5; if(days>=1){ const g=Math.round((lw.kg-pv.kg)*1000/days); lines.push(`${g>=0?"+":""}${g} g/day`); } } }
+      // same figure as the Growth screen: compared with the weight nearest 2 weeks earlier (at least 3 days back)
+      if(ws.length>1){ const lt=toDate(lw.t), back=ws.slice(0,-1).filter(e=>(lt-toDate(e.t))/864e5>=3);
+        const pv=back.length?back.reduce((a,e)=>Math.abs((lt-toDate(e.t))/864e5-14)<Math.abs((lt-toDate(a.t))/864e5-14)?e:a):ws[ws.length-2];
+        const days=(lt-toDate(pv.t))/864e5; if(days>=1){ const g=Math.round((lw.kg-pv.kg)*1000/days); lines.push(`${g>=0?"+":""}${g} g/day`); } } }
     const cm=[]; if(len) cm.push(`${(+len).toFixed(1)} cm`); if(hc) cm.push(`head ${(+hc).toFixed(1)}`);
     let spark="";
     const sp=ws.slice(-8);

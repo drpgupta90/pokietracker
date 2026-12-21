@@ -104,10 +104,21 @@ service cloud.firestore {
       }
       // roles (Mom, Dad, Family, Caregiver): admins set anyone's; others only their own, and only Family or Caregiver
       function rolesOk() {
+        let r = n().get('roles', {}).get(me(), '');
         return !('roles' in changed())
           || amAdmin()
           || (n().get('roles', {}).diff(o().get('roles', {})).affectedKeys().hasOnly([me()])
-              && n().roles.get(me(), '') in ['family', 'care']);
+              && (r in ['family', 'care']
+                  // joined from an invite that set Mom or Dad: claim that one invite
+                  || (r in ['mom', 'dad'] && o().get('invites', {}).get(r, null) != null && !(r in n().get('invites', {})))));
+      }
+      // invites (pending Mom/Dad/Family/Caregiver for someone not joined yet): admins only, or the invited person claiming theirs
+      function invitesOk() {
+        let r = n().get('roles', {}).get(me(), '');
+        return !('invites' in changed())
+          || amAdmin()
+          || (n().get('invites', {}).diff(o().get('invites', {})).affectedKeys().hasOnly([r])
+              && o().get('invites', {}).get(r, null) != null && !(r in n().get('invites', {})));
       }
       // legacy households: the first open writes admins = members
       function migrationOk() {
@@ -123,7 +134,7 @@ service cloud.firestore {
                     // during the grace period: only cancel, or leave
                     ? ((changed().hasOnly(['deletion']) && deletionOk())
                        || (changed().hasOnly(['members', 'admins', 'adminsAway']) && membersOk() && adminsOk() && awayOk()))
-                    : (membersOk() && adminsOk() && awayOk() && deletionOk() && adminFieldsOk() && rolesOk())));
+                    : (membersOk() && adminsOk() && awayOk() && deletionOk() && adminFieldsOk() && rolesOk() && invitesOk())));
       }
 
       // Joining with a share code (non-member adds only themselves, as caretaker),

@@ -698,6 +698,12 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .wz-out{ margin:10px 0 0; font-size:15px; } .wz-out:empty{ display:none; }
 .wz-good{ margin-top:16px; padding:12px 14px; border-radius:14px; background:var(--pos-soft); font-size:13.5px; line-height:1.5; }
 .wz .field{ background:var(--surface); } .wz .wz-sec .field, .wz .wz-addf .field{ background:var(--bg); }
+.wz .wz-roles button[aria-pressed="true"]{ background:color-mix(in srgb, var(--k, var(--accent)) 24%, var(--surface)); color:var(--text); font-weight:600; box-shadow:inset 0 0 0 1.5px color-mix(in srgb, var(--k, var(--accent)) 55%, transparent); }
+.wz-tr .ic{ width:36px; height:36px; border-radius:11px; display:grid; place-items:center; flex:none; background:color-mix(in srgb, var(--k) 18%, var(--surface)); color:var(--k); } .wz-tr .ic svg{ width:20px; height:20px; }
+.wz-tr .tg.on{ background:var(--k) !important; }
+.wz-sec{ box-shadow:inset 4px 0 0 var(--k, transparent); } .wz-sh b{ color:var(--k, var(--text)); }
+.wz-row .av{ background:var(--k, var(--accent)); }
+.wz-dots i.on{ background:var(--c-feed); }
 .wz-tr .sw{ background:none; border:0; flex:none; padding:6px 0; } .wz-tr .tg{ display:block; } .wz-tr .tg.on{ background:var(--accent); } .wz-tr .tg.on::after{ transform:translateX(18px); }
 .wz-tr{ display:flex; align-items:center; gap:12px; padding:11px 0; border-top:1px solid var(--line); } .wz-tr:first-child{ border-top:0; }
 .wz-tr .t{ flex:1; } .wz-tr .t b{ display:block; font-size:15px; } .wz-tr .t small{ font-size:12.5px; color:var(--text-2); }
@@ -1252,15 +1258,15 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <h1>About <span class="wzN">the baby</span>’s birth</h1>
       <p class="wz-p">Fields marked <b class="req">*</b> are needed. The rest you can add now or later.</p>
       <div class="lbl" id="wzSexL">Girl or boy <b class="req">*</b></div>
-      <div class="rng wz-roles" id="wzSex" role="group" aria-labelledby="wzSexL"><button type="button" data-v="girls" aria-pressed="false">Girl</button><button type="button" data-v="boys" aria-pressed="false">Boy</button></div>
+      <div class="rng wz-roles" id="wzSex" role="group" aria-labelledby="wzSexL"><button type="button" data-v="girls" style="--k:var(--c-meas)" aria-pressed="false">Girl</button><button type="button" data-v="boys" style="--k:var(--c-vax)" aria-pressed="false">Boy</button></div>
       <div class="wz-two"><div><label class="lbl" for="wzDob">Date of birth <b class="req">*</b></label><input id="wzDob" class="field" type="date"></div>
         <div><label class="lbl" for="wzTob">Time of birth <b class="req">*</b></label><input id="wzTob" class="field" type="time"></div></div>
-      <div class="wz-sec"><div class="wz-sh"><b>Birth details</b><span>Optional</span></div>
+      <div class="wz-sec" style="--k:var(--c-meas)"><div class="wz-sh"><b>Birth details</b><span>Optional</span></div>
         <p class="wz-note">Weight, length and head size at birth. You’ll find them on the baby’s discharge card from the hospital.</p>
         <div class="wz-three"><div><label class="lbl" for="wzKg">Weight (kg)</label><input id="wzKg" class="field" inputmode="decimal" placeholder="3.20"></div>
           <div><label class="lbl" for="wzLen">Length (cm)</label><input id="wzLen" class="field" inputmode="decimal" placeholder="50.0"></div>
           <div><label class="lbl" for="wzHc">Head (cm)</label><input id="wzHc" class="field" inputmode="decimal" placeholder="34.0"></div></div></div>
-      <div class="wz-sec"><div class="wz-sh"><b>Gestational age at birth</b><span>Optional</span></div>
+      <div class="wz-sec" style="--k:var(--c-sleep)"><div class="wz-sh"><b>Gestational age at birth</b><span>Optional</span></div>
         <p class="wz-note">How many weeks pregnant Mom was when the baby was born, for example 39 weeks 3 days. 37 weeks or more is full term.</p>
         <p class="wz-note">It’s written on Mom’s discharge card, or on any of her earlier prescriptions from her gynaecologist.</p>
         <div id="wzGaBox"><div class="wz-two"><div><label class="lbl" for="wzGaW">Weeks</label><input id="wzGaW" class="field" inputmode="numeric" placeholder="39"></div>
@@ -1289,7 +1295,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
       <label class="lbl" for="wzMe2">Your name</label><input id="wzMe2" class="field" autocomplete="name">
       <p class="wz-note">Filled in from your Google account. This is how your family sees you.</p>
       <div id="wzJRoleBox"><div class="lbl" id="wzJRoleL">Who are you to the baby?</div>
-        <div class="rng wz-roles" id="wzJRole" role="group" aria-labelledby="wzJRoleL"><button type="button" data-v="family" aria-pressed="true">Family</button><button type="button" data-v="care" aria-pressed="false">Caregiver</button></div>
+        <div class="rng wz-roles" id="wzJRole" role="group" aria-labelledby="wzJRoleL"><button type="button" data-v="family" style="--k:var(--c-diaper)" aria-pressed="true">Family</button><button type="button" data-v="care" style="--k:var(--c-sleep)" aria-pressed="false">Caregiver</button></div>
         <p class="wz-note">Mom and Dad are set by an admin of the family.</p></div>
     </section>
     <div class="err" id="wzErr" role="alert"></div>
@@ -2481,8 +2487,8 @@ getRedirectResult(auth).catch((e)=>{ $("gateErr").textContent = authErrMsg(e); }
   $("inAppOr").textContent = ios ? "If nothing happens, tap ••• and choose “Open in external browser”." : "If nothing happens, tap ⋮ and choose “Open in Chrome”.";
   $("inAppCopy").onclick = async ()=>{ try{ await navigator.clipboard.writeText(url); $("inAppCopy").textContent="Link copied — paste it in your browser"; }catch(e){ $("inAppCopy").textContent=url; } };
 })();
-$("onbSignOut").onclick = () => signOut(auth);
-$("signOutBtn").onclick = () => { closePanel(true); signOut(auth); };
+$("onbSignOut").onclick = () => { if(confirm("Are you sure you want to sign out?")) signOut(auth); };
+$("signOutBtn").onclick = () => { if(!confirm("Are you sure you want to sign out of this phone? Your data stays saved; sign in again to see it.")) return; closePanel(true); signOut(auth); };
 
 /* Which kind of phone each person uses (Android / iPhone / computer) and whether they run the installed app,
    so the owner can count them in /admin. Only these two values are kept; written at most once a day. */
@@ -3035,12 +3041,15 @@ const WZ_ROLES=[["mom","Mom"],["dad","Dad"],["family","Family"],["care","Caregiv
 const WZ_TRACK=[["feed",1],["sleep",1],["diaper",1],["pump",1],["weight",1],["ms",1],["vax",1],["med",0],["solid",0]];
 const wz={ step:"welcome", flow:"create", role:"mom", people:[], pRole:"dad", sex:null, lmp:false, track:{}, code:null, join:null };
 const WZ_CREATE=["welcome","family","birth","track"];
+// each tracker keeps its colour from the home screen; roles get their own colours too
+const WZ_COL={ feed:"--c-feed", sleep:"--c-sleep", diaper:"--c-diaper", pump:"--c-pump", weight:"--c-meas", ms:"--c-ms", vax:"--c-vax", med:"--c-med", solid:"--c-solid" };
+const WZ_RCOL={ mom:"--c-meas", dad:"--c-vax", family:"--c-diaper", care:"--c-sleep", girls:"--c-meas", boys:"--c-vax" };
 function wzInviteLink(role){ return `${location.origin}/?join=${encodeURIComponent(wz.code)}&as=${role}`; }
-function wzSegs(el, list, cur, taken){ el.innerHTML=list.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${v===cur}" ${taken.includes(v)?"disabled":""}>${l}</button>`).join(""); }
+function wzSegs(el, list, cur, taken){ el.innerHTML=list.map(([v,l])=>`<button type="button" data-v="${v}" style="--k:var(${WZ_RCOL[v]||"--accent"})" aria-pressed="${v===cur}" ${taken.includes(v)?"disabled":""}>${l}</button>`).join(""); }
 function wzTaken(except){ return ["mom","dad"].filter(r=> r!==except && (wz.role===r || wz.people.some(p=>p.role===r))); }
 function wzPaintFamily(){
   wzSegs($("wzRole"), WZ_ROLES, wz.role, wz.people.filter(p=>p.role==="mom"||p.role==="dad").map(p=>p.role));
-  $("wzPeople").innerHTML=wz.people.map((p,i)=>`<div class="wz-row"><span class="av">${esc(p.name.charAt(0).toUpperCase()||"?")}</span><span class="t"><b>${esc(p.name)}</b><small>${WZ_ROLES.find(r=>r[0]===p.role)[1]}</small></span><span class="x">Invite sent</span></div>`).join("");
+  $("wzPeople").innerHTML=wz.people.map((p,i)=>`<div class="wz-row" style="--k:var(${WZ_RCOL[p.role]})"><span class="av">${esc(p.name.charAt(0).toUpperCase()||"?")}</span><span class="t"><b>${esc(p.name)}</b><small>${WZ_ROLES.find(r=>r[0]===p.role)[1]}</small></span><span class="x">Invite sent</span></div>`).join("");
   const taken=wzTaken(null);
   if(taken.includes(wz.pRole)) wz.pRole = ["dad","mom","family","care"].find(r=>!taken.includes(r));
   wzSegs($("wzPRole"), WZ_ROLES, wz.pRole, taken);
@@ -3048,7 +3057,8 @@ function wzPaintFamily(){
 }
 function wzPaintTrack(){
   $("wzTrack").innerHTML=WZ_TRACK.map(([k])=>{ const t=TRACK.find(x=>x.k===k), on=!!wz.track[k];
-    return `<div class="wz-tr"><span class="t"><b>${t.name}</b><small>${k==="solid"?"Foods and allergens. Turn on whenever you start":t.on}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" data-wzt="${k}" aria-label="${t.name}"><span class="tg ${on?"on":""}"></span></button></div>`; }).join("");
+    if(!TRACK_ICON.vax) trackIcons();
+    return `<div class="wz-tr" style="--k:var(${WZ_COL[k]})"><span class="ic" aria-hidden="true">${TRACK_ICON[k]||""}</span><span class="t"><b>${t.name}</b><small>${k==="solid"?"Foods and allergens. Turn on whenever you start":t.on}</small></span><button class="sw" type="button" role="switch" aria-checked="${on}" data-wzt="${k}" aria-label="${t.name}"><span class="tg ${on?"on":""}"></span></button></div>`; }).join("");
 }
 function wzShow(step){
   wz.step=step; $("wzErr").textContent="";

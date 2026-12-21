@@ -207,7 +207,7 @@ exports.betaAdmin = onCall({ region: "asia-south1", secrets: [RESEND_API_KEY], t
       const uids = [...u].filter(([uid, d]) => d.beta && d.beta.android === "yes" && !mine.has(uid) && (req.data.all || !copied(d))).map(([uid]) => uid);
       const acc = await accounts(uids);
       const now = Timestamp.now();
-      await Promise.all(uids.filter((x) => !copied(u.get(x) || {})).map((x) => db.doc(`users/${x}`).set({ betaMail: { copiedAt: now } }, { merge: true })));
+      await Promise.all(uids.filter((x) => !copied(u.get(x) || {})).map((x) => getFirestore().doc(`users/${x}`).set({ betaMail: { copiedAt: now } }, { merge: true })));
       return { emails: uids.map((x) => acc.get(x)).filter(Boolean).map((a) => a.email).sort() };
     }
 

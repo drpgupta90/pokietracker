@@ -709,6 +709,11 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .wz-tr .t{ flex:1; } .wz-tr .t b{ display:block; font-size:15px; } .wz-tr .t small{ font-size:12.5px; color:var(--text-2); }
 .wz-av{ margin:24px auto 0; width:80px; height:80px; border-radius:50%; background:var(--chip); color:var(--accent); display:flex; align-items:center; justify-content:center; font-family:var(--display, Georgia, serif); font-size:34px; font-weight:700; }
 .wz-body section[data-st="role"] h1, .wz-body section[data-st="role"] > .wz-p{ text-align:center; }
+.wz-out{ display:flex; justify-content:center; align-items:center; gap:4px; margin-top:6px; font-size:13.5px; color:var(--text-2); }
+.wz-out span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+.wz-out span:not(:empty)::after{ content:" ·"; }
+.wz-out button{ background:none; border:0; color:var(--accent); font:inherit; font-weight:600; font-size:14px; min-height:44px; padding:0 8px; cursor:pointer; }
+.wz-out[hidden]{ display:none; }
 .wz-foot{ padding:12px 22px calc(env(safe-area-inset-bottom) + 18px); border-top:1px solid var(--line); max-width:480px; width:100%; margin:0 auto; box-sizing:border-box; }
 .wz-skip{ display:block; width:100%; min-height:40px; margin-bottom:6px; font-size:14.5px; font-weight:600; color:var(--text-2); }
 .gs{ border-radius:16px; padding:14px 14px 12px; margin:0 0 var(--s2); background:var(--pos-soft); color:var(--text); }
@@ -1300,7 +1305,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     </section>
     <div class="err" id="wzErr" role="alert"></div>
   </div>
-  <div class="wz-foot"><button class="wz-skip" id="wzSkip" type="button" hidden>Skip, I’ll add people later</button><button class="btn btn-primary btn-block" id="wzNext" type="button">Let’s begin</button></div>
+  <div class="wz-foot"><button class="wz-skip" id="wzSkip" type="button" hidden>Skip, I’ll add people later</button><button class="btn btn-primary btn-block" id="wzNext" type="button">Let’s begin</button><div class="wz-out" id="wzOut"><span id="wzEmail"></span><button type="button" id="wzSignOut">Sign out</button></div></div>
 </div>
 
 <!-- DELETION PENDING: household locked for 7 days -->
@@ -3068,6 +3073,8 @@ function wzShow(step){
   $("wzStep").textContent = inCreate ? `${i+1} of ${WZ_CREATE.length}` : "";
   $("wzBack").hidden = !(i>0 || step==="join");
   $("wzSkip").hidden = !(step==="family" && wz.people.length===0);
+  $("wzOut").hidden = !["welcome","join","role"].includes(step);
+  $("wzEmail").textContent = auth.currentUser?.email || "";
   $("wzNext").textContent = {welcome:"Let’s begin", family:"Next", birth:"Next", track:"Start using Pokie", join:"Join", role:"Continue"}[step];
   const nm=$("wzBaby").value.trim(); qsa(".wzN").forEach(x=>x.textContent = nm||"the baby");
   if(step==="family") wzPaintFamily();
@@ -3160,6 +3167,7 @@ $("wzNext").onclick = async () => {
   if(st==="role") return wzFinishJoin();
 };
 $("wzBack").onclick = () => { if(wz.step==="join") return wzShow("welcome"); const i=WZ_CREATE.indexOf(wz.step); if(i>0) wzShow(WZ_CREATE[i-1]); };
+$("wzSignOut").onclick = () => { if(confirm("Are you sure you want to sign out?")){ closeWizard(); signOut(auth); } };
 $("wzSkip").onclick = () => $("wzNext").click();
 $("wzHaveCode").onclick = () => { wz.join={}; wzShow("join"); setTimeout(()=>$("wzCode").focus(),60); };
 $("wzBaby").addEventListener("input", ()=>{ const nm=$("wzBaby").value.trim(); qsa(".wzN").forEach(x=>x.textContent=nm||"the baby"); $("wzRoleL").textContent=`Who are you to ${nm||"the baby"}?`; });

@@ -344,7 +344,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .mnote{ margin:12px 4px 0; }
 .mcta{ position:absolute; left:0; right:0; bottom:0; padding:14px var(--s2) calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 70%, transparent); }
 .mcta > div{ max-width:var(--col); margin:0 auto; } .mcta small{ display:block; text-align:center; color:var(--text-2); font-size:12.5px; margin-top:8px; }
-.minv{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; } .minv .btn{ text-align:center; text-decoration:none; padding-left:8px; padding-right:8px; }
+.minv{ display:grid; gap:8px; margin-top:10px; } .minv .btn{ text-align:center; text-decoration:none; padding-left:8px; padding-right:8px; }
 .mok{ display:flex; gap:12px; align-items:center; padding:14px; border-radius:16px; background:color-mix(in srgb, var(--c-diaper) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-diaper) 35%, transparent); }
 .mok svg{ flex:none; width:28px; height:28px; padding:5px; border-radius:50%; background:var(--c-diaper); color:var(--bg); } .mok b{ display:block; } .mok small{ color:var(--text-2); font-size:13px; text-align:left; margin:0; }
 /* monthly birthday greeting, balloons, role question */
@@ -2043,8 +2043,8 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <div class="mcta">
     <div id="msgAsk"><button class="btn btn-primary btn-block" id="msgYes">I'm interested</button>
       <small>We'll add <span id="msgEmail"></span> to the beta on Google Play and email you the download link soon.</small></div>
-    <div id="msgInv" hidden><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>You're in! Pokie for Android is ready</b><small>On your Android phone, with <span id="msgEmail3"></span>: become a tester, then install. Your data is already there.</small></span></div>
-      <div class="minv"><a class="btn btn-secondary" href="https://play.google.com/apps/testing/app.pokie.in" target="_blank" rel="noopener">1. Become a tester</a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.pokie.in" target="_blank" rel="noopener">2. Install from Google Play</a></div></div>
+    <div id="msgInv" hidden><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>You're in! Pokie for Android is ready</b><small>Download the app from the Play Store on your Android phone and sign in with <span id="msgEmail3"></span>. Your data is already there.</small></span></div>
+      <div class="minv"><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.pokie.in" target="_blank" rel="noopener">Download from Play Store</a></div></div>
     <div id="msgDone" hidden><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>You're on the list</b><small>We'll email the download link to <span id="msgEmail2"></span> soon.</small></span></div></div>
   </div>
 </div>

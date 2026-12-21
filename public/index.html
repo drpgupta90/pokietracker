@@ -840,7 +840,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .row2{ display:flex; gap:var(--s1); align-items:center; }
 .row2 .field{ flex:1; }
 .mini{ width:72px; flex:0 0 auto; text-align:center; padding:0 var(--s1); }
-#sheet-weight .two .mini, #editWeight .two .mini{ width:auto; padding:6px; text-align:left; }
+#sheet-weight .two .mini, #editWeight .two .mini, #editFeed .two .mini, #editPump .two .mini{ width:auto; padding:6px; text-align:left; }
 
 /* ---------- toast ---------- */
 .toast{ position:fixed; left:var(--s2); right:var(--s2); bottom:calc(100px + env(safe-area-inset-bottom)); z-index:50; max-width:calc(var(--col) - 32px); margin:0 auto;
@@ -880,6 +880,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .v.txt{ font-size:23px; }
 .tl-t.wide .v{ font-size:38px; color:var(--k); }
 .tl-t .s{ font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.4; }
+.tl-t .s b{ color:var(--text); font-weight:600; } .tl-t .s b.lo{ color:var(--cau-ink, var(--text)); }
 .tl-t .s b{ color:var(--text); font-weight:600; }
 .tl-t .cnt{ display:flex; gap:14px; margin-top:8px; font-size:13px; color:var(--text-2); }
 .tl-t .cnt b{ font-family:var(--f-display); font-size:20px; color:var(--text); margin-right:3px; }
@@ -1822,16 +1823,18 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
     </div>
     <div id="editBf" class="hidden">
       <div class="sides" id="editSides" role="group" aria-label="Side"><button data-eside="L" aria-pressed="false"><b>L</b>Left</button><button data-eside="R" aria-pressed="false"><b>R</b>Right</button><button data-eside="B" aria-pressed="false"><b>L+R</b>Both</button></div>
-      <div class="mins" style="margin-top:var(--s1)"><button class="step sm" data-emstep="-1" aria-label="1 minute less">−</button><label class="mv"><input id="editMins" type="number" inputmode="numeric" min="0" max="120" placeholder="0" aria-label="Minutes" /><span>min</span></label><button class="step sm" data-emstep="1" aria-label="1 minute more">+</button></div>
+      <div id="edBfOne"><div class="mins" style="margin-top:var(--s1)"><button class="step sm" data-emstep="-1" aria-label="1 minute less">−</button><label class="mv"><input id="editMins" type="number" inputmode="numeric" min="0" max="120" placeholder="0" aria-label="Minutes" /><span>min</span></label><button class="step sm" data-emstep="1" aria-label="1 minute more">+</button></div></div>
+      <div id="edBfTwo" class="hidden"><div class="two" style="margin-top:var(--s1)"><div class="mini"><span class="ml">Left</span><button class="step xs" data-e2="edMinsL" data-d="-1" aria-label="Left 1 min less">−</button><input id="edMinsL" type="number" inputmode="numeric" min="0" max="120" placeholder="0" aria-label="Left min" /><small>min</small><button class="step xs" data-e2="edMinsL" data-d="1" aria-label="Left 1 min more">+</button></div><div class="mini"><span class="ml">Right</span><button class="step xs" data-e2="edMinsR" data-d="-1" aria-label="Right 1 min less">−</button><input id="edMinsR" type="number" inputmode="numeric" min="0" max="120" placeholder="0" aria-label="Right min" /><small>min</small><button class="step xs" data-e2="edMinsR" data-d="1" aria-label="Right 1 min more">+</button></div></div><div class="tot" id="edBfTot"></div></div>
     </div>
   </div>
   <div id="editPump" class="hidden">
     <div class="sides" id="editPSides" role="group" aria-label="Side"><button data-epside="L" aria-pressed="false"><b>L</b>Left</button><button data-epside="R" aria-pressed="false"><b>R</b>Right</button><button data-epside="B" aria-pressed="false"><b>L+R</b>Both</button></div>
-    <div class="stepper">
+    <div class="stepper" id="edPOne">
       <button class="step" data-epstep="-1" aria-label="1 ml less">−</button>
       <label class="vol"><input id="editPMl" type="number" inputmode="numeric" min="0" max="600" placeholder="0" aria-label="Pumped ml" /><div class="u">ml pumped</div></label>
       <button class="step" data-epstep="1" aria-label="1 ml more">+</button>
     </div>
+    <div id="edPTwo" class="hidden"><div class="two" style="margin-top:var(--s1)"><div class="mini"><span class="ml">Left</span><button class="step xs" data-e2="edPMlL" data-d="-5" aria-label="Left 5 ml less">−</button><input id="edPMlL" type="number" inputmode="numeric" min="0" max="400" placeholder="0" aria-label="Left ml" /><small>ml</small><button class="step xs" data-e2="edPMlL" data-d="5" aria-label="Left 5 ml more">+</button></div><div class="mini"><span class="ml">Right</span><button class="step xs" data-e2="edPMlR" data-d="-5" aria-label="Right 5 ml less">−</button><input id="edPMlR" type="number" inputmode="numeric" min="0" max="400" placeholder="0" aria-label="Right ml" /><small>ml</small><button class="step xs" data-e2="edPMlR" data-d="5" aria-label="Right 5 ml more">+</button></div></div><div class="tot" id="edPTot"></div></div>
   </div>
   <div id="editDiaper">
     <div class="seg" id="editKindSeg" role="group" aria-label="Diaper"><span class="thumb"></span>
@@ -3940,6 +3943,19 @@ const STOOL_ALERT={
 function stoolText(e){ if(!e || !e.color) return ""; return e.color==="other" ? (e.colorNote||"other colour") : (STOOL_BY[e.color]||["",e.color])[1].toLowerCase(); }
 const DRY_DEFAULT=20;
 function dryG(){ const v=householdRaw && +householdRaw.diaperDryG; return v>0 ? v : DRY_DEFAULT; }
+/* Urine output in ml/kg/hr: a weighed wet diaper's urine, over the hours since the change before it (any kind),
+   over the baby's latest weight. Usual for babies: 1-3 ml/kg/hr. Gaps under 15 min or over 12 h aren't used. */
+const URINE_LO=1, URINE_HI=3;
+function babyKgNow(){ const w=eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(b.t)-toDate(a.t))[0]; return w ? w.kg : 0; }
+function diaperBefore(t, skip){ return eventsAll.filter(e=>e.type==="diaper" && evBaby(e)===activeBaby && e!==skip && (!skip || e.id!==skip.id) && toDate(e.t)<t).sort((a,b)=>toDate(b.t)-toDate(a.t))[0] || null; }
+function urineHours(t, skip){ const p=diaperBefore(t, skip); if(!p) return null; const h=(t-toDate(p.t))/3600000; return h>=0.25 && h<=12 ? { h, prev:p } : null; }
+function urineVerdict(r){ return r<URINE_LO ? "below the usual 1–3" : r>URINE_HI ? "above the usual 1–3" : "usual range 1–3"; }
+/* today's weighed diapers: total ml and the overall rate (sum of ml over sum of hours) */
+function urineToday(td){
+  const kg=babyKgNow(); let ml=0, n=0, rml=0, rh=0;
+  td.filter(e=>e.urineMl>0).forEach(e=>{ ml+=e.urineMl; n++; const u=urineHours(toDate(e.t), e); if(u){ rml+=e.urineMl; rh+=u.h; } });
+  return { ml, n, rate: kg>0 && rh>0 ? rml/rh/kg : null };
+}
 function paintStool(box, picked){
   box.innerHTML=STOOL.map(([k,l,c,f])=>`<button type="button" data-c="${k}" class="${f?"flag":""}" style="${c?`--c:${c}`:""}" aria-pressed="${k===picked}"><span class="sw"></span>${l}</button>`).join("");
 }
@@ -3953,7 +3969,9 @@ function paintDiaper(){
   $("dpColNote").classList.toggle("hidden", dpColor!=="other"); stoolAlert($("dpAlert"), dpColor);
   $("dpDryV").textContent=`${dryG()} g`;
   const w=nInt("dpWetG"), ml=w>0 ? Math.max(0, w-dryG()) : 0;
-  $("dpCalc").innerHTML = w>0 ? (w>dryG() ? `${w} g − ${dryG()} g dry = <b>≈ ${ml} ml urine</b>` : `Lighter than a dry diaper (${dryG()} g). Check the number.`) : "";
+  let rateTxt=""; if(w>dryG()){ const t=whenOf($("sheet-diaper")), u=urineHours(t), kg=babyKgNow();
+    if(u && kg>0){ const r=ml/u.h/kg; rateTxt=`<br>Since the ${fmtTime(toDate(u.prev.t))} change: <b>${r.toFixed(1)} ml/kg/hr</b> · ${urineVerdict(r)}`; } }
+  $("dpCalc").innerHTML = w>0 ? (w>dryG() ? `${w} g − ${dryG()} g dry = <b>≈ ${ml} ml urine</b>${rateTxt}` : `Lighter than a dry diaper (${dryG()} g). Check the number.`) : "";
   const b=$("dpSave"); b.disabled=!dpKind;
   b.textContent = !dpKind ? "Pick wet, dirty or both" : `Save ${dpKind==="both"?"wet + dirty":dpKind} diaper`;
 }
@@ -4143,8 +4161,8 @@ function openEdit(id){
   $("editSleep").classList.toggle("hidden", ev.type!=="sleep");
   $("editTimeRow").classList.toggle("hidden", ev.type==="sleep");   // a sleep has its own start and end
   if(ev.type==="sleep"){ editSlKind=ev.kind==="night"?"night":"nap"; $("editSlStart").value=toInput(toDate(ev.t)); $("editSlEnd").value=ev.end?toInput(toDate(ev.end)):""; paintEditSleep(); }
-  if(ev.type==="feed"){ editType=ev.feedType||"breast"; $("editMl").value = ev.ml || ""; editSide=ev.side||null; $("editMins").value=ev.mins||""; paintEditSides(); }
-  if(ev.type==="pump"){ editPSide=ev.side||"B"; $("editPMl").value=ev.ml||""; qsa("#editPSides button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.epside===editPSide)); }
+  if(ev.type==="feed"){ editType=ev.feedType||"breast"; $("editMl").value = ev.ml || ""; editSide=ev.side||null; $("editMins").value=ev.mins||""; $("edMinsL").value=ev.minsL??""; $("edMinsR").value=ev.minsR??""; paintEditSides(); }
+  if(ev.type==="pump"){ editPSide=ev.side||"B"; $("editPMl").value=ev.ml||""; $("edPMlL").value=ev.mlL??""; $("edPMlR").value=ev.mlR??""; paintEditPSides(); }
   if(ev.type==="diaper"){ editKind=ev.kind||"wet"; edColor=ev.color||null; $("edWetG").value=ev.wetG||""; $("edColNote").value=ev.colorNote||""; paintStool($("edCols"), edColor); paintEdDiaper(); }
   if(ev.type==="weight"){ $("editKg").value=ev.kg>0?(+ev.kg).toFixed(2):""; $("editLen").value=ev.lengthCm>0?(+ev.lengthCm).toFixed(1):""; $("editHc").value=ev.hcCm>0?(+ev.hcCm).toFixed(1):""; }
   $("editTime").value = toInput(toDate(ev.t));
@@ -4153,9 +4171,21 @@ function openEdit(id){
 }
 qsa("#editTypeSeg button").forEach(b => b.onclick = () => { editType=b.dataset.etype; setSeg($("editTypeSeg"),"data-etype",editType,true); $("editIcon").innerHTML=ICON[editType]; paintEditSides(); haptic("select"); });
 let editSide=null, editPSide="B";
-function paintEditSides(){ $("editBf").classList.toggle("hidden", editType!=="breast"); qsa("#editSides button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.eside===editSide)); }
-qsa("#editSides button").forEach(b => b.onclick = () => { editSide = editSide===b.dataset.eside ? null : b.dataset.eside; paintEditSides(); haptic("select"); });
-qsa("#editPSides button").forEach(b => b.onclick = () => { editPSide=b.dataset.epside; qsa("#editPSides button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.epside===editPSide)); haptic("select"); });
+/* Both sides: edit left and right separately, like when logging. An old entry with only a total shows the total split in the hint until it's filled in. */
+function paintEditSides(){ $("editBf").classList.toggle("hidden", editType!=="breast"); qsa("#editSides button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.eside===editSide));
+  const two=editSide==="B"; $("edBfOne").classList.toggle("hidden", two); $("edBfTwo").classList.toggle("hidden", !two);
+  const l=nInt("edMinsL"), r=nInt("edMinsR"); $("edBfTot").textContent = two ? (l||r ? `${l+r} min in all` : (nInt("editMins") ? `Was ${nInt("editMins")} min in all, without a split` : "")) : ""; }
+function paintEditPSides(){ qsa("#editPSides button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.epside===editPSide));
+  const two=editPSide==="B"; $("edPOne").classList.toggle("hidden", two); $("edPTwo").classList.toggle("hidden", !two);
+  const l=nInt("edPMlL"), r=nInt("edPMlR"); $("edPTot").textContent = two ? (l||r ? `${l+r} ml in all` : (nInt("editPMl") ? `Was ${nInt("editPMl")} ml in all, without a split` : "")) : ""; }
+qsa("[data-e2]").forEach(b => holdRepeat(b, first => { const id=b.dataset.e2, mx=+$(id).max; $(id).value=Math.max(0,Math.min(mx,nInt(id)+ +b.dataset.d))||""; paintEditSides(); paintEditPSides(); if(first) haptic("tick"); }));
+["edMinsL","edMinsR","edPMlL","edPMlR"].forEach(id=>$(id).addEventListener("input", ()=>{ paintEditSides(); paintEditPSides(); }));
+qsa("#editSides button").forEach(b => b.onclick = () => { const was=editSide; editSide = editSide===b.dataset.eside ? null : b.dataset.eside;
+  if(was==="B" && editSide!=="B"){ const t=nInt("edMinsL")+nInt("edMinsR"); if(t) $("editMins").value=t; }
+  paintEditSides(); haptic("select"); });
+qsa("#editPSides button").forEach(b => b.onclick = () => { const was=editPSide; editPSide=b.dataset.epside;
+  if(was==="B" && editPSide!=="B"){ const t=nInt("edPMlL")+nInt("edPMlR"); if(t) $("editPMl").value=t; }   // one side now: keep the total
+  paintEditPSides(); haptic("select"); });
 qsa("[data-emstep]").forEach(b => holdRepeat(b, first => { $("editMins").value=Math.max(0,Math.min(120,nInt("editMins")+ +b.dataset.emstep))||""; if(first) haptic("tick"); }));
 qsa("[data-epstep]").forEach(b => holdRepeat(b, first => { $("editPMl").value=Math.max(0,Math.min(600,nInt("editPMl")+ +b.dataset.epstep))||""; if(first){ A($("editPMl"), { scale:[1.08,1] }, SPRING); haptic("tick"); } }));
 qsa("#editKindSeg button").forEach(b => b.onclick = () => { editKind=b.dataset.ekind; setSeg($("editKindSeg"),"data-ekind",editKind,true); $("editIcon").innerHTML=ICON[editKind]; haptic("select"); paintEdDiaper(); });
@@ -4191,16 +4221,16 @@ $("editSave").onclick = async () => {
     if(editType!=="breast" && !ml) return shakeField($("editMl"));
     data.feedType=editType; if(ml>0) data.ml=ml; else delete data.ml;
     if(editType==="breast"){
-      const m=nInt("editMins");
       if(editSide) data.side=editSide; else delete data.side;
-      if(m!==(prev.mins||0) || editSide!=="B"){ delete data.minsL; delete data.minsR; }   // a changed total drops the per-side split
-      if(m) data.mins=m; else delete data.mins;
+      const l=nInt("edMinsL"), r=nInt("edMinsR");
+      if(editSide==="B" && (l||r)){ data.minsL=l; data.minsR=r; data.mins=l+r; }
+      else { delete data.minsL; delete data.minsR; const m=nInt("editMins"); if(m) data.mins=m; else delete data.mins; }
     } else { ["side","mins","minsL","minsR"].forEach(k=>delete data[k]); }
   }
   if(ev.type==="pump"){
-    const ml=nInt("editPMl"); if(!ml) return shakeField($("editPMl"));
-    data.side=editPSide; data.ml=ml;
-    if(ml!==prev.ml || editPSide!=="B"){ delete data.mlL; delete data.mlR; }
+    const l=nInt("edPMlL"), r=nInt("edPMlR");
+    if(editPSide==="B" && (l||r)){ data.side="B"; data.mlL=l; data.mlR=r; data.ml=l+r; }
+    else { const ml=nInt("editPMl"); if(!ml) return shakeField($(editPSide==="B"?"edPMlL":"editPMl")); data.side=editPSide; data.ml=ml; delete data.mlL; delete data.mlR; }
   }
   if(ev.type==="diaper"){
     data.kind=editKind;
@@ -6203,7 +6233,8 @@ function renderTiles(feeds, diapers, measures, wAll){
     const wet=td.filter(x=>x.kind==="wet"||x.kind==="both").length, dirty=td.filter(x=>x.kind==="dirty"||x.kind==="both").length;
     const kind = last ? (last.kind==="wet"?"Wet":last.kind==="dirty"?"Dirty":"Wet + dirty") : "None yet";
     T.diaper=(`<div class="tl-t" data-key="diaper" style="--k:var(--c-diaper)">${ic("diaper","Diaper")}${last?`<span class="ago">${shortAgo(toDate(last.t))}</span>`:""}
-      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${foot("","diaper","Log a diaper")}</div>`);
+      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${(()=>{ const u=urineToday(td); if(!u.n) return "";
+        return `<div class="s">${u.rate!=null ? `Urine <b class="${u.rate<URINE_LO?"lo":""}">${u.rate.toFixed(1)} ml/kg/hr</b><br>${u.rate<URINE_LO?"Below usual 1–3":u.rate>URINE_HI?"Above usual 1–3":"Usual is 1–3"} · ${u.ml} ml` : `≈ ${u.ml} ml urine from ${u.n} weighed`}</div>`; })()}${foot("","diaper","Log a diaper")}</div>`);
   }
   if(trk("pump")){
     const tp=events.filter(e=>e.type==="pump" && isToday(e)), lastP=events.filter(e=>e.type==="pump").sort((a,b)=>toDate(b.t)-toDate(a.t))[0];

@@ -256,7 +256,9 @@ function paintBeta(){
   $("bNote").textContent = `Invitation goes to everyone in a family where someone logged in the last 48 hours (not your own family), once each. ${bs.interestedApp?`${fmt(bs.interestedApp)} of the interested said yes from the message in the app. `:""}${bs.unsubscribed?`${fmt(bs.unsubscribed)} unsubscribed. `:""}`;
   const q=(k)=>document.querySelector(`[data-b="${k}"]`);
   q("sendInterest").textContent = `Send invitation email to ${fmt(bs.interestDue)} ${bs.interestDue===1?"person":"people"}`; q("sendInterest").disabled=!bs.interestDue;
-  q("testers").textContent = `Copy emails of ${fmt(bs.interested)} interested ${bs.interested===1?"person":"people"}`; q("testers").disabled=!bs.interested;
+  // new people only; once everyone is copied, the button copies them all again
+  const nc=bs.toCopy||0; q("testers").dataset.all = nc ? "" : "1";
+  q("testers").textContent = nc ? `Copy emails of ${fmt(nc)} new ${nc===1?"person":"people"}` : `Copy all ${fmt(bs.interested)} emails again`; q("testers").disabled=!bs.interested;
   q("sendInvite").textContent = `Send Play link to ${fmt(bs.inviteDue)} ${bs.inviteDue===1?"person":"people"}`; q("sendInvite").disabled=!bs.inviteDue;
 }
 async function loadBeta(){ try{ bs=(await beta({ action:"status" })).data; paintBeta(); }catch(e){ $("bMsg").textContent="Couldn't load beta numbers — "+(e.message||e.code); } }
@@ -264,13 +266,13 @@ $("beta").addEventListener("click", async (e)=>{
   const b=e.target.closest("button[data-b]"); if(!b || b.disabled) return;
   const k=b.dataset.b, m=$("bMsg");
   if(k==="sendInterest" && !confirm(`Email the invitation to ${bs.interestDue} people now? Each person gets it once.`)) return;
-  if(k==="sendInvite" && !confirm(`Have you added all ${bs.interested} interested people to the tester list in Play Console? Email the Play link to ${bs.inviteDue} people now?`)) return;
+  if(k==="sendInvite" && !confirm(`Have you pasted the ${bs.inviteDue} copied ${bs.inviteDue===1?"email":"emails"} into the tester list in Play Console? Email them the Play link now?`)) return;
   document.querySelectorAll("#beta button").forEach(x=>x.disabled=true);
   m.textContent = k==="test" ? "Sending…" : k==="testers" ? "Getting emails…" : "Sending — this takes about a second per person. Keep this page open.";
   try{
     if(k==="test"){ await beta({ action:"test", kind:"interest" }); await beta({ action:"test", kind:"invite" }); m.textContent="Sent both to your Gmail. Check how they look."; }
     else if(k==="testers"){
-      const list=(await beta({ action:"testers" })).data.emails, txt=list.join(",");
+      const list=(await beta({ action:"testers", all: b.dataset.all==="1" })).data.emails, txt=list.join(",");
       try{ await navigator.clipboard.writeText(txt); m.textContent=`Copied ${list.length} emails. In Play Console open Closed testing → Testers → your list → paste.`; }
       catch(_){ m.innerHTML=`<textarea style="width:100%;height:90px" readonly>${txt}</textarea>`; }
     } else {

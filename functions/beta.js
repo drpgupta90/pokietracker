@@ -9,7 +9,7 @@
 //
 // Where things are kept (users/{uid}, which only that person and the server can touch):
 //   beta    { android: "yes", at, via: "email" | "app" }   set when they tap "I'm interested"
-//   betaMail{ interestAt, inviteAt }                        when each email went out (so nobody gets one twice)
+//   betaMail{ interestAt, copiedAt, inviteAt }              copiedAt: the owner copied the email for Play's tester list                        when each email went out (so nobody gets one twice)
 //   noEmail true                                            they unsubscribed: no more emails from Pokie, ever
 //
 // The owner sees counts only. Email addresses are shown to the owner only for people who asked to join the beta,
@@ -138,16 +138,20 @@ async function accounts(uids) {
   return out;
 }
 
+// copied for Play's tester list already (anyone sent the Play link before copiedAt existed was copied too)
+const copied = (d) => !!(d.betaMail && (d.betaMail.copiedAt || d.betaMail.inviteAt));
+
 async function status() {
   const { u, mine, round1 } = await people();
-  const s = { interestDue: 0, interestSent: 0, interested: 0, interestedApp: 0, inviteDue: 0, invited: 0, unsubscribed: 0 };
+  const s = { interestDue: 0, interestSent: 0, interested: 0, interestedApp: 0, toCopy: 0, inviteDue: 0, invited: 0, unsubscribed: 0 };
   for (const [uid, d] of u) {
     if (d.noEmail) s.unsubscribed++;
     if (d.betaMail && d.betaMail.interestAt) s.interestSent++;
     if (d.betaMail && d.betaMail.inviteAt) s.invited++;
     if (d.beta && d.beta.android === "yes" && !mine.has(uid)) {
       s.interested++; if (d.beta.via === "app") s.interestedApp++;
-      if (!(d.betaMail && d.betaMail.inviteAt) && !d.noEmail) s.inviteDue++;
+      if (!copied(d)) s.toCopy++;
+      else if (!(d.betaMail && d.betaMail.inviteAt) && !d.noEmail) s.inviteDue++;
     }
   }
   for (const uid of round1) { const d = u.get(uid) || {}; if (!d.noEmail && !(d.betaMail && d.betaMail.interestAt) && !(d.beta && d.beta.android === "yes")) s.interestDue++; }
@@ -199,14 +203,18 @@ exports.betaAdmin = onCall({ region: "asia-south1", secrets: [RESEND_API_KEY], t
 
     if (action === "testers") {                                      // emails of people who asked to join, for Play's tester list
       const { u, mine } = await people();
-      const uids = [...u].filter(([uid, d]) => d.beta && d.beta.android === "yes" && !mine.has(uid)).map(([uid]) => uid);
+      // only the people not copied yet, unless the owner asks for everyone again
+      const uids = [...u].filter(([uid, d]) => d.beta && d.beta.android === "yes" && !mine.has(uid) && (req.data.all || !copied(d))).map(([uid]) => uid);
       const acc = await accounts(uids);
+      const now = Timestamp.now();
+      await Promise.all(uids.filter((x) => !copied(u.get(x) || {})).map((x) => db.doc(`users/${x}`).set({ betaMail: { copiedAt: now } }, { merge: true })));
       return { emails: uids.map((x) => acc.get(x)).filter(Boolean).map((a) => a.email).sort() };
     }
 
     if (action === "sendInvite") {
       const { u, mine } = await people();
-      const t = [...u].filter(([uid, d]) => d.beta && d.beta.android === "yes" && !mine.has(uid) && !d.noEmail && !(d.betaMail && d.betaMail.inviteAt)).map(([uid]) => ({ uid }));
+      // only people whose email was copied for Play's tester list: the link doesn't work for anyone not added there
+      const t = [...u].filter(([uid, d]) => d.beta && d.beta.android === "yes" && !mine.has(uid) && !d.noEmail && copied(d) && !(d.betaMail && d.betaMail.inviteAt)).map(([uid]) => ({ uid }));
       if (req.data.expect != null && t.length !== req.data.expect) return { changed: t.length };
       return await sendAll("invite", t);
     }

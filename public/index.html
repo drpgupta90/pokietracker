@@ -344,6 +344,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .mnote{ margin:12px 4px 0; }
 .mcta{ position:absolute; left:0; right:0; bottom:0; padding:14px var(--s2) calc(14px + env(safe-area-inset-bottom)); background:linear-gradient(to top, var(--bg) 70%, transparent); }
 .mcta > div{ max-width:var(--col); margin:0 auto; } .mcta small{ display:block; text-align:center; color:var(--text-2); font-size:12.5px; margin-top:8px; }
+.minv{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; } .minv .btn{ text-align:center; text-decoration:none; padding-left:8px; padding-right:8px; }
 .mok{ display:flex; gap:12px; align-items:center; padding:14px; border-radius:16px; background:color-mix(in srgb, var(--c-diaper) 16%, var(--surface)); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--c-diaper) 35%, transparent); }
 .mok svg{ flex:none; width:28px; height:28px; padding:5px; border-radius:50%; background:var(--c-diaper); color:var(--bg); } .mok b{ display:block; } .mok small{ color:var(--text-2); font-size:13px; text-align:left; margin:0; }
 /* monthly birthday greeting, balloons, role question */
@@ -880,8 +881,12 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .v.txt{ font-size:23px; }
 .tl-t.wide .v{ font-size:38px; color:var(--k); }
 .tl-t .s{ font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.4; }
-.tl-t .s b{ color:var(--text); font-weight:600; } .tl-t .s b.lo{ color:var(--cau-ink, var(--text)); }
-.tl-t .s b{ color:var(--text); font-weight:600; }
+.uw{ display:flex; gap:10px; padding:14px; margin:0 0 var(--s2); border-radius:16px; background:var(--cau-soft); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--cau) 40%, transparent); }
+.uw[hidden]{ display:none; } .uw svg{ flex:none; width:22px; height:22px; color:var(--cau-ink); margin-top:1px; }
+.uw b{ display:block; font-size:15px; } .uw p{ margin:4px 0 0; font-size:13.5px; line-height:1.5; color:var(--text-2); }
+.uw button{ background:none; border:0; padding:8px 0 0; min-height:36px; font:inherit; font-size:14px; font-weight:700; color:var(--accent); cursor:pointer; }
+.dp-calc b.uw-lo{ color:var(--cau-ink); }
+.tl-t .s b{ color:var(--text); font-weight:600; white-space:nowrap; } .tl-t .s b.lo{ color:var(--cau-ink, var(--text)); }
 .tl-t .cnt{ display:flex; gap:14px; margin-top:8px; font-size:13px; color:var(--text-2); }
 .tl-t .cnt b{ font-family:var(--f-display); font-size:20px; color:var(--text); margin-right:3px; }
 .tl-t .pbar{ position:relative; height:7px; border-radius:var(--r-pill); background:var(--chip); margin-top:10px; overflow:hidden; }
@@ -1407,6 +1412,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
     <div class="days reveal" id="days" aria-label="Daily summary, swipe for earlier days"></div>
 
+    <section class="uw" id="urineWarn" role="alert" hidden></section>
     <section class="mom hidden" id="momZone" aria-label="For you, mama"></section>
     <div class="hx-head" id="hxHead"><h2>History</h2><button class="hx-tog" id="hxTog" type="button"></button></div>
     <div id="timeline"></div>
@@ -2037,6 +2043,8 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
   <div class="mcta">
     <div id="msgAsk"><button class="btn btn-primary btn-block" id="msgYes">I'm interested</button>
       <small>We'll add <span id="msgEmail"></span> to the beta on Google Play and email you the download link soon.</small></div>
+    <div id="msgInv" hidden><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>You're in! Pokie for Android is ready</b><small>On your Android phone, with <span id="msgEmail3"></span>: become a tester, then install. Your data is already there.</small></span></div>
+      <div class="minv"><a class="btn btn-secondary" href="https://play.google.com/apps/testing/app.pokie.in" target="_blank" rel="noopener">1. Become a tester</a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=app.pokie.in" target="_blank" rel="noopener">2. Install from Google Play</a></div></div>
     <div id="msgDone" hidden><div class="mok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>You're on the list</b><small>We'll email the download link to <span id="msgEmail2"></span> soon.</small></span></div></div>
   </div>
 </div>
@@ -2744,19 +2752,22 @@ $("whoList").addEventListener("click", e=>{ const b=e.target.closest("[data-who]
    not shown on iPhones. "I'm interested" saves users/{uid}.beta, which the owner sees as a count in /admin
    and which puts this person on the list for the email with the Play link.
    ============================================================ */
-const MSG_KEY="pokie.msg.android1";
+const MSG_KEY="pokie.msg.android1", MSG_KEY2="pokie.msg.android2";   // 2: the Play link was emailed, so a new message with it
+const msgInvited=()=>!!(udata && udata.betaMail && udata.betaMail.inviteAt);
+const msgKey=()=>msgInvited() ? MSG_KEY2 : MSG_KEY;
 function paintMsg(){
   const b=$("msgBtn"); if(!b) return;
   b.hidden = isIOS || !currentUser;
-  let read=false; try{ read=localStorage.getItem(MSG_KEY)==="1"; }catch(e){}
+  let read=false; try{ read=localStorage.getItem(msgKey())==="1"; }catch(e){}
   b.classList.toggle("read", read);
   b.setAttribute("aria-label", read ? "Message from Pokie" : "New message from Pokie");
   const yes = !!(udata && udata.beta && udata.beta.android==="yes");
-  $("msgAsk").hidden = yes; $("msgDone").hidden = !yes;
+  const inv = msgInvited();
+  $("msgAsk").hidden = yes || inv; $("msgDone").hidden = !yes || inv; $("msgInv").hidden = !inv;
   const em = (currentUser && currentUser.email) || "your Gmail";
-  $("msgEmail").textContent = em; $("msgEmail2").textContent = em;
+  $("msgEmail").textContent = em; $("msgEmail2").textContent = em; $("msgEmail3").textContent = em;
 }
-$("msgBtn").onclick = () => { try{ localStorage.setItem(MSG_KEY,"1"); }catch(e){} paintMsg(); openPanel("msgPanel"); };
+$("msgBtn").onclick = () => { try{ localStorage.setItem(msgKey(),"1"); }catch(e){} paintMsg(); openPanel("msgPanel"); };
 $("msgYes").onclick = () => {
   if(!currentUser) return;
   haptic && haptic("success");
@@ -3949,12 +3960,27 @@ const URINE_LO=1, URINE_HI=3;
 function babyKgNow(){ const w=eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(b.t)-toDate(a.t))[0]; return w ? w.kg : 0; }
 function diaperBefore(t, skip){ return eventsAll.filter(e=>e.type==="diaper" && evBaby(e)===activeBaby && e!==skip && (!skip || e.id!==skip.id) && toDate(e.t)<t).sort((a,b)=>toDate(b.t)-toDate(a.t))[0] || null; }
 function urineHours(t, skip){ const p=diaperBefore(t, skip); if(!p) return null; const h=(t-toDate(p.t))/3600000; return h>=0.25 && h<=12 ? { h, prev:p } : null; }
-function urineVerdict(r){ return r<URINE_LO ? "below the usual 1–3" : r>URINE_HI ? "above the usual 1–3" : "usual range 1–3"; }
-/* today's weighed diapers: total ml and the overall rate (sum of ml over sum of hours) */
-function urineToday(td){
-  const kg=babyKgNow(); let ml=0, n=0, rml=0, rh=0;
-  td.filter(e=>e.urineMl>0).forEach(e=>{ ml+=e.urineMl; n++; const u=urineHours(toDate(e.t), e); if(u){ rml+=e.urineMl; rh+=u.h; } });
-  return { ml, n, rate: kg>0 && rh>0 ? rml/rh/kg : null };
+/* Low urine banner above Mommy zone: the latest weighed diaper (in the last 6 h) under 1 ml/kg/hr. Everyone in the
+   family sees it; it goes when a later weighed diaper is normal, after 6 h, or for one person when they tap OK. */
+function paintUrineWarn(){
+  const el=$("urineWarn"); if(!el) return; el.hidden=true;
+  if(!trk("diaper")) return;
+  const e=eventsAll.filter(x=>x.type==="diaper" && x.urineMl>0 && evBaby(x)===activeBaby).sort((a,b)=>toDate(b.t)-toDate(a.t))[0];
+  if(!e || Date.now()-toDate(e.t)>6*3600000) return;
+  const kg=babyKgNow(), u=urineHours(toDate(e.t), e); if(!(kg>0 && u)) return;
+  const r=e.urineMl/u.h/kg; if(r>=URINE_LO) return;
+  let off=false; try{ off=localStorage.getItem("pokie.uw."+e.id)==="1"; }catch(_){} if(off) return;
+  const nm=esc((household && household.babyName) || "your baby");
+  el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Urine output is lower than normal</b><p>${r.toFixed(1)} ml/kg/hr at the ${fmtTime(toDate(e.t))} change (normal 1–3 ml/kg/hr). Please watch the urine output over the next few hours. If it stays low, or if ${nm} is crying excessively or seems dull, contact your paediatrician immediately.</p><button type="button" data-uwok="${esc(e.id)}">OK, I'll watch</button></div>`;
+  el.hidden=false;
+}
+$("urineWarn").addEventListener("click", ev=>{ const b=ev.target.closest("[data-uwok]"); if(!b) return; try{ localStorage.setItem("pokie.uw."+b.dataset.uwok,"1"); }catch(_){} haptic("select"); paintUrineWarn(); });
+setInterval(()=>{ try{ paintUrineWarn(); }catch(_){} }, 5*60000);
+/* the latest weighed diaper today and its rate (no day total: some diapers go unweighed or unlogged) */
+function urineLatest(td){
+  const e=td.filter(x=>x.urineMl>0).sort((a,b)=>toDate(b.t)-toDate(a.t))[0]; if(!e) return null;
+  const kg=babyKgNow(), u=urineHours(toDate(e.t), e);
+  return { e, rate: kg>0 && u ? e.urineMl/u.h/kg : null };
 }
 function paintStool(box, picked){
   box.innerHTML=STOOL.map(([k,l,c,f])=>`<button type="button" data-c="${k}" class="${f?"flag":""}" style="${c?`--c:${c}`:""}" aria-pressed="${k===picked}"><span class="sw"></span>${l}</button>`).join("");
@@ -3970,7 +3996,7 @@ function paintDiaper(){
   $("dpDryV").textContent=`${dryG()} g`;
   const w=nInt("dpWetG"), ml=w>0 ? Math.max(0, w-dryG()) : 0;
   let rateTxt=""; if(w>dryG()){ const t=whenOf($("sheet-diaper")), u=urineHours(t), kg=babyKgNow();
-    if(u && kg>0){ const r=ml/u.h/kg; rateTxt=`<br>Since the ${fmtTime(toDate(u.prev.t))} change: <b>${r.toFixed(1)} ml/kg/hr</b> · ${urineVerdict(r)}`; } }
+    if(u && kg>0){ const r=ml/u.h/kg; rateTxt=`<br>Since the ${fmtTime(toDate(u.prev.t))} change: urine output <b class="${r<URINE_LO?"uw-lo":""}">${r.toFixed(1)} ml/kg/hr</b><br>Normal 1–3 ml/kg/hr`; } }
   $("dpCalc").innerHTML = w>0 ? (w>dryG() ? `${w} g − ${dryG()} g dry = <b>≈ ${ml} ml urine</b>${rateTxt}` : `Lighter than a dry diaper (${dryG()} g). Check the number.`) : "";
   const b=$("dpSave"); b.disabled=!dpKind;
   b.textContent = !dpKind ? "Pick wet, dirty or both" : `Save ${dpKind==="both"?"wet + dirty":dpKind} diaper`;
@@ -6233,8 +6259,8 @@ function renderTiles(feeds, diapers, measures, wAll){
     const wet=td.filter(x=>x.kind==="wet"||x.kind==="both").length, dirty=td.filter(x=>x.kind==="dirty"||x.kind==="both").length;
     const kind = last ? (last.kind==="wet"?"Wet":last.kind==="dirty"?"Dirty":"Wet + dirty") : "None yet";
     T.diaper=(`<div class="tl-t" data-key="diaper" style="--k:var(--c-diaper)">${ic("diaper","Diaper")}${last?`<span class="ago">${shortAgo(toDate(last.t))}</span>`:""}
-      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${(()=>{ const u=urineToday(td); if(!u.n) return "";
-        return `<div class="s">${u.rate!=null ? `Urine <b class="${u.rate<URINE_LO?"lo":""}">${u.rate.toFixed(1)} ml/kg/hr</b><br>${u.rate<URINE_LO?"Below usual 1–3":u.rate>URINE_HI?"Above usual 1–3":"Usual is 1–3"} · ${u.ml} ml` : `≈ ${u.ml} ml urine from ${u.n} weighed`}</div>`; })()}${foot("","diaper","Log a diaper")}</div>`);
+      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${(()=>{ const u=urineLatest(td); if(!u) return ""; const at=fmtTime(toDate(u.e.t));
+        return `<div class="s">${u.rate!=null ? `Urine output <b class="${u.rate<URINE_LO?"lo":""}">${u.rate.toFixed(1)} ml/kg/hr</b><br>Normal 1–3 ml/kg/hr` : `Last weighed ≈ ${u.e.urineMl} ml · ${at}`}</div>`; })()}${foot("","diaper","Log a diaper")}</div>`);
   }
   if(trk("pump")){
     const tp=events.filter(e=>e.type==="pump" && isToday(e)), lastP=events.filter(e=>e.type==="pump").sort((a,b)=>toDate(b.t)-toDate(a.t))[0];
@@ -6410,7 +6436,7 @@ function render(){
   const wAll = trk("weight") ? weights : eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(a.t)-toDate(b.t));
   buildDayCards(feeds, diapers, wAll);
   renderTiles(feeds, diapers, measures, wAll);
-  paintMom(); paintMz(); paintWho(); greetCheck();
+  paintUrineWarn(); paintMom(); paintMz(); paintWho(); greetCheck();
   renderTimeline();
   renderWeight(measures);
   renderWeightChart(measures);

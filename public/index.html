@@ -881,8 +881,9 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .tl-t .v.txt{ font-size:23px; }
 .tl-t.wide .v{ font-size:38px; color:var(--k); }
 .tl-t .s{ font-size:12.5px; color:var(--text-2); margin-top:5px; line-height:1.4; }
-.uw{ display:flex; gap:10px; padding:14px; margin:0 0 var(--s2); border-radius:16px; background:var(--cau-soft); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--cau) 40%, transparent); }
-.uw[hidden]{ display:none; } .uw svg{ flex:none; width:22px; height:22px; color:var(--cau-ink); margin-top:1px; }
+#dpWetBox, #edDpWet{ display:none !important; }   /* diaper weighing removed: too much worry for parents */
+.uw{ display:flex; gap:10px; padding:14px; margin:0 0 var(--s2); border-radius:16px; background:var(--surface); box-shadow:inset 0 0 0 1px var(--line); }
+.uw[hidden]{ display:none; } .uw svg{ flex:none; width:22px; height:22px; color:var(--c-diaper); margin-top:1px; }
 .uw b{ display:block; font-size:15px; } .uw p{ margin:4px 0 0; font-size:13.5px; line-height:1.5; color:var(--text-2); }
 .uw button{ background:none; border:0; padding:8px 0 0; min-height:36px; font:inherit; font-size:14px; font-weight:700; color:var(--accent); cursor:pointer; }
 .dp-calc b.uw-lo{ color:var(--cau-ink); }
@@ -1412,7 +1413,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
     <div class="days reveal" id="days" aria-label="Daily summary, swipe for earlier days"></div>
 
-    <section class="uw" id="urineWarn" role="alert" hidden></section>
+    <section class="uw" id="urineWarn" role="status" hidden></section>
     <section class="mom hidden" id="momZone" aria-label="For you, mama"></section>
     <div class="hx-head" id="hxHead"><h2>History</h2><button class="hx-tog" id="hxTog" type="button"></button></div>
     <div id="timeline"></div>
@@ -1553,7 +1554,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 <section class="sheet" id="sheet-diaper" role="dialog" aria-modal="true" aria-labelledby="diaperTitle" hidden>
   <div class="grab"></div>
   <h3 id="diaperTitle">Log a diaper</h3>
-  <div class="hint">Pick wet, dirty or both. Weight and colour are optional.</div>
+  <div class="hint">Pick wet, dirty or both. Colour is optional.</div>
   <div class="for-row hidden" id="diaperFor" role="group" aria-label="For which baby"></div>
   <div class="big3"><button data-kind="wet" aria-pressed="false">Wet<small>urine</small></button><button data-kind="dirty" aria-pressed="false">Dirty<small>stool</small></button><button data-kind="both" aria-pressed="false">Both<small>wet + dirty</small></button></div>
   <div id="dpWetBox" class="hidden">
@@ -2320,7 +2321,7 @@ function eventText(e){
     if(e.ml) return { what:`${e.ml} ml ${t}`.trim(), sub: bf || "feed" };
     return e.feedType==="breast" || !e.feedType ? { what:"Breastfeed", sub: bf || "not measured" } : { what:`${t} feed`, sub:"" };
   }
-  if(e.type==="diaper") return { what:(e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty")+" diaper", sub:[e.urineMl>0?`≈ ${e.urineMl} ml urine`:"", stoolText(e)].filter(Boolean).join(" · ") };
+  if(e.type==="diaper") return { what:(e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty")+" diaper", sub:[stoolText(e)].filter(Boolean).join(" · ") };
   if(e.type==="weight"){
     const parts=[]; if(e.kg>0) parts.push(`${(+e.kg).toFixed(2)} kg`); if(e.lengthCm>0) parts.push(`length ${(+e.lengthCm).toFixed(1)} cm`); if(e.hcCm>0) parts.push(`head ${(+e.hcCm).toFixed(1)} cm`);
     const what=parts.join(" · ")||"Measurement";
@@ -3960,22 +3961,23 @@ const URINE_LO=1, URINE_HI=3;
 function babyKgNow(){ const w=eventsAll.filter(e=>e.type==="weight" && e.kg>0 && evBaby(e)===activeBaby).sort((a,b)=>toDate(b.t)-toDate(a.t))[0]; return w ? w.kg : 0; }
 function diaperBefore(t, skip){ return eventsAll.filter(e=>e.type==="diaper" && evBaby(e)===activeBaby && e!==skip && (!skip || e.id!==skip.id) && toDate(e.t)<t).sort((a,b)=>toDate(b.t)-toDate(a.t))[0] || null; }
 function urineHours(t, skip){ const p=diaperBefore(t, skip); if(!p) return null; const h=(t-toDate(p.t))/3600000; return h>=0.25 && h<=12 ? { h, prev:p } : null; }
-/* Low urine banner above Mommy zone: the latest weighed diaper (in the last 6 h) under 1 ml/kg/hr. Everyone in the
-   family sees it; it goes when a later weighed diaper is normal, after 6 h, or for one person when they tap OK. */
+/* Soft note above Mommy zone: fewer than 6 diapers logged yesterday (1-5; none logged usually means the app wasn't used).
+   Not for the first week, when fewer are normal. Shown all day today, or until this person taps OK. */
 function paintUrineWarn(){
   const el=$("urineWarn"); if(!el) return; el.hidden=true;
   if(!trk("diaper")) return;
-  const e=eventsAll.filter(x=>x.type==="diaper" && x.urineMl>0 && evBaby(x)===activeBaby).sort((a,b)=>toDate(b.t)-toDate(a.t))[0];
-  if(!e || Date.now()-toDate(e.t)>6*3600000) return;
-  const kg=babyKgNow(), u=urineHours(toDate(e.t), e); if(!(kg>0 && u)) return;
-  const r=e.urineMl/u.h/kg; if(r>=URINE_LO) return;
-  let off=false; try{ off=localStorage.getItem("pokie.uw."+e.id)==="1"; }catch(_){} if(off) return;
-  const nm=esc((household && household.babyName) || "your baby");
-  el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><div><b>Urine output is lower than normal</b><p>${r.toFixed(1)} ml/kg/hr at the ${fmtTime(toDate(e.t))} change (normal 1–3 ml/kg/hr). Please watch the urine output over the next few hours. If it stays low, or if ${nm} is crying excessively or seems dull, contact your paediatrician immediately.</p><button type="button" data-uwok="${esc(e.id)}">OK, I'll watch</button></div>`;
+  const f=babyFacts(), y0=day0(new Date(Date.now()-864e5)), y1=day0(new Date());
+  if(!f.dob || (y0-f.dob)/864e5 < 7) return;
+  const n=eventsAll.filter(e=>e.type==="diaper" && evBaby(e)===activeBaby && toDate(e.t)>=y0 && toDate(e.t)<y1).length;
+  if(n<1 || n>=6) return;
+  const key="pokie.dn."+activeBaby+"."+ymd(y0);
+  let off=false; try{ off=localStorage.getItem(key)==="1"; }catch(_){} if(off) return;
+  const nm=esc(f.name || "your baby");
+  el.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><div><b>${n} ${n===1?"diaper":"diapers"} logged yesterday</b><p>That's fewer than 6. Add any nappies, diaper-free pees or changes you didn't log: if it comes to 6 or more, ${nm} is fine. Many diapers also hold 8–12 hours of urine. Just keep an eye on it today.</p><button type="button" data-uwok="${key}">OK</button></div>`;
   el.hidden=false;
 }
-$("urineWarn").addEventListener("click", ev=>{ const b=ev.target.closest("[data-uwok]"); if(!b) return; try{ localStorage.setItem("pokie.uw."+b.dataset.uwok,"1"); }catch(_){} haptic("select"); paintUrineWarn(); });
-setInterval(()=>{ try{ paintUrineWarn(); }catch(_){} }, 5*60000);
+$("urineWarn").addEventListener("click", ev=>{ const b=ev.target.closest("[data-uwok]"); if(!b) return; try{ localStorage.setItem(b.dataset.uwok,"1"); }catch(_){} haptic("select"); paintUrineWarn(); });
+setInterval(()=>{ try{ paintUrineWarn(); }catch(_){} }, 10*60000);
 /* the latest weighed diaper today and its rate (no day total: some diapers go unweighed or unlogged) */
 function urineLatest(td){
   const e=td.filter(x=>x.urineMl>0).sort((a,b)=>toDate(b.t)-toDate(a.t))[0]; if(!e) return null;
@@ -4589,12 +4591,12 @@ async function diaperPdf(o){
   const ds=events.filter(e=>e.type==="diaper" && inPeriod(e,o)).sort((a,b)=>toDate(a.t)-toDate(b.t));
   if(!ds.length){ showToast("No diapers in that period"); return; }
   const f=babyFacts(), { jsPDF }=window.jspdf, doc=new jsPDF({ unit:"mm", format:"a4" });
-  const wet=ds.filter(e=>e.kind!=="dirty"), dirty=ds.filter(e=>e.kind!=="wet"), weighed=ds.filter(e=>e.urineMl>0);
+  const wet=ds.filter(e=>e.kind!=="dirty"), dirty=ds.filter(e=>e.kind!=="wet");
   const first=day0(toDate(ds[0].t)), last=day0(new Date(Math.min(o.to, Date.now()))), nDays=Math.max(1, Math.round((last-first)/864e5)+1);
   let y=pdfHead(doc, "Diaper report", `${periodText(o)} | ${ds.length} diapers`);
   // key numbers
   const kp=[[`${(wet.length/nDays).toFixed(1)}`,"wet a day"],[`${(dirty.length/nDays).toFixed(1)}`,"dirty a day"],
-            weighed.length?[`~${Math.round(weighed.reduce((a,e)=>a+e.urineMl,0)/weighed.length)} ml`,`avg urine (${weighed.length} weighed)`]:["-","no diapers weighed"]];
+            [`${(ds.length/nDays).toFixed(1)}`,"diapers a day"]];
   kp.forEach(([v,l],i)=>{ const x=14+i*61; doc.setFillColor(243,246,250); doc.roundedRect(x,y,58,17,2,2,"F"); doc.setFont("helvetica","bold"); doc.setFontSize(14); doc.setTextColor(30,25,40); doc.text(pdfSafe(v),x+4,y+8); doc.setFont("helvetica","normal"); doc.setFontSize(8.5); doc.setTextColor(100,95,110); doc.text(pdfSafe(l),x+4,y+13.5); });
   y+=25;
   const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
@@ -4604,7 +4606,7 @@ async function diaperPdf(o){
   if(o.on.has("daily") || o.on.has("colours")){
     doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("By day", 14, y); y+=7;
     const D=o.on.has("daily"), C=o.on.has("colours");
-    const cols=[[14,"Day"], ...(D?[[50,"Wet"],[66,"Dirty"],[84,"Urine (weighed)"]]:[]), ...(C?[[D?122:50,"Stool colours and notes"]]:[])];
+    const cols=[[14,"Day"], ...(D?[[50,"Wet"],[66,"Dirty"],[84,"All"]]:[]), ...(C?[[D?122:50,"Stool colours and notes"]]:[])];
     const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
     headRow();
     const days=new Map(); ds.forEach(e=>{ const k=ymd(toDate(e.t)); if(!days.has(k)) days.set(k,[]); days.get(k).push(e); });
@@ -4616,7 +4618,7 @@ async function diaperPdf(o){
       if(cs.some(flagged)){ doc.setFillColor(255,244,228); doc.rect(14,y-4,182,rowH,"F"); }
       doc.setFontSize(9); doc.setTextColor(30,25,40);
       doc.text(pdfSafe(new Date(k+"T12:00").toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" })), 14, y);
-      if(D){ doc.text(String(w.length),50,y); doc.text(String(d.length),66,y); doc.text(wg.length?`${wg.length} | ${wg.reduce((a,e)=>a+e.urineMl,0)} ml`:"-",84,y); }
+      if(D){ doc.text(String(w.length),50,y); doc.text(String(d.length),66,y); doc.text(String(L.length),84,y); }
       if(C){ let x=D?122:50; cs.forEach(e=>{ if(x<192){ dot(e.color,x+1.5,y-1.2); x+=4.5; } });
         const named=[...new Set(cs.filter(e=>e.color!=="other").map(e=>STOOL_BY[e.color][1].toLowerCase()))].join(", ");
         const txt=doc.splitTextToSize(pdfSafe([named, ...notes].filter(Boolean).join("; ")), 196-(D?122:50)-2-Math.min(cs.length,12)*4.5);
@@ -4628,7 +4630,7 @@ async function diaperPdf(o){
   if(o.on.has("list")){
     if(y>250){ doc.addPage(); y=16; }
     doc.setFont("helvetica","bold"); doc.setFontSize(12); doc.setTextColor(30,25,40); doc.text("Every diaper", 14, y); y+=7;
-    const cols=[[14,"Date"],[48,"Time"],[66,"Kind"],[92,"Urine"],[116,"Colour / note"],[176,"Changed by"]];
+    const cols=[[14,"Date"],[48,"Time"],[66,"Kind"],[92,""],[116,"Colour / note"],[176,"Changed by"]];
     const headRow=()=>{ doc.setFontSize(9); doc.setFont("helvetica","bold"); doc.setTextColor(90,85,100); cols.forEach(([x,t])=>doc.text(t,x,y)); y+=2; doc.setDrawColor(220,215,228); doc.line(14,y,196,y); y+=5; doc.setFont("helvetica","normal"); doc.setTextColor(30,25,40); };
     headRow();
     [...ds].reverse().forEach(e=>{
@@ -4636,14 +4638,14 @@ async function diaperPdf(o){
       const t=toDate(e.t); doc.setFontSize(9);
       if(flagged(e)){ doc.setFillColor(255,244,228); doc.rect(14,y-4,182,6,"F"); }
       if(e.color) dot(e.color,117.5,y-1.2);
-      [t.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" }), fmtTime(t), e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty", e.urineMl>0?`${e.urineMl} ml (${e.wetG} g)`:"", e.color?stoolText(e):"", who(e)]
+      [t.toLocaleDateString([], { weekday:"short", day:"numeric", month:"short" }), fmtTime(t), e.kind==="wet"?"Wet":e.kind==="dirty"?"Dirty":"Wet + dirty", "", e.color?stoolText(e):"", who(e)]
         .forEach((v,i)=>{ const txt=doc.splitTextToSize(pdfSafe(v), i===4?56:i===5?20:30)[0]||""; doc.text(txt, cols[i][0]+(i===4&&e.color?4:0), y); });
       y+=6;
     });
   }
   y+=4; if(y>278){ doc.addPage(); y=16; }
   doc.setFontSize(8); doc.setTextColor(120,115,130);
-  doc.text(doc.splitTextToSize(pdfSafe(`Urine = weighed wet diaper minus the dry diaper weight the family set (${dryG()} g now; each entry keeps the value used). 1 g of urine is taken as 1 ml. Diapers that were not weighed are counted but not measured; dirty diapers are never weighed. Shaded rows: a stool colour or note worth a look. Logged by the family in Pokie Tracker.`), 182), 14, y);
+  doc.text(doc.splitTextToSize(pdfSafe(`Shaded rows: a stool colour or note worth a look. Logged by the family in Pokie Tracker.`), 182), 14, y);
   pdfFoot(doc);
   await pdfOut(doc, `diapers-${f.name.replace(/[^a-z0-9]+/gi,"-").toLowerCase()}-${ymd(new Date())}.pdf`, `${f.name}: diaper report`);
 }
@@ -6259,8 +6261,7 @@ function renderTiles(feeds, diapers, measures, wAll){
     const wet=td.filter(x=>x.kind==="wet"||x.kind==="both").length, dirty=td.filter(x=>x.kind==="dirty"||x.kind==="both").length;
     const kind = last ? (last.kind==="wet"?"Wet":last.kind==="dirty"?"Dirty":"Wet + dirty") : "None yet";
     T.diaper=(`<div class="tl-t" data-key="diaper" style="--k:var(--c-diaper)">${ic("diaper","Diaper")}${last?`<span class="ago">${shortAgo(toDate(last.t))}</span>`:""}
-      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${(()=>{ const u=urineLatest(td); if(!u) return ""; const at=fmtTime(toDate(u.e.t));
-        return `<div class="s">${u.rate!=null ? `Urine output <b class="${u.rate<URINE_LO?"lo":""}">${u.rate.toFixed(1)} ml/kg/hr</b><br>Normal 1–3 ml/kg/hr` : `Last weighed ≈ ${u.e.urineMl} ml · ${at}`}</div>`; })()}${foot("","diaper","Log a diaper")}</div>`);
+      <div class="v txt">${kind}</div><div class="cnt"><span><b>${wet}</b>wet</span><span><b>${dirty}</b>dirty</span></div>${foot("","diaper","Log a diaper")}</div>`);
   }
   if(trk("pump")){
     const tp=events.filter(e=>e.type==="pump" && isToday(e)), lastP=events.filter(e=>e.type==="pump").sort((a,b)=>toDate(b.t)-toDate(a.t))[0];

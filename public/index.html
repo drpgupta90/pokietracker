@@ -887,6 +887,9 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 .uw b{ display:block; font-size:15px; } .uw p{ margin:4px 0 0; font-size:13.5px; line-height:1.5; color:var(--text-2); }
 .uw button{ background:none; border:0; padding:8px 0 0; min-height:36px; font:inherit; font-size:14px; font-weight:700; color:var(--accent); cursor:pointer; }
 .dp-calc b.uw-lo{ color:var(--cau-ink); }
+.tl-t .need{ font-size:12.5px; font-weight:700; color:var(--k); margin-top:10px; }
+.tl-t .need + .v{ margin-top:2px; }
+.tl-t .bfp{ font-family:var(--f-body); font-size:13px; font-weight:600; color:var(--text-2); margin-left:6px; white-space:nowrap; letter-spacing:0; }
 .tl-t .s b{ color:var(--text); font-weight:600; white-space:nowrap; } .tl-t .s b.lo{ color:var(--cau-ink, var(--text)); }
 .tl-t .cnt{ display:flex; gap:14px; margin-top:8px; font-size:13px; color:var(--text-2); }
 .tl-t .cnt b{ font-family:var(--f-display); font-size:20px; color:var(--text); margin-right:3px; }
@@ -6222,20 +6225,26 @@ function renderTiles(feeds, diapers, measures, wAll){
     let r=null; const FT=window.FEED_TARGET;
     if(FT){ try{ r=FT.compute({ dob:household.babyDob, gaWeeks:household.gaWeeks, gaDays:household.gaDays, day:now,
       weights:wAll.map(w=>({ kg:w.kg, t:toDate(w.t) })), intervalMins:0, measuredMl:ml, bfNoVol, isToday:true }); }catch(e){ r=null; } }
-    let sub="", bar="";
+    /* daily need on top; bottles fill the bar in ml; breastfeeds (not measured) are counted beside it, never as a shortfall */
+    let sub="", bar="", need="";
+    const onlyBreast = bfNoVol>0 && ml===0;
     if(r && r.status==="ok"){
       const daily = r.dailyLo===r.dailyHi ? `${r.dailyLo}` : `${r.dailyLo}–${r.dailyHi}`;
       const pct=Math.min(100, ml/r.dailyLo*100);
-      sub=`of ≈${daily} ml${small?"":` for ${her} weight`}${ml>=r.dailyLo?" · target reached":""}`;
-      bar=`<div class="pbar" role="progressbar" aria-label="Intake against recommended" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div>`;
+      need=`<div class="need">Daily need ≈ ${daily} ml</div>`;
+      sub = ml>=r.dailyLo ? "Target reached" : "";
+      if(!onlyBreast) bar=`<div class="pbar" role="progressbar" aria-label="Intake against recommended" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><i style="width:${pct}%"></i></div>`;
     } else if(r && r.status==="needWeight") sub="Log a weight to see the recommended feed";
     else if(r && r.status==="needDetails") sub="Add birth date in settings to see the recommended feed";
     else if(r && r.status==="earlyDays") sub="First days: feed on cue";
     const lastLine = small && last ? `Last <b>${last.ml?`${last.ml} ml`:esc(eventText(last).what)}</b> · ${fmtTime(toDate(last.t))}` : last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
-    const mix = small ? (tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today` : "") : tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
-    T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml. Open trends">
+    const mix = bfNoVol ? "" : small ? (tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today` : "") : tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
+    const bfTxt=`${bfNoVol} BF`;
+    const big = onlyBreast ? `<div class="v num">${bfNoVol}<small>BF</small></div>`
+      : `<div class="v num">${ml}<small>ml</small>${bfNoVol?`<span class="bfp">+ ${bfTxt}</span>`:""}</div>`;
+    T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml${bfNoVol?` and ${bfNoVol} breastfeed${bfNoVol>1?"s":""}`:""}. Open trends">
       ${ic("feed","Feed")}${last?`<span class="ago">${ago(toDate(last.t))}</span>`:""}
-      <div class="v num">${ml}<small>ml</small></div>${sub?`<div class="s">${sub}</div>`:""}${bar}
+      ${need}${big}${bar}${sub?`<div class="s">${sub}</div>`:""}
       <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${(()=>{ const bt=bftGet(); if(!bt) return ""; const tot=bftMs(bt,"L")+bftMs(bt,"R");
         return `<span class="watch bf"><i></i>${bt.side?`Breastfeeding · ${bt.side==="L"?"left":"right"}`:"Timer paused"} <b>${mmss(tot)}</b></span>`; })()}${plus("feed","Log a feed")}</div>`);
   }

@@ -2030,7 +2030,7 @@ input[type="date"], input[type="datetime-local"]{ color-scheme:dark; }
 
     <div class="mf" style="--k:var(--c-feed)">
       <span class="mf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
-      <div><b>Feed alarms</b><p>Rings 1½, 2, 3 hours, or any time you choose, after every feed. When your partner logs a feed, it moves by itself. Keep it to nights, days or your own hours.</p></div>
+      <div><b>Feed alarms</b><p>Rings 1½, 2, 3 hours, or any time you choose, after every feed. When your partner logs a feed, it moves by itself. Keep it to nights, days or your own hours, with your own tone or vibrate only.</p></div>
     </div>
     <div class="mf" style="--k:var(--c-diaper)">
       <span class="mf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 14v6M14 17h6"/></svg></span>
@@ -6238,13 +6238,16 @@ function renderTiles(feeds, diapers, measures, wAll){
     else if(r && r.status==="needDetails") sub="Add birth date in settings to see the recommended feed";
     else if(r && r.status==="earlyDays") sub="First days: feed on cue";
     const lastLine = small && last ? `Last <b>${last.ml?`${last.ml} ml`:esc(eventText(last).what)}</b> · ${fmtTime(toDate(last.t))}` : last ? `Last: <b>${last.ml?`${last.ml} ml ${esc(FEED_LABEL[last.feedType]||"")}`:esc(eventText(last).what)}</b>${whoName(last.createdBy)?` by ${esc(whoName(last.createdBy))}`:""} · ${fmtTime(toDate(last.t))}` : "No feeds logged yet";
-    const mix = bfNoVol ? "" : small ? (tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today` : "") : tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
+    const mix = (bfNoVol || tf.some(e=>e.feedType==="ebm"||e.feedType==="top")) ? "" : small ? (tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today` : "") : tf.length ? `<br>${tf.length} feed${tf.length>1?"s":""} today${br&&bt?` · ${br} breast, ${bt} bottle`:""}` : "";
     const bfTxt=`${bfNoVol} BF`;
     const big = onlyBreast ? `<div class="v num">${bfNoVol}<small>BF</small></div>`
       : `<div class="v num">${ml}<small>ml</small>${bfNoVol?`<span class="bfp">+ ${bfTxt}</span>`:""}</div>`;
     T.feed=(`<div class="tl-t" data-key="feed" style="--k:var(--c-feed)" data-topen="trends" role="button" tabindex="0" aria-label="Feeds today ${ml} ml${bfNoVol?` and ${bfNoVol} breastfeed${bfNoVol>1?"s":""}`:""}. Open trends">
       ${ic("feed","Feed")}${last?`<span class="ago">${ago(toDate(last.t))}</span>`:""}
-      ${need}${big}${bar}${sub?`<div class="s">${sub}</div>`:""}
+      ${need}${big}${bar}${(()=>{ /* EBM and Top counts today; BF is already in the big line */
+        const ne=tf.filter(e=>e.feedType==="ebm").length, nt=tf.filter(e=>e.feedType==="top").length;
+        const parts=[ne?`<b>${ne}</b> EBM`:"", nt?`<b>${nt}</b> Top`:""].filter(Boolean);
+        return parts.length?`<div class="s">${parts.join(" · ")}</div>`:""; })()}${sub?`<div class="s">${sub}</div>`:""}
       <div class="s pad" style="margin-top:10px">${lastLine}${mix}</div>${(()=>{ const bt=bftGet(); if(!bt) return ""; const tot=bftMs(bt,"L")+bftMs(bt,"R");
         return `<span class="watch bf"><i></i>${bt.side?`Breastfeeding · ${bt.side==="L"?"left":"right"}`:"Timer paused"} <b>${mmss(tot)}</b></span>`; })()}${plus("feed","Log a feed")}</div>`);
   }

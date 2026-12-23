@@ -3965,12 +3965,12 @@ function babyKgNow(){ const w=eventsAll.filter(e=>e.type==="weight" && e.kg>0 &&
 function diaperBefore(t, skip){ return eventsAll.filter(e=>e.type==="diaper" && evBaby(e)===activeBaby && e!==skip && (!skip || e.id!==skip.id) && toDate(e.t)<t).sort((a,b)=>toDate(b.t)-toDate(a.t))[0] || null; }
 function urineHours(t, skip){ const p=diaperBefore(t, skip); if(!p) return null; const h=(t-toDate(p.t))/3600000; return h>=0.25 && h<=12 ? { h, prev:p } : null; }
 /* Soft note above Mommy zone: fewer than 6 diapers logged yesterday (1-5; none logged usually means the app wasn't used).
-   Not for the first week, when fewer are normal. Shown all day today, or until this person taps OK. */
+   Only from the end of week 1 to 1 month of age. Shown all day today, or until this person taps OK. */
 function paintUrineWarn(){
   const el=$("urineWarn"); if(!el) return; el.hidden=true;
   if(!trk("diaper")) return;
   const f=babyFacts(), y0=day0(new Date(Date.now()-864e5)), y1=day0(new Date());
-  if(!f.dob || (y0-f.dob)/864e5 < 7) return;
+  if(!f.dob){ return; } const age=(y0-f.dob)/864e5; if(age<7 || age>31) return;   // only from the end of week 1 to 1 month: the 6-a-day check stops holding after that
   const n=eventsAll.filter(e=>e.type==="diaper" && evBaby(e)===activeBaby && toDate(e.t)>=y0 && toDate(e.t)<y1).length;
   if(n<1 || n>=6) return;
   const key="pokie.dn."+activeBaby+"."+ymd(y0);
